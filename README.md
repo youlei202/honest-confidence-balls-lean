@@ -12,9 +12,10 @@ Install [elan](https://github.com/leanprover/elan), then run these commands from
 lake exe cache get
 lake build
 lake env lean ProofAudit.lean
+lake env bash scripts/replay.sh
 ```
 
-The project pins Lean and mathlib to v4.36.0. The dependency manifest fixes the Git revisions. The default build checks that every Lean file under `ConfidenceBalls/` is imported, then audits every project declaration in the resulting environment. The audit computes transitive axiom dependencies and permits only `propext`, `Classical.choice` and `Quot.sound`. The integer arithmetic in the numerical certificates is checked by the Lean kernel.
+The project pins Lean and mathlib to v4.36.0. The dependency manifest fixes the Git revisions. The default build checks that every Lean file under `ConfidenceBalls/` is imported, then audits every project declaration in the resulting environment. The audit computes transitive axiom dependencies and permits only `propext`, `Classical.choice` and `Quot.sound`. The integer arithmetic in the numerical certificates is checked by the Lean kernel. The replay script also has `leanchecker` check each compiled proof module, including its private declarations, in a separate process. GitHub Actions runs the build and the replay.
 
 ## Theorems in the main text
 

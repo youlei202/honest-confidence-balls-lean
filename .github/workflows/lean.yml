@@ -16,3 +16,5 @@ jobs:
           build: 'true'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
+      - name: Replay the project proofs in the kernel
+        run: lake env bash scripts/replay.sh

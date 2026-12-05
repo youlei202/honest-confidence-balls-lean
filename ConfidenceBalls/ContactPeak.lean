@@ -178,9 +178,13 @@ theorem faceOneFeasible : strictlyFaceFeasible 1 S₁ :=
 theorem faceTwoFeasible : strictlyFaceFeasible 2 S₂ :=
   ⟨T₂, by check_cert_pd, by check_cert_pd, face2_cost⟩
 
-theorem sameDiagnostic : diagnostic S₁ = diagnostic S₂ := by
+private theorem diagnostic_fromCertificate (a b c d e f : ℝ) :
+    diagnostic (fromCertificate a b c d e f) = !![d/10^9,e/10^9;e/10^9,f/10^9] := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
+
+theorem sameDiagnostic : diagnostic S₁ = diagnostic S₂ := by
+  rw [S₁, S₂, diagnostic_fromCertificate, diagnostic_fromCertificate]
 
 private theorem positiveMixtureMargin : (mixture - marginLevel • unitAnchor).PosDef := by
   check_cert_pd
