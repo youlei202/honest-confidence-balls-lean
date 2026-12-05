@@ -1,0 +1,17 @@
+name = "ConfidenceBalls"
+defaultTargets = ["ConfidenceBalls", "ProofAudit"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ConfidenceBalls"
+
+[[lean_lib]]
+name = "ProofAudit"
