@@ -1,6 +1,6 @@
 module
 
-public import ConfidenceBalls.GaussianLabelVoting
+public import ConfidenceBalls.ContactWindowVote
 public import ConfidenceBalls.GaussianLabelCandidate
 
 /-! A single randomized ball compares both revealed-label candidates with
@@ -28,14 +28,12 @@ theorem layer_tendsto {d : ℕ→ℕ} {L b : ℕ→ℝ} {τ B : ℝ} (hL : Tends
   rw [Real.dist_eq]
   exact ((le_div_iff₀ hl).mpr (by linarith [abs_nonneg ((d n:ℝ)-τ*L n)])).trans_lt hh
 
-private theorem bank_budget (L : ℝ) : partBudget L+partBudget L+(partBudget L+partBudget L)+partBudget L≤SingleLower.ee (-L) := by
+private theorem bank_budget (L : ℝ) : partBudget L+partBudget L+(partBudget L+partBudget L+partBudget L)+partBudget L≤SingleLower.ee (-L) := by
   unfold partBudget SingleLower.ee
-  have ht : 0≤(1/8:ℝ)*exp (-L):=by positivity
-  rw [← ENNReal.ofReal_add ht ht,← ENNReal.ofReal_add (add_nonneg ht ht) (add_nonneg ht ht),
-    ← ENNReal.ofReal_add (by positivity) ht]
+  repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
   apply ENNReal.ofReal_le_ofReal;linarith [exp_pos (-L)]
 
-theorem common_registry_ball (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
+theorem common_registry_ball_sharp (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
     (hv : Tendsto (fun n=>(d n:ℝ)/L n) atTop (𝓝 τ)) {G : Full (Fin 2)} (hG : G.PosDef)
     (i j : Fin 2) (hij : i≠j) :
     ∃ k : (n : ℕ)→Experiment.Rule (Data (Fin (d n)) (Fin 2)) (E (Fin (d n))), (∀n,IsMarkovKernel (k n)) ∧
@@ -43,7 +41,7 @@ theorem common_registry_ball (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0
       ∀u : Bool, let a:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
         ∀ (b : ℕ→ℝ), (∀n,0≤b n) → ∀W : ℝ,
           ((∃B : ℝ,Tendsto b atTop (𝓝 B) ∧ W=labelValue FactorIndex G (twoFaces i j) (freeFace a) τ (spike B (registry a))) ∨
-            (contactLayer d L b τ (squaredContact τ (MultiFace.diag G) a f) ∧ W=oneProgram G τ (squaredContact τ (MultiFace.diag G) a f) a) ∨
+            ((contactLayer d L b τ (squaredContact τ (MultiFace.diag G) a f) ∨ (Tendsto b atTop (𝓝 (squaredContact τ (MultiFace.diag G) a f)) ∧ Tendsto (fun n=>windowPosition (d n) (L n) (MultiFace.diag G) a f (b n)) atTop atBot)) ∧ W=oneProgram G τ (squaredContact τ (MultiFace.diag G) a f) a) ∨
             (Tendsto b atTop atTop ∧ W=Revealed.pairBound G τ a)) →
           ∀ε>0, ∀ᶠ n in atTop, Experiment.valid (model G) Prod.fst (k n) (exactShell (d n) (L n) a (b n))
             (ENNReal.ofReal (√(L n*(W+ε)))) (SingleLower.ee (-L n)) := by
@@ -54,7 +52,13 @@ theorem common_registry_ball (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0
   have hin (u : Bool) : freeFace (idx u)∈F:=by cases u;exact Finset.mem_insert_self ..;exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
   obtain ⟨base,hbase,hcover,hwidth⟩:=low_budget_ball d L hτ hL hv hG F
   choose C hC hknown horacle using fun u:Bool=>candidate_ball d L hτ hL hv hG (idx u)
-  choose V hV hwrong hnear hfar using fun u:Bool=>combined_vote d L hτ hL hv hG (idx u) (idx (!u)) (symm u)
+  choose U hU hbad hnear hfar using fun u:Bool=>combined_vote d L hτ hL hv hG (idx u) (idx (!u)) (symm u)
+  choose X hX hXbad hminus using fun u:Bool=>window_vote d L hτ (by norm_num : (0:ℝ)<1/8) hL hv hG (idx u) (idx (!u)) (symm u)
+  let V (u : Bool) n:=U u n∪X u n
+  have hV u n : MeasurableSet (V u n):=(hU u n).union (hX u n)
+  have hwrong (u : Bool) n (t : State (Fin (d n)) (Fin 2)) (ht : t∈nominal (freeFace (idx (!u)))) :
+      model G t (V u n)≤partBudget (L n)+partBudget (L n)+partBudget (L n):=
+    (measure_union_le _ _).trans (add_le_add (hbad u n t ht) (hXbad u n t ht))
   let K n:=LabelSelection.rule (base n) (C false n) (C true n) (V false n) (V true n)
   have hk n : IsMarkovKernel (K n):=by let _:=hbase n;let _:=hC false n;let _:=hC true n;exact LabelSelection.markov_rule _ _ _ (hV false n) (hV true n)
   have bank (n : ℕ) (u : Bool) (t : State (Fin (d n)) (Fin 2)) (r : ℝ≥0∞) (trial : Bool)
@@ -87,14 +91,46 @@ theorem common_registry_ball (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0
     · have sel : ((∃B : ℝ,Tendsto b atTop (𝓝 B) ∧ W=oneProgram G τ B (idx u)) ∨ W=Revealed.pairBound G τ (idx u)) ∧
           ∀ᶠ n in atTop, ∀t∈exactShell (d n) (L n) (idx u) (b n),model G t (V u n)ᶜ≤partBudget (L n) := by
         rcases hW with ⟨hc,he⟩|⟨hc,he⟩
-        · refine ⟨Or.inl ⟨_,layer_tendsto hL hc,he⟩,?_⟩
-          obtain ⟨D,hD⟩:=hc
-          filter_upwards [hnear u D,hD] with n hn hd
-          exact hn _ hd
-        · exact ⟨Or.inr he,hfar u b hb hc⟩
+        · rcases hc with hbounded|⟨ht,hz⟩
+          · refine ⟨Or.inl ⟨_,layer_tendsto hL hbounded,he⟩,?_⟩
+            obtain ⟨D,hD⟩:=hbounded
+            filter_upwards [hnear u D,hD] with n hn hd
+            intro t ht
+            exact (measure_mono (compl_subset_compl.mpr (subset_union_left (t:=X u n)))).trans (hn _ hd t ht)
+          · refine ⟨Or.inl ⟨_,ht,he⟩,?_⟩
+            filter_upwards [hminus u b hb hz] with n hn
+            intro t hm
+            exact (measure_mono (compl_subset_compl.mpr (subset_union_right (s:=U u n)))).trans (hn t hm)
+        · refine ⟨Or.inr he,?_⟩
+          filter_upwards [hfar u b hb hc] with n hn
+          intro t hm
+          exact (measure_mono (compl_subset_compl.mpr (subset_union_left (t:=X u n)))).trans (hn t hm)
       filter_upwards [horacle u b hb W sel.1 ε hε,sel.2] with n hn hmiss
       intro t ht
       exact bank n u t _ true ht.1 (hcover n t ⟨_,hin u,ht.1⟩) (hn t ht) (fun _=>hmiss t ht)
+
+theorem common_registry_ball (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
+    (hv : Tendsto (fun n=>(d n:ℝ)/L n) atTop (𝓝 τ)) {G : Full (Fin 2)} (hG : G.PosDef)
+    (i j : Fin 2) (hij : i≠j) :
+    ∃ k : (n : ℕ)→Experiment.Rule (Data (Fin (d n)) (Fin 2)) (E (Fin (d n))), (∀n,IsMarkovKernel (k n)) ∧
+      (∀n,Experiment.valid (model G) Prod.fst (k n) (coverage (twoFaces i j)) ⊤ (SingleLower.ee (-L n))) ∧
+      ∀u : Bool, let a:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
+        ∀ (b : ℕ→ℝ), (∀n,0≤b n) → ∀W : ℝ,
+          ((∃B : ℝ,Tendsto b atTop (𝓝 B) ∧ W=labelValue FactorIndex G (twoFaces i j) (freeFace a) τ (spike B (registry a))) ∨
+            (contactLayer d L b τ (squaredContact τ (MultiFace.diag G) a f) ∧ W=oneProgram G τ (squaredContact τ (MultiFace.diag G) a f) a) ∨
+            (Tendsto b atTop atTop ∧ W=Revealed.pairBound G τ a)) →
+          ∀ε>0, ∀ᶠ n in atTop, Experiment.valid (model G) Prod.fst (k n) (exactShell (d n) (L n) a (b n))
+            (ENNReal.ofReal (√(L n*(W+ε)))) (SingleLower.ee (-L n)) := by
+  obtain ⟨K,hK,hcov,hw⟩:=common_registry_ball_sharp d L hτ hL hv hG i j hij
+  refine ⟨K,hK,hcov,?_⟩
+  intro u
+  dsimp only
+  intro b hb W h
+  apply hw u b hb W
+  rcases h with h|⟨ht,hv'⟩|h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl ⟨Or.inl ht,hv'⟩)
+  · exact Or.inr (Or.inr h)
 
 end
 end ConfidenceBalls.Contact

@@ -15,6 +15,11 @@ public import ConfidenceBalls.WorkedTheorem
 public import ConfidenceBalls.RawRegistryKnownRates
 public import ConfidenceBalls.ContactWindowScale
 public import ConfidenceBalls.ContactWindowTest
+public import ConfidenceBalls.ContactWindowLimit
+public import ConfidenceBalls.ContactWindowRoot
+public import ConfidenceBalls.RawRegistryNestedIID
+public import ConfidenceBalls.ContactAngularLower
+public import ConfidenceBalls.ContactChiDensity
 public import ConfidenceBalls.GaussianOrbitConcavity
 public import ConfidenceBalls.ContactMonotoneProfile
 public import ConfidenceBalls.ContactGaussianDesign
