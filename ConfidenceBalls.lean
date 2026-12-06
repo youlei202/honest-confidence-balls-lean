@@ -11,6 +11,10 @@ public import ConfidenceBalls.FiberSelection
 public import ConfidenceBalls.GaussianFacePaper
 public import ConfidenceBalls.GaussianOrbitPaper
 public import ConfidenceBalls.GaussianRegistryTheorem
+public import ConfidenceBalls.WorkedTheorem
+public import ConfidenceBalls.RawRegistryKnownRates
+public import ConfidenceBalls.ContactWindowScale
+public import ConfidenceBalls.ContactWindowTest
 public import ConfidenceBalls.GaussianOrbitConcavity
 public import ConfidenceBalls.ContactMonotoneProfile
 public import ConfidenceBalls.ContactGaussianDesign

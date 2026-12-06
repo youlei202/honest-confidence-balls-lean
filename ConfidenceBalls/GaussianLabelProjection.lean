@@ -81,9 +81,15 @@ theorem extended_mahalanobis {G : Matrix ι ι ℝ} (hG : G.PosDef) (P : Matrix 
   change Gram.loss (Rᵀ*G⁻¹*R) x=_
   rw [Matrix.mul_assoc,hi,← Matrix.mul_assoc,hR,Matrix.one_mul]
 
-theorem extend_covariance {G : Matrix ι ι ℝ} (hG : G.PosDef) (P : Matrix κ ι ℝ)
+def centralExtension (G : Matrix ι ι ℝ) (P : Matrix κ ι ℝ) (τ : ℝ) (T : Matrix κ κ ℝ) :=
+  let E:=extendNoise G P
+  let R:=extendWeight G P
+  τ • (E*G*Eᵀ)+R*T*Rᵀ
+
+theorem extend_covariance_explicit {G : Matrix ι ι ℝ} (hG : G.PosDef) (P : Matrix κ ι ℝ)
     (hD : (P*G*Pᵀ).PosDef) {T : Matrix κ κ ℝ} (hT : T.PosDef) {τ : ℝ} (hτ : 0<τ) :
-    ∃ U : Matrix ι ι ℝ,U.PosDef ∧ P*U*Pᵀ=T ∧ wishartCost τ G U≤wishartCost τ (P*G*Pᵀ) T := by
+    let U:=centralExtension G P τ T
+    U.PosDef ∧ P*U*Pᵀ=T ∧ wishartCost τ G U≤wishartCost τ (P*G*Pᵀ) T := by
   let D:=P*G*Pᵀ
   let R:=extendWeight G P
   let E:=extendNoise G P
@@ -103,7 +109,11 @@ theorem extend_covariance {G : Matrix ι ι ℝ} (hG : G.PosDef) (P : Matrix κ 
   have hp : P*E=0:=by change P*(1-R*P)=_;rw [Matrix.mul_sub,Matrix.mul_one,← Matrix.mul_assoc,hr,Matrix.one_mul,sub_self]
   have hproj : P*A=fromCols (0:Matrix κ ι ℝ) (1:Matrix κ κ ℝ) := by change P*fromCols E R=_;rw [mul_fromCols,hp,hr]
   have hpV : V.PosDef:=block_pd (hG.smul hτ) hT
-  refine ⟨A*V*Aᵀ,congruence_posDef hpV hi,?_,?_⟩
+  have hU : centralExtension G P τ T=A*V*Aᵀ := by
+    simp [centralExtension,A,V,E,R,fromCols_mul_fromBlocks,transpose_fromCols,fromCols_mul_fromRows]
+  dsimp only
+  rw [hU]
+  refine ⟨congruence_posDef hpV hi,?_,?_⟩
   · have eq : P*(A*V*Aᵀ)*Pᵀ=(P*A)*V*(P*A)ᵀ := by simp only [Matrix.mul_assoc,transpose_mul]
     rw [eq,hproj]
     simp [V,fromCols_mul_fromBlocks,transpose_fromCols,fromCols_mul_fromRows]
@@ -114,6 +124,11 @@ theorem extend_covariance {G : Matrix ι ι ℝ} (hG : G.PosDef) (P : Matrix κ 
       rw [show wishartCost τ S V=wishartCost τ G (τ•G)+wishartCost τ D T from block_cost hG (hG.smul hτ) hD hT τ,
         cost_scale hG hτ,divergence_self hG,mul_zero,zero_add]
     exact hh.trans_eq he
+
+theorem extend_covariance {G : Matrix ι ι ℝ} (hG : G.PosDef) (P : Matrix κ ι ℝ)
+    (hD : (P*G*Pᵀ).PosDef) {T : Matrix κ κ ℝ} (hT : T.PosDef) {τ : ℝ} (hτ : 0<τ) :
+    ∃ U : Matrix ι ι ℝ,U.PosDef ∧ P*U*Pᵀ=T ∧ wishartCost τ G U≤wishartCost τ (P*G*Pᵀ) T :=
+  ⟨_,extend_covariance_explicit hG P hD hT hτ⟩
 
 end
 end ConfidenceBalls.MultiFace

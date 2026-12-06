@@ -17,9 +17,12 @@ noncomputable section
 
 variable {ι η : Type*} [Fintype ι] [Fintype η] [DecidableEq ι] [DecidableEq η]
 
-theorem rank_realized (a : η) {G H : Matrix ι ι ℝ} (hG : G.PosDef) (hH : H.PosDef)
+theorem rank_realized_explicit (a : η) {G H : Matrix ι ι ℝ} (hG : G.PosDef) (hH : H.PosDef)
     {τ b : ℝ} (hτ : 0<τ) (hb : 0≤b) (e : ι→ℝ) :
-    ∃ T : Matrix ι ι ℝ, ∃ q : ι→ℝ, T.PosDef ∧ H=tiltedDiagnostic τ b T q ∧
+    let k:=rankRoot τ b G H e
+    let T:=(dualPrecision τ b k H (G⁻¹*ᵥe))⁻¹
+    let q:=k⁻¹ • (H*ᵥ(G⁻¹*ᵥe))
+    T.PosDef ∧ H=tiltedDiagnostic τ b T q ∧
       τ*divergence G T+b*Gram.loss G⁻¹ (q-e)/2=rankRate η τ G e b H := by
   let k:=rankRoot τ b G H e
   have ⟨hk,he⟩:=positiveRoot_spec hτ hb (Gram.loss_nonneg hH.posSemidef (G⁻¹*ᵥe))
@@ -39,7 +42,17 @@ theorem rank_realized (a : η) {G H : Matrix ι ι ℝ} (hG : G.PosDef) (hH : H.
   have hr:=(rank_support_at a hG hH hτ hb hk e he).1
   change rankRate η τ G e b H=(A*H).trace-(τ*centralCoeff G T+b*biasCoeff G T e) at hr
   rw [← hcov] at hs
-  exact ⟨T,q,hW.inv,hcov,by linarith⟩
+  have hx : H*ᵥp=k • q := (diagnostic_solution hτ hb hk hH p he).2.1
+  have hq : k⁻¹ • (H*ᵥp)=q := by rw [hx,smul_smul,inv_mul_cancel₀ (show k≠0 from hk.ne'),one_smul]
+  change T.PosDef ∧ H=tiltedDiagnostic τ b T (k⁻¹ • (H*ᵥp)) ∧ _
+  rw [hq]
+  exact ⟨hW.inv,hcov,by linarith⟩
+
+theorem rank_realized (a : η) {G H : Matrix ι ι ℝ} (hG : G.PosDef) (hH : H.PosDef)
+    {τ b : ℝ} (hτ : 0<τ) (hb : 0≤b) (e : ι→ℝ) :
+    ∃ T : Matrix ι ι ℝ, ∃ q : ι→ℝ, T.PosDef ∧ H=tiltedDiagnostic τ b T q ∧
+      τ*divergence G T+b*Gram.loss G⁻¹ (q-e)/2=rankRate η τ G e b H :=
+  ⟨_,_,rank_realized_explicit a hG hH hτ hb e⟩
 
 theorem coordinate_loss {G : Matrix ι ι ℝ} (hG : G.PosDef) (x : ι→ℝ) (i : ι) :
     (x i)^2≤G i i*Gram.loss G⁻¹ x := by
