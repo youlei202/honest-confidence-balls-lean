@@ -57,7 +57,7 @@ def rejectContrasts (κ ν : Type*) [Fintype κ] [Fintype ν] [DecidableEq κ] [
        ¬jointAccept f (A*G*Aᵀ) ((m:ℝ)/L) Q (A*scaledGram L X*Aᵀ)) ∨
      (A*G*Aᵀ=1 ∧ ¬diagnosticAccept ((m:ℝ)/L) Q (A*scaledGram L X*Aᵀ) (A*scaledGram L M*Aᵀ)))}
 
-private theorem full_orbit_pivot {G : Matrix ι ι ℝ} (hG : G.PosDef) (h₀ m : ℕ)
+theorem full_orbit_pivot {G : Matrix ι ι ℝ} (hG : G.PosDef) (h₀ m : ℕ)
     (hk : Fintype.card ι≤h₀) (hd : Fintype.card σ=h₀+m) (M : σ→ι→ℝ) {L : ℝ} (hL : 0<L) (Q : ℝ) :
     (observed G M).real {X | ¬orbitAccept (Fin h₀) G ((m:ℝ)/L) Q (scaledGram L X) (scaledGram L M)} ≤
       (splitLaw (Fin m) (Fin h₀×ι) G).real (pivotOverflow (Fin m) (Fin h₀×ι) G L Q) := by
