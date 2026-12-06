@@ -6,6 +6,7 @@ public import ConfidenceBalls.Directional
 public import ConfidenceBalls.LowerCovariance
 public import ConfidenceBalls.Orbit
 public import ConfidenceBalls.Profile
+public import ConfidenceBalls.SingleUpperPaper
 public import ConfidenceBalls.Spectral
 public import ConfidenceBalls.StudyDifference
 public import ConfidenceBalls.Sufficiency
