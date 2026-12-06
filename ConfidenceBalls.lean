@@ -10,3 +10,5 @@ public import ConfidenceBalls.SingleUpperPaper
 public import ConfidenceBalls.Spectral
 public import ConfidenceBalls.StudyDifference
 public import ConfidenceBalls.Sufficiency
+public import ConfidenceBalls.TraceCovariance
+public import ConfidenceBalls.TraceQuantileFormula

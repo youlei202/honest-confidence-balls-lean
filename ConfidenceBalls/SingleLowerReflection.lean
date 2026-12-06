@@ -33,7 +33,7 @@ instance (s : ℝ) (qD qG : Measure E) [IsProbabilityMeasure qD] [IsProbabilityM
   unfold altRef
   exact (Measure.isProbabilityMeasure_map_iff (measurable_residualPair s).aemeasurable).mpr inferInstance
 
-private theorem fixed_diagnostic_reflection (gLaw : Measure E) [IsProbabilityMeasure gLaw]
+theorem fixed_diagnostic_reflection (gLaw : Measure E) [IsProbabilityMeasure gLaw]
     (hsym : MeasurePreserving (fun z : E => -z) gLaw gLaw)
     (reports : Measure (Report E)) [IsProbabilityMeasure reports] (m : E) {r : ℝ} (hr : 0 ≤ r) :
     gLaw {g | r < ‖g‖} ≤ reports {p | ENNReal.ofReal r < p.2} +
