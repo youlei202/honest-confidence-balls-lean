@@ -55,24 +55,25 @@ def cleanDen (first : Bool) : ℤ := if first then 49 else 2
 def multiplier (r : Row) (first : Bool) : ℤ := if first then r.l₁ else r.l₂
 def shift (r : Row) (first : Bool) : ℤ := if first then r.e₁ else r.e₂
 def logCode (r : Row) (first : Bool) : ℤ := if first then r.y₁ else r.y₂
-def fractionCode (i : ℕ) (first : Bool) : ℤ :=
-  if first then 2*(i:ℤ)+1 else 800-(2*(i:ℤ)+1)
+def fractionCode (i : ℕ) (first : Bool) (numerator : Option ℤ := none) : ℤ :=
+  let q := numerator.getD (2*(i:ℤ)+1)
+  if first then q else 800-q
 def dualDen (r : Row) (first : Bool) : ℤ := 800*den*multiplier r first
 
 /-- Numerator of `(p wwᵀ + diag(0, ±K) - e I) / λ`. -/
-def dualNumerator (i : ℕ) (r : Row) (first : Bool) : Six :=
-  let q := fractionCode i first
+def dualNumerator (i : ℕ) (r : Row) (first : Bool) (numerator : Option ℤ := none) : Six :=
+  let q := fractionCode i first numerator
   let e := shift r first
   let s : ℤ := if first then 1 else -1
   let D := 800*den
   ⟨q*den^2-D*e, q*den*r.w₁, q*den*r.w₂,
    q*r.w₁^2+D*(s*r.k₁-e), q*r.w₁*r.w₂+D*s*r.k₂, q*r.w₂^2+D*(s*r.k₃-e)⟩
 
-def cleanSlack (i : ℕ) (r : Row) (f : Bool) : Six :=
-  ((cleanCode f).scale (dualDen r f)).sub ((dualNumerator i r f).scale (cleanDen f))
+def cleanSlack (i : ℕ) (r : Row) (f : Bool) (numerator : Option ℤ := none) : Six :=
+  ((cleanCode f).scale (dualDen r f)).sub ((dualNumerator i r f numerator).scale (cleanDen f))
 
-def momentSlack (i : ℕ) (r : Row) (f : Bool) : Six :=
-  (gCode.scale (dualDen r f)).sub ((dualNumerator i r f).scale 382)
+def momentSlack (i : ℕ) (r : Row) (f : Bool) (numerator : Option ℤ := none) : Six :=
+  (gCode.scale (dualDen r f)).sub ((dualNumerator i r f numerator).scale 382)
 
 def ratioDen (r : Row) (f : Bool) : ℤ := 8000*191^2*(dualDen r f)^3
 
@@ -83,10 +84,10 @@ def expNumerator (D y : ℤ) : ℕ → ℤ
 
 def expDen : ℤ := (Nat.factorial 20 : ℤ)*logDen^20
 
-abbrev FaceValid (i : ℕ) (r : Row) (f : Bool) : Prop :=
+abbrev FaceValid (i : ℕ) (r : Row) (f : Bool) (numerator : Option ℤ := none) : Prop :=
   0 < multiplier r f ∧ 0 ≤ shift r f ∧ 0 ≤ logCode r f ∧
-  PositiveMinors (cleanSlack i r f) ∧ PositiveMinors (momentSlack i r f) ∧
-  ratioDen r f*expDen ≤ (momentSlack i r f).det*expNumerator logDen (logCode r f) 20
+  PositiveMinors (cleanSlack i r f numerator) ∧ PositiveMinors (momentSlack i r f numerator) ∧
+  ratioDen r f*expDen ≤ (momentSlack i r f numerator).det*expNumerator logDen (logCode r f) 20
 
 def capCode (r : Row) : ℤ :=
   (r.l₁+r.l₂)*2*logDen+r.l₁*r.y₁+r.l₂*r.y₂+30*logDen*(r.e₁+r.e₂)

@@ -9,9 +9,10 @@ public import ConfidenceBalls.Directional
 public import ConfidenceBalls.DiscardedStudies
 public import ConfidenceBalls.FiberSelection
 public import ConfidenceBalls.GaussianFacePaper
-public import ConfidenceBalls.GaussianOrbitPaddingLimit
-public import ConfidenceBalls.GaussianOrbitSlack
-public import ConfidenceBalls.GaussianLabelStrict
+public import ConfidenceBalls.GaussianOrbitPaper
+public import ConfidenceBalls.GaussianLabelMinimax
+public import ConfidenceBalls.ContactGaussianDesign
+public import ConfidenceBalls.ContactPlateauWorked
 public import ConfidenceBalls.GaussianHonestLower
 public import ConfidenceBalls.GramReflection
 public import ConfidenceBalls.LowerCovariance

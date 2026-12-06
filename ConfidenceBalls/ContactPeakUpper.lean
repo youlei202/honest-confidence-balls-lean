@@ -43,40 +43,40 @@ theorem Six.pd (m : Six) (hp : PositiveMinors m) : m.mat.PosDef := by
     exact_mod_cast hp.2.2
 
 def P (f : Bool) : M3 := ((cleanDen f : ℝ)⁻¹) • (cleanCode f).mat
-def U (i : ℕ) (r : Row) (f : Bool) : M3 := ((dualDen r f : ℝ)⁻¹) • (dualNumerator i r f).mat
-def Q (i : ℕ) (r : Row) (f : Bool) : M3 := G⁻¹-(2:ℝ) • U i r f
+def U (i : ℕ) (r : Row) (f : Bool) (numerator : Option ℤ := none) : M3 := ((dualDen r f : ℝ)⁻¹) • (dualNumerator i r f numerator).mat
+def Q (i : ℕ) (r : Row) (f : Bool) (numerator : Option ℤ := none) : M3 := G⁻¹-(2:ℝ) • U i r f numerator
 def lam (r : Row) (f : Bool) : ℝ := multiplier r f / (den:ℝ)
 def eps (r : Row) (f : Bool) : ℝ := shift r f / (den:ℝ)
-def cap (i : ℕ) (r : Row) (f : Bool) : ℝ :=
-  lam r f*(1-log (G.det*(Q i r f).det)/2)+15*eps r f
+def cap (i : ℕ) (r : Row) (f : Bool) (numerator : Option ℤ := none) : ℝ :=
+  lam r f*(1-log (G.det*(Q i r f numerator).det)/2)+15*eps r f
 
 private theorem gCodeMat : gCode.mat = (191:ℝ) • G⁻¹ := by
   rw [precision_eq]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [gCode,Six.mat,sym3,precision]
 
-private theorem denPos {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) : 0 < (dualDen r f : ℝ) := by
+private theorem denPos {i : ℕ} {r : Row} {f : Bool} {numerator : Option ℤ} (hr : FaceValid i r f numerator) : 0 < (dualDen r f : ℝ) := by
   have hp := hr.1
   exact_mod_cast (show 0 < dualDen r f by unfold dualDen den; positivity)
 
-private theorem q_eq {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) :
-    Q i r f = (191*(dualDen r f : ℝ))⁻¹ • (momentSlack i r f).mat := by
+private theorem q_eq {i : ℕ} {r : Row} {f : Bool} {numerator : Option ℤ} (hr : FaceValid i r f numerator) :
+    Q i r f numerator = (191*(dualDen r f : ℝ))⁻¹ • (momentSlack i r f numerator).mat := by
   rw [momentSlack,Six.mat_sub,Six.mat_scale,Six.mat_scale,gCodeMat]
   ext a b
   simp [Q,U,Matrix.smul_apply,smul_eq_mul]
   field_simp [(denPos hr).ne']
   ring
 
-private theorem p_eq {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) :
-    P f-U i r f = ((cleanDen f : ℝ)*(dualDen r f : ℝ))⁻¹ • (cleanSlack i r f).mat := by
+private theorem p_eq {i : ℕ} {r : Row} {f : Bool} {numerator : Option ℤ} (hr : FaceValid i r f numerator) :
+    P f-U i r f numerator = ((cleanDen f : ℝ)*(dualDen r f : ℝ))⁻¹ • (cleanSlack i r f numerator).mat := by
   have hc : (0:ℝ)<cleanDen f := by cases f <;> norm_num [cleanDen]
   rw [cleanSlack,Six.mat_sub,Six.mat_scale,Six.mat_scale]
   ext a b
   simp [P,U,Matrix.smul_apply,smul_eq_mul]
   field_simp [(denPos hr).ne',hc.ne']
 
-theorem feasibleMatrices {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) :
-    (P f - U i r f).PosDef ∧ (Q i r f).PosDef := by
+theorem feasibleMatrices {i : ℕ} {r : Row} {f : Bool} {numerator : Option ℤ} (hr : FaceValid i r f numerator) :
+    (P f - U i r f numerator).PosDef ∧ (Q i r f numerator).PosDef := by
   have hd := denPos hr
   have hc : (0:ℝ)<cleanDen f := by cases f <;> norm_num [cleanDen]
   rw [p_eq hr,q_eq hr]
@@ -96,8 +96,8 @@ private theorem scaledExpSeries (D y : ℤ) (hD : 0 < D) (n : ℕ) :
     field_simp [hd,hf]
     ring
 
-private theorem detRatio {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) :
-    G.det*(Q i r f).det = ((momentSlack i r f).det:ℝ)/(ratioDen r f:ℝ) := by
+private theorem detRatio {i : ℕ} {r : Row} {f : Bool} {numerator : Option ℤ} (hr : FaceValid i r f numerator) :
+    G.det*(Q i r f numerator).det = ((momentSlack i r f numerator).det:ℝ)/(ratioDen r f:ℝ) := by
   rw [q_eq hr,Matrix.det_smul,Six.det_mat]
   have hg : G.det = 191/8000 := by norm_num [G,sym3,Matrix.det_fin_three]
   rw [hg]
@@ -106,21 +106,21 @@ private theorem detRatio {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) :
   ring
 
 /-- Each rounded negative-log witness is validated by an exact exponential series. -/
-theorem negLog_le {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) :
-    -log (G.det*(Q i r f).det) ≤ (logCode r f:ℝ)/(logDen:ℝ) := by
+theorem negLog_le {i : ℕ} {r : Row} {f : Bool} {numerator : Option ℤ} (hr : FaceValid i r f numerator) :
+    -log (G.det*(Q i r f numerator).det) ≤ (logCode r f:ℝ)/(logDen:ℝ) := by
   have hd := denPos hr
   have hrd : (0:ℝ)<ratioDen r f := by simp [ratioDen]; positivity
-  have hpd : (0:ℝ)<(momentSlack i r f).det := by exact_mod_cast hr.2.2.2.2.1.2.2
+  have hpd : (0:ℝ)<(momentSlack i r f numerator).det := by exact_mod_cast hr.2.2.2.2.1.2.2
   have he : (0:ℝ)<expDen := by norm_num [expDen,logDen,Nat.factorial_succ]
   have hf : (ratioDen r f:ℝ)*(expDen:ℝ) ≤
-      ((momentSlack i r f).det:ℝ)*(expNumerator logDen (logCode r f) 20:ℝ) := by exact_mod_cast hr.2.2.2.2.2
+      ((momentSlack i r f numerator).det:ℝ)*(expNumerator logDen (logCode r f) 20:ℝ) := by exact_mod_cast hr.2.2.2.2.2
   have hx : (0:ℝ) ≤ (logCode r f:ℝ)/(logDen:ℝ) :=
     div_nonneg (by exact_mod_cast hr.2.2.1) (by norm_num [logDen])
   have hs := Real.sum_le_exp_of_nonneg hx 21
   rw [← scaledExpSeries logDen (logCode r f) (by norm_num [logDen]) 20] at hs
   have hE : (expDen:ℝ) = ((20:ℕ).factorial:ℝ)*(logDen:ℝ)^20 := by simp [expDen]
   rw [← hE] at hs
-  have lower : (ratioDen r f:ℝ)/((momentSlack i r f).det:ℝ) ≤ exp ((logCode r f:ℝ)/logDen) :=
+  have lower : (ratioDen r f:ℝ)/((momentSlack i r f numerator).det:ℝ) ≤ exp ((logCode r f:ℝ)/logDen) :=
     ((div_le_div_iff₀ hpd he).2 (by simpa [mul_comm] using hf)).trans hs
   rw [detRatio hr,← log_inv,inv_div]
   exact (log_le_iff_le_exp (div_pos hrd hpd)).2 lower
@@ -175,15 +175,15 @@ private theorem penalty_eq (R : M3) (f : Bool) :
     norm_num [P,cleanDen,cleanCode,Six.mat,sym3,clean,Matrix.trace,Matrix.mul_apply,Matrix.vecMul,dotProduct,Fin.sum_univ_three]
     ring
 
-def fraction (i : ℕ) (f : Bool) : ℝ := (fractionCode i f:ℝ)/800
+def fraction (i : ℕ) (f : Bool) (numerator : Option ℤ := none) : ℝ := (fractionCode i f numerator:ℝ)/800
 def centerWeight (r : Row) : Fin 2 → ℝ := ![(r.w₁:ℝ)/den,(r.w₂:ℝ)/den]
 def extra (r : Row) (H : M2) : ℝ :=
   ((r.k₁:ℝ)*H 0 0+2*r.k₂*H 0 1+r.k₃*H 1 1)/den
 
-theorem scoreIdentity (S : M3) (sym : S.IsSymm) {i : ℕ} {r : Row} {f : Bool}
-    (hr : FaceValid i r f) :
-    lam r f*(U i r f*S).trace + eps r f*S.trace =
-    fraction i f*Fiber.loss (diagnostic S) (anchor S) (centerWeight r) +
+theorem scoreIdentity (S : M3) (sym : S.IsSymm) {i : ℕ} {r : Row} {f : Bool} {numerator : Option ℤ}
+    (hr : FaceValid i r f numerator) :
+    lam r f*(U i r f numerator*S).trace + eps r f*S.trace =
+    fraction i f numerator*Fiber.loss (diagnostic S) (anchor S) (centerWeight r) +
     (if f then 1 else -1)*extra r (diagnostic S) := by
   have swap (a b : Fin 3) : S b a = S a b := congrFun (congrFun sym a) b
   have hl : (multiplier r f:ℝ) ≠ 0 := by exact_mod_cast hr.1.ne'
@@ -193,11 +193,11 @@ theorem scoreIdentity (S : M3) (sym : S.IsSymm) {i : ℕ} {r : Row} {f : Bool}
       Matrix.mulVec,Matrix.vecMul,dotProduct,Fin.sum_univ_three,Fin.sum_univ_two,swap 0 1,swap 0 2,swap 1 2] at hl ⊢ <;>
     field_simp <;> ring
 
-theorem fractionSum (i : ℕ) : fraction i true+fraction i false=1 := by
+theorem fractionSum (i : ℕ) (numerator : Option ℤ := none) : fraction i true numerator+fraction i false numerator=1 := by
   norm_num [fraction,fractionCode]; ring
 
-theorem faceBound {i : ℕ} {r : Row} (f : Bool) (T : M3) (hT : closedFace f T) (tr : T.trace ≤ 15) (val : FaceValid i r f) :
-    lam r f * (U i r f*T).trace + eps r f*T.trace ≤ cap i r f := by
+theorem faceBound {i : ℕ} {r : Row} {numerator : Option ℤ} (f : Bool) (T : M3) (hT : closedFace f T) (tr : T.trace ≤ 15) (val : FaceValid i r f numerator) :
+    lam r f * (U i r f numerator*T).trace + eps r f*T.trace ≤ cap i r f numerator := by
   obtain ⟨Z,hz,hd,hc⟩ := hT
   have feas := feasibleMatrices val
   have hl : 0 ≤ lam r f := div_nonneg (by exact_mod_cast val.1.le) (by norm_num [den])
@@ -329,12 +329,13 @@ private theorem parallelogram (H : M2) (u v : Fin 2 → ℝ) :
   simp [Gram.loss,mulVec_add,mulVec_sub,dotProduct_add,dotProduct_sub,add_dotProduct,sub_dotProduct]
   ring
 
-/-- A common feasible pair with value above a proposed cap must have a
-midpoint within the quadratic rounding error of that cap. -/
-theorem continuousGrid {S V : M3} (hs : closedFace true S) (hv : closedFace false V)
-    (same : diagnostic S = diagnostic V) {p : ℝ} (hp : p ∈ Icc (0:ℝ) 1) {M : ℝ} (hM : 2≤M)
-    (mid : ∀ i : Fin 400,Fiber.value (diagnostic S) (fraction i true • anchor S+fraction i false • anchor V)+19/640000≤M) :
-    Fiber.value (diagnostic S) (p • anchor S+(1-p) • anchor V)≤M := by
+def pairValue (S V : M3) (q : ℝ) :=
+  Fiber.value (diagnostic S) (q • anchor S+(1-q) • anchor V)
+
+theorem pair_quadratic {S V : M3} (hs : closedFace true S) (hv : closedFace false V)
+    (same : diagnostic S=diagnostic V) :
+    ∃ x y D : ℝ, 0≤x ∧ 0≤y ∧ 0≤D ∧ D≤19 ∧
+      ∀t,pairValue S V t=y+(x-y+D)*t-D*t^2 := by
   let H := diagnostic S
   let X := anchor S
   let Y := anchor V
@@ -358,6 +359,19 @@ theorem continuousGrid {S V : M3} (hs : closedFace true S) (hv : closedFace fals
     rw [show t • X + (1-t) • Y = Y+t • (X-Y) by module, Fiber.mixture]
     change (1-t)*y+t*x+t*(1-t)*D = _
     ring
+  exact ⟨x,y,D,hX,hY,hD,Dc,shape⟩
+
+/-- A common feasible pair with value above a proposed cap must have a
+midpoint within the quadratic rounding error of that cap. -/
+theorem continuousGrid {S V : M3} (hs : closedFace true S) (hv : closedFace false V)
+    (same : diagnostic S = diagnostic V) {p : ℝ} (hp : p ∈ Icc (0:ℝ) 1) {M : ℝ} (hM : 2≤M)
+    (mid : ∀ i : Fin 400,Fiber.value (diagnostic S) (fraction i true • anchor S+fraction i false • anchor V)+19/640000≤M) :
+    Fiber.value (diagnostic S) (p • anchor S+(1-p) • anchor V)≤M := by
+  let H := diagnostic S
+  let X := anchor S
+  let Y := anchor V
+  obtain ⟨x,y,D,hX,hY,hD,Dc,shape⟩ := pair_quadratic hs hv same
+  change ∀ t : ℝ,Fiber.value H (t • X+(1-t) • Y)=y+(x-y+D)*t-D*t^2 at shape
   obtain ⟨ts,tv⟩ := commonTraceBounds hs hv same
   have hm (i : Fin 400) : let t := (2*(i:ℝ)+1)/800
       y+(x-y+D)*t-D*t^2 ≤ cap i rows[i.val]! true + cap i rows[i.val]! false := by
