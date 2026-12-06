@@ -55,25 +55,29 @@ private theorem pack_char (μ : Measure (E ι)) (ν : Measure (E κ))
 
 variable [DecidableEq ι] [DecidableEq κ]
 
-omit [Fintype ι] [DecidableEq ι] in
-private theorem diag_psd {C : Matrix ι ι ℝ} (hC : C.PosSemidef) :
-    (fromBlocks C (0:Matrix ι κ ℝ) 0 (1:Matrix κ κ ℝ)).PosSemidef := by
-  simpa using (TraceCriterion.admissible_block C (0:Matrix ι κ ℝ)).mpr (by simpa using hC)
+omit [DecidableEq ι] [DecidableEq κ] in
+theorem diag_psd {C : Matrix ι ι ℝ} {D : Matrix κ κ ℝ} (hC : C.PosSemidef) (hD : D.PosSemidef) :
+    (fromBlocks C (0:Matrix ι κ ℝ) 0 D).PosSemidef := by
+  apply Matrix.PosSemidef.of_dotProduct_mulVec_nonneg (hC.isHermitian.fromBlocks (by simp) hD.isHermitian)
+  intro x
+  obtain ⟨u,v,rfl⟩ : ∃ u v, Sum.elim u v=x := ⟨x ∘ Sum.inl,x ∘ Sum.inr,Sum.elim_comp_inl_inr x⟩
+  simpa [star_trivial,fromBlocks_mulVec,Function.comp_def] using
+    add_nonneg (hC.dotProduct_mulVec_nonneg u) (hD.dotProduct_mulVec_nonneg v)
 
-private theorem independent_coordinates {C : Matrix ι ι ℝ} (hC : C.PosSemidef) (m : E ι) (b : E κ) :
-    MeasurePreserving pack ((multivariateGaussian m C).prod (multivariateGaussian b (1:Matrix κ κ ℝ)))
-      (multivariateGaussian (pack (m,b)) (fromBlocks C 0 0 1)) := by
+theorem independent_coordinates {C : Matrix ι ι ℝ} {D : Matrix κ κ ℝ}
+    (hC : C.PosSemidef) (hD : D.PosSemidef) (m : E ι) (b : E κ) :
+    MeasurePreserving pack ((multivariateGaussian m C).prod (multivariateGaussian b D))
+      (multivariateGaussian (pack (m,b)) (fromBlocks C 0 0 D)) := by
   refine ⟨measurable_pack,Measure.ext_of_charFun (funext fun t => ?_)⟩
   obtain ⟨⟨u,v⟩,rfl⟩ : ∃ w, pack w=t := ⟨unpack t,pack_unpack t⟩
   rw [pack_char _ _ u v,charFun_multivariateGaussian hC,
-    charFun_multivariateGaussian (Matrix.PosSemidef.one : (1:Matrix κ κ ℝ).PosSemidef),
-    charFun_multivariateGaussian (diag_psd hC),pack_inner,← Complex.exp_add]
-  have hq : (pack (u,v)) ⬝ᵥ fromBlocks C 0 0 (1:Matrix κ κ ℝ) *ᵥ (pack (u,v)) =
-      u ⬝ᵥ C *ᵥ u+v ⬝ᵥ v := by
+    charFun_multivariateGaussian hD,charFun_multivariateGaussian (diag_psd hC hD),pack_inner,← Complex.exp_add]
+  have hq : (pack (u,v)) ⬝ᵥ fromBlocks C 0 0 D *ᵥ (pack (u,v)) =
+      u ⬝ᵥ C *ᵥ u+v ⬝ᵥ D *ᵥ v := by
     change Sum.elim (⇑u) (⇑v) ⬝ᵥ _=_
     rw [fromBlocks_mulVec]
     simp [pack,Function.comp_def]
-  rw [hq,one_mulVec]
+  rw [hq]
   push_cast
   ring_nf
 
@@ -93,7 +97,8 @@ theorem original_gaussian {C : Matrix ι ι ℝ} (hC : C.PosSemidef) (K : Matrix
       (multivariateGaussian (pack p) (fromBlocks (C+K*Kᵀ) K Kᵀ 1)) := by
   let M := fromBlocks (1:Matrix ι ι ℝ) K 0 (1:Matrix κ κ ℝ)
   let m := (p.1-mat K p.2,p.2)
-  have hc := (linear_image M (diag_psd hC) (pack m)).comp (independent_coordinates hC m.1 m.2)
+  have hc := (linear_image M (diag_psd hC Matrix.PosSemidef.one) (pack m)).comp
+    (independent_coordinates hC Matrix.PosSemidef.one m.1 m.2)
   have hmean : mat M (pack m)=pack p := by simp [M,regression_map,m]
   have hcov : M * fromBlocks C 0 0 (1:Matrix κ κ ℝ) * Mᵀ =
       fromBlocks (C+K*Kᵀ) K Kᵀ 1 := by simp [M,fromBlocks_transpose,fromBlocks_multiply]

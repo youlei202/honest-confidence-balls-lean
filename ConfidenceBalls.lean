@@ -3,9 +3,16 @@ module
 public import ConfidenceBalls.AnchoredFaces
 public import ConfidenceBalls.Contact
 public import ConfidenceBalls.Directional
+public import ConfidenceBalls.DiscardedStudies
+public import ConfidenceBalls.FiberSelection
+public import ConfidenceBalls.GramReflection
 public import ConfidenceBalls.LowerCovariance
+public import ConfidenceBalls.MultiWishart
 public import ConfidenceBalls.Orbit
+public import ConfidenceBalls.OrbitPadding
 public import ConfidenceBalls.Profile
+public import ConfidenceBalls.RawBoundedProjection
+public import ConfidenceBalls.RawOuter
 public import ConfidenceBalls.SingleUpperPaper
 public import ConfidenceBalls.Spectral
 public import ConfidenceBalls.StudyDifference
