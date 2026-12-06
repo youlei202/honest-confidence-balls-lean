@@ -19,7 +19,7 @@ def registry (i : Fin 2) : Fin 2→ℝ:=Pi.single i 1
 def squaredContact (τ : ℝ) (G : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin 2) :=
   sSup (Prod.snd '' commonDiagnostics (Fin 2) τ G (registry i) (registry j))
 
-private theorem registryContact {G : Matrix (Fin 2) (Fin 2) ℝ} (hG : G.PosDef) {τ : ℝ} (hτ : 0<τ)
+theorem registryContact {G : Matrix (Fin 2) (Fin 2) ℝ} (hG : G.PosDef) {τ : ℝ} (hτ : 0<τ)
     (i j : Fin 2) (hij : i≠j) :
     ∃ c : SupportingContact {H : Matrix (Fin 2) (Fin 2) ℝ | H.PosDef}
       (fun z=>rankRate (Fin 2) τ G (registry i) z.2 z.1) (freeRate (Fin 2) τ G (registry j)),

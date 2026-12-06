@@ -125,7 +125,7 @@ theorem negLog_le {i : ℕ} {r : Row} {f : Bool} (hr : FaceValid i r f) :
   rw [detRatio hr,← log_inv,inv_div]
   exact (log_le_iff_le_exp (div_pos hrd hpd)).2 lower
 
-private theorem capTotalCode {i : ℕ} {r : Row} (hr : RowValid i r) :
+theorem capTotalCode {i : ℕ} {r : Row} (hr : RowValid i r) :
     cap i r true + cap i r false ≤ (capCode r:ℝ)/(2*(den:ℝ)*logDen) := by
   have lp : 0 ≤ lam r true := div_nonneg (by exact_mod_cast hr.1.1.le) (by norm_num [den])
   have lq : 0 ≤ lam r false := div_nonneg (by exact_mod_cast hr.2.1.1.le) (by norm_num [den])
@@ -180,7 +180,7 @@ def centerWeight (r : Row) : Fin 2 → ℝ := ![(r.w₁:ℝ)/den,(r.w₂:ℝ)/de
 def extra (r : Row) (H : M2) : ℝ :=
   ((r.k₁:ℝ)*H 0 0+2*r.k₂*H 0 1+r.k₃*H 1 1)/den
 
-private theorem scoreIdentity (S : M3) (sym : S.IsSymm) {i : ℕ} {r : Row} {f : Bool}
+theorem scoreIdentity (S : M3) (sym : S.IsSymm) {i : ℕ} {r : Row} {f : Bool}
     (hr : FaceValid i r f) :
     lam r f*(U i r f*S).trace + eps r f*S.trace =
     fraction i f*Fiber.loss (diagnostic S) (anchor S) (centerWeight r) +
@@ -193,8 +193,18 @@ private theorem scoreIdentity (S : M3) (sym : S.IsSymm) {i : ℕ} {r : Row} {f :
       Matrix.mulVec,Matrix.vecMul,dotProduct,Fin.sum_univ_three,Fin.sum_univ_two,swap 0 1,swap 0 2,swap 1 2] at hl ⊢ <;>
     field_simp <;> ring
 
-private theorem fractionSum (i : ℕ) : fraction i true+fraction i false=1 := by
+theorem fractionSum (i : ℕ) : fraction i true+fraction i false=1 := by
   norm_num [fraction,fractionCode]; ring
+
+theorem faceBound {i : ℕ} {r : Row} (f : Bool) (T : M3) (hT : closedFace f T) (tr : T.trace ≤ 15) (val : FaceValid i r f) :
+    lam r f * (U i r f*T).trace + eps r f*T.trace ≤ cap i r f := by
+  obtain ⟨Z,hz,hd,hc⟩ := hT
+  have feas := feasibleMatrices val
+  have hl : 0 ≤ lam r f := div_nonneg (by exact_mod_cast val.1.le) (by norm_num [den])
+  have he : 0 ≤ eps r f := div_nonneg (by exact_mod_cast val.2.1) (by norm_num [den])
+  unfold faceCost at hc
+  rw [← penalty_eq] at hc
+  simpa [cap,Q,mul_comm (eps r f)] using faceDual hz hd feas.1.posSemidef feas.2 hl he tr hc
 
 /-- Every common closed fiber is bounded at a certified midpoint by evaluating
 one center against both true faces. Their two diagnostic terms cancel exactly. -/
@@ -208,17 +218,8 @@ theorem midpointUpper {S V : M3} (hs : closedFace true S) (hv : closedFace false
   have ds := closedFacePositive hs
   have dv := closedFacePositive hv
   have dh : (diagnostic S).PosDef := ds.submatrix (Fin.succ_injective 2)
-  have total (f : Bool) (T : M3) (hT : closedFace f T) (tr : T.trace ≤ 15) (val : FaceValid i r f) :
-      lam r f * (U i r f*T).trace + eps r f*T.trace ≤ cap i r f := by
-    obtain ⟨Z,hz,hd,hc⟩ := hT
-    have feas := feasibleMatrices val
-    have hl : 0 ≤ lam r f := div_nonneg (by exact_mod_cast val.1.le) (by norm_num [den])
-    have he : 0 ≤ eps r f := div_nonneg (by exact_mod_cast val.2.1) (by norm_num [den])
-    unfold faceCost at hc
-    rw [← penalty_eq] at hc
-    simpa [cap,Q,mul_comm (eps r f)] using faceDual hz hd feas.1.posSemidef feas.2 hl he tr hc
-  have h1 := total true S hs ts hr.1
-  have h2 := total false V hv tv hr.2.1
+  have h1 := faceBound true S hs ts hr.1
+  have h2 := faceBound false V hv tv hr.2.1
   rw [scoreIdentity S ds.isHermitian.isSymm hr.1] at h1
   rw [scoreIdentity V dv.isHermitian.isSymm hr.2.1, ← same] at h2
   have h := Fiber.lower dh (fraction i true • anchor S + fraction i false • anchor V) (centerWeight r)
@@ -328,11 +329,12 @@ private theorem parallelogram (H : M2) (u v : Fin 2 → ℝ) :
   simp [Gram.loss,mulVec_add,mulVec_sub,dotProduct_add,dotProduct_sub,add_dotProduct,sub_dotProduct]
   ring
 
-/-- All feasible pairs and all continuous mixing weights, including endpoints.
-This closes the upper certificate for the unrestricted mixed peak. -/
-theorem continuousPeakUpper {S V : M3} (hs : closedFace true S) (hv : closedFace false V)
-    (same : diagnostic S = diagnostic V) {p : ℝ} (hp : p ∈ Icc (0:ℝ) 1) :
-    Fiber.value (diagnostic S) (p • anchor S + (1-p) • anchor V) ≤ 2153209613/10^9 := by
+/-- A common feasible pair with value above a proposed cap must have a
+midpoint within the quadratic rounding error of that cap. -/
+theorem continuousGrid {S V : M3} (hs : closedFace true S) (hv : closedFace false V)
+    (same : diagnostic S = diagnostic V) {p : ℝ} (hp : p ∈ Icc (0:ℝ) 1) {M : ℝ} (hM : 2≤M)
+    (mid : ∀ i : Fin 400,Fiber.value (diagnostic S) (fraction i true • anchor S+fraction i false • anchor V)+19/640000≤M) :
+    Fiber.value (diagnostic S) (p • anchor S+(1-p) • anchor V)≤M := by
   let H := diagnostic S
   let X := anchor S
   let Y := anchor V
@@ -371,8 +373,21 @@ theorem continuousPeakUpper {S V : M3} (hs : closedFace true S) (hv : closedFace
   rw [shape]
   apply quadraticGrid hD Dc (by linarith) (by linarith) _ hp
   intro i
-  have h := allMidpointDualCaps i
-  exact (add_le_add (hm i) (le_refl (19/640000))).trans h
+  have cert := mid i
+  have fc : fraction i false = 1-fraction i true := by linarith [fractionSum i]
+  change Fiber.value H (fraction i true • X+fraction i false • Y)+19/640000≤M at cert
+  rw [fc,shape] at cert
+  simpa [fraction,fractionCode] using cert
+
+/-- All feasible pairs and all continuous mixing weights, including endpoints.
+This closes the upper certificate for the unrestricted mixed peak. -/
+theorem continuousPeakUpper {S V : M3} (hs : closedFace true S) (hv : closedFace false V)
+    (same : diagnostic S = diagnostic V) {p : ℝ} (hp : p ∈ Icc (0:ℝ) 1) :
+    Fiber.value (diagnostic S) (p • anchor S + (1-p) • anchor V) ≤ 2153209613/10^9 := by
+  apply continuousGrid hs hv same hp (by norm_num)
+  intro i
+  have tr := commonTraceBounds hs hv same
+  exact (add_le_add (midpointUpper hs hv same tr.1 tr.2 i) (le_rfl : 19/640000≤(19/640000:ℝ))).trans (allMidpointDualCaps i)
 
 /-- Values of the two-face mixed optimization at dimension ratio one.
 An optional diagnostic constraint includes the unrestricted peak and a shell
