@@ -24,7 +24,7 @@ def objective (z : Candidate) := Fiber.value (diagnostic z.1) (z.2.2 • anchor 
 
 def symOf (H : M2) : Diagnostic.Sym := ⟨H 0 0,H 0 1,H 1 1⟩
 
-private theorem as_joint (f : Bool) (S : M3) :
+theorem as_joint (f : Bool) (S : M3) :
     closedFace f S ↔ MultiGaussian.jointAccept ![0,label f] G 1 1 S := by
   have he (T : M3) (ht : T.PosDef) : faceCost (label f) S T=
       MultiGaussian.wishartCost 1 G T+((G.submatrix ![0,label f] ![0,label f])⁻¹*(S-T).submatrix ![0,label f] ![0,label f]).trace/2 := by

@@ -165,7 +165,7 @@ theorem closedFacePositive {f : Bool} {S : M3} (h : closedFace f S) : S.PosDef :
   obtain ⟨T,ht,hr,_⟩ := h
   simpa only [add_sub_cancel] using ht.add_posSemidef (show (S-T).PosSemidef from hr)
 
-private theorem penalty_eq (R : M3) (f : Bool) :
+theorem penalty_eq (R : M3) (f : Bool) :
     (P f * R).trace = (((clean (label f) G)⁻¹ * clean (label f) R).trace)/2 := by
   cases f
   · rw [show label false = 2 by rfl,clean2_inv,traceTwo]
@@ -234,7 +234,7 @@ private def marginal (f own : Bool) : M3 := if own then
   (if f then sym3 0 0 0 (16/41) 0 0 else sym3 0 0 0 0 0 (1/3))
   else sym3 (2/5) 0 0 0 0 0
 
-private def pad (f : Bool) (a b d : ℝ) : M3 :=
+def pad (f : Bool) (a b d : ℝ) : M3 :=
   if f then sym3 a b 0 d 0 0 else sym3 a 0 b 0 0 d
 
 private theorem nonnegativeTwo {a b d : ℝ} (ha : 0 < a) (hd : 0 ≤ a*d-b^2) (x y : ℝ) :
@@ -242,7 +242,7 @@ private theorem nonnegativeTwo {a b d : ℝ} (ha : 0 < a) (hd : 0 ≤ a*d-b^2) (
   apply (mul_nonneg_iff_of_pos_left ha).1
   nlinarith only [sq_nonneg (a*x+b*y),mul_nonneg hd (sq_nonneg y)]
 
-private theorem padNonnegative (f : Bool) {a b d : ℝ} (ha : 0 < a) (hd : 0 ≤ a*d-b^2) :
+theorem padNonnegative (f : Bool) {a b d : ℝ} (ha : 0 < a) (hd : 0 ≤ a*d-b^2) :
     (pad f a b d).PosSemidef := by
   apply Matrix.posSemidef_iff_dotProduct_mulVec.mpr
   constructor
@@ -310,7 +310,7 @@ theorem commonTraceBounds {S V : M3} (hs : closedFace true S) (hv : closedFace f
   norm_num [label,G,sym3,Matrix.trace,Fin.sum_univ_three] at h1 h2 ⊢
   constructor <;> linarith [h1.1,h1.2,h2.1,h2.2]
 
-private theorem liftedLoss (S : M3) (sym : S.IsSymm) (w : Fin 2 → ℝ) :
+theorem liftedLoss (S : M3) (sym : S.IsSymm) (w : Fin 2 → ℝ) :
     Gram.loss S ![1,w 0,w 1] = Fiber.loss (diagnostic S) (anchor S) w := by
   have swap (a b : Fin 3) : S b a = S a b := congrFun (congrFun sym a) b
   simp [Gram.loss,Fiber.loss,anchor,diagnostic,Matrix.mulVec,dotProduct,

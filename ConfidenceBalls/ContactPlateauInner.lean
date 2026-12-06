@@ -55,20 +55,17 @@ private theorem inner_data (v : Flags) (f right : Bool) :
     norm_num [corner,innerLength,lowerRoot,upperRoot,rootCode,logLower,z,covariance,precision,colX,colY,colDiag,
       pairing,form,Sym.det]
 
-theorem strictly_inside (v : Flags) (f right : Bool) : nominal (corner v) f ((innerLength f right)^2)<1 := by
-  let H := corner v
-  let B := (innerLength f right)^2
+theorem cost_upper_from_root {H : Sym} (hh : H.Pos) (f : Bool) {B l u : ℝ} (hB : 0≤B)
+    (data : 0<l ∧ 0≤2*u-1 ∧ (2*l-1)^2≤1+4*(B*z H f) ∧ 1+4*(B*z H f)≤(2*u-1)^2 ∧
+      1≤H.det/(u*covariance.det) ∧ (pairing precision H-2+B*colDiag f)/2-l-logLower (H.det/(u*covariance.det))/2<0) :
+    nominal H f B<1 := by
   let r := Angular.root 1 (√(B*z H f))
-  let l := lowerRoot f right v
-  let u := upperRoot f right v
-  obtain ⟨hl,hu,hs₀,hs₁,hlg,hn⟩ := inner_data v f right
-  have hh : H.Pos := corner_pos v
-  have hB : 0≤B := sq_nonneg _
+  obtain ⟨hl,hu,hs₀,hs₁,hlg,hn⟩ := data
   have hz : 0<z H f := column_energy hh f
   have hcov : 0<covariance.det := by norm_num [covariance,Sym.det]
   have hr : r=(1+√(1+4*(B*z H f)))/2 := by simp [r,Angular.root,sq_sqrt (mul_nonneg hB hz.le)]
-  have hlo : l≤r := by have H := Real.le_sqrt_of_sq_le hs₀;rw [hr];change lowerRoot f right v≤_;linarith only [H]
-  have hhi : r≤u := by have H := (Real.sqrt_le_iff).2 ⟨hu,hs₁⟩;rw [hr];change _≤upperRoot f right v;linarith only [H]
+  have hlo : l≤r := by have H := Real.le_sqrt_of_sq_le hs₀;rw [hr];linarith only [H]
+  have hhi : r≤u := by have H := (Real.sqrt_le_iff).2 ⟨hu,hs₁⟩;rw [hr];linarith only [H]
   have hrpos : 0<r := hl.trans_le hlo
   have hupos : 0<u := hrpos.trans_le hhi
   have hx := (logLower_le hlg).trans (log_le_log (div_pos hh.2 (mul_pos hupos hcov))
@@ -80,6 +77,9 @@ theorem strictly_inside (v : Flags) (f right : Bool) : nominal (corner v) f ((in
   rw [div_one]
   change (pairing precision H-2+B*colDiag f)/2-l-logLower (H.det/(u*covariance.det))/2<0 at hn
   linarith only [hn,hlo,hx]
+
+theorem strictly_inside (v : Flags) (f right : Bool) : nominal (corner v) f ((innerLength f right)^2)<1 :=
+  cost_upper_from_root (corner_pos v) f (sq_nonneg _) (inner_data v f right)
 
 theorem box_inner {H : Sym} (h : Peak.Upper.PeakBox H.mat) (hH : H.Pos) (f : Bool) {B : ℝ}
     (hB : B∈Icc ((innerLength f false)^2) ((innerLength f true)^2)) : nominal H f B<1 :=
