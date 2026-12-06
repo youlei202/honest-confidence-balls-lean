@@ -18,7 +18,7 @@ def KnownResult (contact : Prop) (d n : ℕ→ℕ) (L : ℕ→ℝ) (τ : ℝ) (�
     (moment : (t : ℕ)→Measure (V (d t*3))→Prop) (family : (t : ℕ)→Set (StudyDesign (d t))) (i j : Fin 2) : Prop :=
   IidUpper contact d n L τ Γ moment family i j ∧ IidProfile contact d n L τ Γ moment family i j
 
-private theorem dimension_cap (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
+theorem registry_dimensions (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
     (hv : Tendsto (fun t=>(d t:ℝ)/L t) atTop (𝓝 τ)) :
     (∀ᶠ t in atTop,0<d t) ∧ ∃D≥0,∀ᶠ t in atTop,((d t*3:ℕ):ℝ)≤D*L t := by
   refine ⟨?_,3*(τ+1),by positivity,?_⟩
@@ -29,7 +29,7 @@ private theorem dimension_cap (d : ℕ→ℕ) (L : ℕ→ℝ) {τ : ℝ} (hτ : 
     have hh:=(div_lt_iff₀ hl).mp ht
     push_cast;linarith
 
-private theorem add_level (L : ℕ→ℝ) (hL : Tendsto L atTop atTop) :
+theorem registry_level_add (L : ℕ→ℝ) (hL : Tendsto L atTop atTop) :
     Tendsto (fun t=>(L t+log 4)/L t) atTop (𝓝 1) ∧ boundedLevel L (fun t=>L t+log 4) := by
   have hh : Tendsto (fun t=>log 4/L t) atTop (𝓝 0):=tendsto_const_nhds.div_atTop hL
   refine ⟨?_,|log 4|,Eventually.of_forall (fun t=>by rw [add_sub_cancel_left])⟩
@@ -57,7 +57,7 @@ theorem known_exponential_weak (d n : ℕ→ℕ) (L : ℕ→ℝ) {τ K lo top : 
     (family : (t : ℕ)→Set (StudyDesign (d t))) (p₀ : (t : ℕ)→family t) (hshape : ∀t,∀p : family t,BoundedStudy p.val lo top)
     (hsame : ∀t,∀p : family t,block p.val=Γ) (hGaussian : ∀t,ExponentialRow (stdGaussian (V (d t*3))) K) :
     KnownResult False d n L τ Γ (fun _ P=>ExponentialRow P K) family i j := by
-  obtain ⟨hd,D,hD,hd'⟩:=dimension_cap d L hτ hL hv
+  obtain ⟨hd,D,hD,hd'⟩:=registry_dimensions d L hτ hL hv
   obtain ⟨η,l,_,hr,hcal⟩:=original_exponential_weak.{0,0} (K:=K) hD hlo htop hL (Eventually.of_forall hn) hd hd' hg
   exact known_from_schedule False d n L _ η hτ hL hv hr (fun h=>h.elim) hn hΓ i j hij _ family p₀ hshape hsame hGaussian hcal
 
@@ -68,9 +68,9 @@ theorem known_exponential_contact (d n : ℕ→ℕ) (L : ℕ→ℝ) {τ K lo top
     (family : (t : ℕ)→Set (StudyDesign (d t))) (p₀ : (t : ℕ)→family t) (hshape : ∀t,∀p : family t,BoundedStudy p.val lo top)
     (hsame : ∀t,∀p : family t,block p.val=Γ) (hGaussian : ∀t,ExponentialRow (stdGaussian (V (d t*3))) K) :
     KnownResult True d n L τ Γ (fun _ P=>ExponentialRow P K) family i j := by
-  obtain ⟨hd,D,hD,hd'⟩:=dimension_cap d L hτ hL hv
+  obtain ⟨hd,D,hD,hd'⟩:=registry_dimensions d L hτ hL hv
   obtain ⟨η,_,hcal⟩:=original_exponential_contact.{0,0} (K:=K) hD hlo htop hL (Eventually.of_forall hn) hd hd' hg
-  exact known_from_schedule True d n L _ η hτ hL hv (add_level L hL).1 (fun _=>(add_level L hL).2) hn hΓ i j hij _ family p₀ hshape hsame hGaussian hcal
+  exact known_from_schedule True d n L _ η hτ hL hv (registry_level_add L hL).1 (fun _=>(registry_level_add L hL).2) hn hΓ i j hij _ family p₀ hshape hsame hGaussian hcal
 
 theorem known_polynomial_weak (d n : ℕ→ℕ) (L : ℕ→ℝ) {τ ν K lo top : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
     (hv : Tendsto (fun t=>(d t:ℝ)/L t) atTop (𝓝 τ)) (hn : ∀t,0<n t) (hν : 0<ν) (hK : 0≤K) (hlo : 0<lo) (htop : 0≤top)
@@ -80,7 +80,7 @@ theorem known_polynomial_weak (d n : ℕ→ℕ) (L : ℕ→ℝ) {τ ν K lo top 
     (family : (t : ℕ)→Set (StudyDesign (d t))) (p₀ : (t : ℕ)→family t) (hshape : ∀t,∀p : family t,BoundedStudy p.val lo top)
     (hsame : ∀t,∀p : family t,block p.val=Γ) (hGaussian : ∀t,PolynomialRow (stdGaussian (V (d t*3))) (2+ν) K) :
     KnownResult False d n L τ Γ (fun _ P=>PolynomialRow P (2+ν) K) family i j := by
-  obtain ⟨hd,D,hD,hd'⟩:=dimension_cap d L hτ hL hv
+  obtain ⟨hd,D,hD,hd'⟩:=registry_dimensions d L hτ hL hv
   obtain ⟨η,l,_,hr,hcal⟩:=original_polynomial_weak.{0,0} (K:=K) hD hν hK hlo htop hL (Eventually.of_forall hn) hd hd' hx hg
   exact known_from_schedule False d n L _ η hτ hL hv hr (fun h=>h.elim) hn hΓ i j hij _ family p₀ hshape hsame hGaussian hcal
 
@@ -91,9 +91,9 @@ theorem known_polynomial_contact (d n : ℕ→ℕ) (L : ℕ→ℝ) {τ ν K lo t
     (family : (t : ℕ)→Set (StudyDesign (d t))) (p₀ : (t : ℕ)→family t) (hshape : ∀t,∀p : family t,BoundedStudy p.val lo top)
     (hsame : ∀t,∀p : family t,block p.val=Γ) (hGaussian : ∀t,PolynomialRow (stdGaussian (V (d t*3))) (2+ν) K) :
     KnownResult True d n L τ Γ (fun _ P=>PolynomialRow P (2+ν) K) family i j := by
-  obtain ⟨hd,D,hD,hd'⟩:=dimension_cap d L hτ hL hv
+  obtain ⟨hd,D,hD,hd'⟩:=registry_dimensions d L hτ hL hv
   obtain ⟨η,_,hcal⟩:=original_polynomial_contact.{0,0} (K:=K) hD hν hK hlo htop hL (Eventually.of_forall hn) hd hd' hg
-  exact known_from_schedule True d n L _ η hτ hL hv (add_level L hL).1 (fun _=>(add_level L hL).2) hn hΓ i j hij _ family p₀ hshape hsame hGaussian hcal
+  exact known_from_schedule True d n L _ η hτ hL hv (registry_level_add L hL).1 (fun _=>(registry_level_add L hL).2) hn hΓ i j hij _ family p₀ hshape hsame hGaussian hcal
 
 end
 end ConfidenceBalls.Raw.Registry

@@ -17,7 +17,7 @@ open scoped ENNReal Topology
 
 noncomputable section
 
-theorem nested_on_neighborhood (d : ℕ→ℕ) (N L l a c : ℕ→ℝ) (S : ℕ→Full (Fin 2)) {τ : ℝ} (hτ : 0<τ)
+theorem neighborhood_witness (d : ℕ→ℕ) (N L l a c : ℕ→ℝ) (S : ℕ→Full (Fin 2)) {τ : ℝ} (hτ : 0<τ)
     (hL : Tendsto L atTop atTop) (hv : Tendsto (fun n=>(d n:ℝ)/L n) atTop (𝓝 τ))
     (hr : Tendsto (fun n=>l n/L n) atTop (𝓝 1)) (hN : ∀n,0<N n)
     (ha : Tendsto a atTop (𝓝 1)) (hc : Tendsto c atTop (𝓝 1)) (ha₀ : ∀n,0<a n)
@@ -25,10 +25,14 @@ theorem nested_on_neighborhood (d : ℕ→ℕ) (N L l a c : ℕ→ℝ) (S : ℕ�
     (hup : ∀ᶠ n in atTop,(a n•Γ-S n).PosSemidef ∧ c n≤a n) (i j : Fin 2) (hij : i≠j) :
     ∃ K : (n : ℕ)→Experiment.Rule (Data (Fin (d n)) (Fin 2)) (V (d n)),(∀n,IsMarkovKernel (K n)) ∧
       (∀ᶠ n in atTop,Experiment.valid (original ((N n)⁻¹•S n)) Prod.fst (K n) (coverage (twoFaces i j)) ⊤ (SingleLower.ee (-l n))) ∧
-      ∀u : Bool, let k:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
+      (∀u : Bool, let k:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
         ∀ε>0, ∀ᶠ n in atTop, ∀B≥0,∀P : Full (Fin 2),P.PosDef→(P-c n•Γ).PosSemidef→
           Experiment.valid (original ((N n)⁻¹•S n)) Prod.fst (K n) (rawPrefix (d n) (N n) (L n) k B)
-            (ENNReal.ofReal (√(L n*(envelope (diffCov P) τ B k f+ε)/N n))) (SingleLower.ee (-l n)) := by
+            (ENNReal.ofReal (√(L n*(envelope (diffCov P) τ B k f+ε)/N n))) (SingleLower.ee (-l n))) ∧
+      ∀u : Bool, let k:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
+        ∀b : ℕ→ℝ,(∀n,0≤b n)→∀W,calibratedTarget (diffCov Γ) d L l b τ k f W→∀ε>0, ∀ᶠ n in atTop,
+          Experiment.valid (original ((N n)⁻¹•S n)) Prod.fst (K n) (rawShell (d n) (N n/a n) (L n) k (b n))
+            (ENNReal.ofReal (√(L n*(W+ε)/(N n/a n)))) (SingleLower.ee (-l n)) := by
   let G:=diffCov Γ
   have hG : G.PosDef:=congruence_posDef hΓ (delta_injective (ι:=Fin 2))
   let N' n:=N n/a n
@@ -42,7 +46,7 @@ theorem nested_on_neighborhood (d : ℕ→ℕ) (N L l a c : ℕ→ℝ) (S : ℕ�
       Experiment.valid (original ((N n)⁻¹•S n)) Prod.fst (out n) A r (SingleLower.ee (-l n)) := by
     have hc' : (Z n).PosSemidef:=he n ▸ hs.smul (inv_nonneg.mpr (hN n).le)
     exact inflation_valid ((hS n).smul (inv_nonneg.mpr (hN n).le)) hc' (K n) A r _ h
-  refine ⟨out,fun n=>by let _:=hK n;infer_instance,?_,?_⟩
+  refine ⟨out,fun n=>by let _:=hK n;infer_instance,?_,?_,?_⟩
   · exact hup.mono fun n h=>lift n h.1 _ _ (hcov n)
   · intro u;dsimp only
     let k:=LabelSelection.selected u i j
@@ -72,6 +76,26 @@ theorem nested_on_neighborhood (d : ℕ→ℕ) (N L l a c : ℕ→ℝ) (S : ℕ�
     have hrad:=div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hgap hl.le) (hN n).le
     change L n*(W+ε/4)/(N n/a n)≤_
     rwa [show L n*(a n*(W+ε/4))/N n=L n*(W+ε/4)/(N n/a n) by field_simp] at hrad
+
+  · intro u;dsimp only
+    intro b hb W hm ε hε
+    filter_upwards [hup,(hw u).1 b hb W hm ε hε] with n hh hvalid
+    exact lift n hh.1 _ _ hvalid
+
+theorem nested_on_neighborhood (d : ℕ→ℕ) (N L l a c : ℕ→ℝ) (S : ℕ→Full (Fin 2)) {τ : ℝ} (hτ : 0<τ)
+    (hL : Tendsto L atTop atTop) (hv : Tendsto (fun n=>(d n:ℝ)/L n) atTop (𝓝 τ))
+    (hr : Tendsto (fun n=>l n/L n) atTop (𝓝 1)) (hN : ∀n,0<N n)
+    (ha : Tendsto a atTop (𝓝 1)) (hc : Tendsto c atTop (𝓝 1)) (ha₀ : ∀n,0<a n)
+    {Γ : Full (Fin 2)} (hΓ : Γ.PosDef) (hS : ∀n,(S n).PosSemidef)
+    (hup : ∀ᶠ n in atTop,(a n•Γ-S n).PosSemidef ∧ c n≤a n) (i j : Fin 2) (hij : i≠j) :
+    ∃ K : (n : ℕ)→Experiment.Rule (Data (Fin (d n)) (Fin 2)) (V (d n)),(∀n,IsMarkovKernel (K n)) ∧
+      (∀ᶠ n in atTop,Experiment.valid (original ((N n)⁻¹•S n)) Prod.fst (K n) (coverage (twoFaces i j)) ⊤ (SingleLower.ee (-l n))) ∧
+      ∀u : Bool, let k:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
+        ∀ε>0, ∀ᶠ n in atTop, ∀B≥0,∀P : Full (Fin 2),P.PosDef→(P-c n•Γ).PosSemidef→
+          Experiment.valid (original ((N n)⁻¹•S n)) Prod.fst (K n) (rawPrefix (d n) (N n) (L n) k B)
+            (ENNReal.ofReal (√(L n*(envelope (diffCov P) τ B k f+ε)/N n))) (SingleLower.ee (-l n)) := by
+  obtain ⟨K,hK,hh,hn,_⟩:=neighborhood_witness d N L l a c S hτ hL hv hr hN ha hc ha₀ hΓ hS hup i j hij
+  exact ⟨K,hK,hh,hn⟩
 
 end
 end ConfidenceBalls.Raw.Registry

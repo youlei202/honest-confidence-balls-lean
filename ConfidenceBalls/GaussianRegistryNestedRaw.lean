@@ -89,20 +89,20 @@ theorem raw_nested_profile (d : ℕ→ℕ) (N L : ℕ→ℝ) {τ : ℝ} (hτ : 0
   have hG : (diffCov Γ).PosDef:=congruence_posDef hΓ (delta_injective (ι:=Fin 2))
   simpa only [raw_prefix_squared _ (hN _) _ hΓ] using gaussian_nested_profile d L hτ hL hv hG i j hij hε
 
-theorem raw_common_ball (d : ℕ→ℕ) (N L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
+theorem raw_common_ball_sharp (d : ℕ→ℕ) (N L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
     (hv : Tendsto (fun n=>(d n:ℝ)/L n) atTop (𝓝 τ)) (hN : ∀n,0<N n)
     {Γ : Full (Fin 2)} (hΓ : Γ.PosDef) (i j : Fin 2) (hij : i≠j) :
     ∃ K : (n : ℕ)→Experiment.Rule (Data (Fin (d n)) (Fin 2)) (E (Fin (d n))), (∀n,IsMarkovKernel (K n)) ∧
       (∀n,Experiment.valid (original ((N n)⁻¹•Γ)) Prod.fst (K n) (coverage (twoFaces i j)) ⊤ (SingleLower.ee (-L n))) ∧
       ∀u : Bool, let a:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
-        (∀ (b : ℕ→ℝ), (∀n,0≤b n) → ∀W : ℝ, sphericalTarget (diffCov Γ) d L b τ a f W →
+        (∀ (b : ℕ→ℝ), (∀n,0≤b n) → ∀W : ℝ, movingTarget (diffCov Γ) d L b τ a f W →
           ∀ε>0, ∀ᶠ n in atTop, Experiment.valid (original ((N n)⁻¹•Γ)) Prod.fst (K n) (rawShell (d n) (N n) (L n) a (b n))
             (ENNReal.ofReal (√(L n*(W+ε)/N n))) (SingleLower.ee (-L n))) ∧
         ∀ε>0, ∀ᶠ n in atTop, ∀B≥0,Experiment.valid (original ((N n)⁻¹•Γ)) Prod.fst (K n) (rawPrefix (d n) (N n) (L n) a B)
           (ENNReal.ofReal (√(L n*(envelope (diffCov Γ) τ B a f+ε)/N n))) (SingleLower.ee (-L n)) := by
   let G:=diffCov Γ
   have hG : G.PosDef:=congruence_posDef hΓ (delta_injective (ι:=Fin 2))
-  obtain ⟨K,hK,hcov,hw⟩:=registry_nested_ball d L hτ hL hv hG i j hij
+  obtain ⟨K,hK,hcov,hw⟩:=registry_nested_ball_sharp d L hτ hL hv hG i j hij
   let c n:=√((N n)⁻¹)
   have hc n : 0<c n:=sqrt_pos.mpr (inv_pos.mpr (hN n))
   have hs n : (c n)^2=(N n)⁻¹:=sq_sqrt (inv_nonneg.mpr (hN n).le)
@@ -134,6 +134,22 @@ theorem raw_common_ball (d : ℕ→ℕ) (N L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ
       rw [cap] at hh
       change Experiment.valid (model ((c n)^2•G)) Prod.fst _ (prefixShell _ _ _ ((N n)⁻¹*B)) _ _
       rwa [← hs n]
+
+theorem raw_common_ball (d : ℕ→ℕ) (N L : ℕ→ℝ) {τ : ℝ} (hτ : 0<τ) (hL : Tendsto L atTop atTop)
+    (hv : Tendsto (fun n=>(d n:ℝ)/L n) atTop (𝓝 τ)) (hN : ∀n,0<N n)
+    {Γ : Full (Fin 2)} (hΓ : Γ.PosDef) (i j : Fin 2) (hij : i≠j) :
+    ∃ K : (n : ℕ)→Experiment.Rule (Data (Fin (d n)) (Fin 2)) (E (Fin (d n))), (∀n,IsMarkovKernel (K n)) ∧
+      (∀n,Experiment.valid (original ((N n)⁻¹•Γ)) Prod.fst (K n) (coverage (twoFaces i j)) ⊤ (SingleLower.ee (-L n))) ∧
+      ∀u : Bool, let a:=LabelSelection.selected u i j; let f:=LabelSelection.selected (!u) i j
+        (∀ (b : ℕ→ℝ), (∀n,0≤b n) → ∀W : ℝ, sphericalTarget (diffCov Γ) d L b τ a f W →
+          ∀ε>0, ∀ᶠ n in atTop, Experiment.valid (original ((N n)⁻¹•Γ)) Prod.fst (K n) (rawShell (d n) (N n) (L n) a (b n))
+            (ENNReal.ofReal (√(L n*(W+ε)/N n))) (SingleLower.ee (-L n))) ∧
+        ∀ε>0, ∀ᶠ n in atTop, ∀B≥0,Experiment.valid (original ((N n)⁻¹•Γ)) Prod.fst (K n) (rawPrefix (d n) (N n) (L n) a B)
+          (ENNReal.ofReal (√(L n*(envelope (diffCov Γ) τ B a f+ε)/N n))) (SingleLower.ee (-L n)) := by
+  obtain ⟨K,hK,hcov,hw⟩:=raw_common_ball_sharp d N L hτ hL hv hN hΓ i j hij
+  refine ⟨K,hK,hcov,?_⟩
+  intro u
+  exact ⟨fun b hb W h=>(hw u).1 b hb W (Or.inl h),(hw u).2⟩
 
 end
 end ConfidenceBalls.Contact

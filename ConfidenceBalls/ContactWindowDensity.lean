@@ -19,7 +19,7 @@ abbrev ScoreMatrix:=Matrix (Fin 2) (Fin 2) ℝ
 
 def scoreEnergy (G A : ScoreMatrix):=(A*G*A*G).trace
 
-private theorem score_spectrum {G A B : ScoreMatrix} {v : Fin 2→ℝ}
+theorem score_spectrum {G A B : ScoreMatrix} {v : Fin 2→ℝ}
     (hB : B*Bᵀ=G) (he : Bᵀ*A*B=diagonal v) :
     scoreEnergy G A=(v 0)^2+(v 1)^2 := by
   calc

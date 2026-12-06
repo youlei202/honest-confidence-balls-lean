@@ -15,7 +15,7 @@ open scoped ENNReal Topology
 
 noncomputable section
 
-private theorem exact_contact_tails {v L : ℝ} {d : ℕ} (hL : 0<L) (hv : 0<v) (hd : (d:ℝ)=v*L)
+theorem exact_contact_tails {v L : ℝ} {d : ℕ} (hL : 0<L) (hv : 0<v) (hd : (d:ℝ)=v*L)
     {G : DiagnosticMatrix} (hG : G.PosDef) (i j : Fin 2) (hij : i≠j) {K J : ℝ} (hK : 0<K) (hJ : 0<J)
     (hN : ∀ M : Matrix (Fin d) (Fin 2) ℝ,scoreLaw (nominalTilt v G i j) (nominalMatrix v G i j) M≤ENNReal.ofReal (K/√L)•volume)
     (hF : ∀ M : Matrix (Fin d) (Fin 2) ℝ,scoreLaw (competingTilt v G i j) (nominalMatrix v G i j) M≤ENNReal.ofReal (J/√L)•volume) :

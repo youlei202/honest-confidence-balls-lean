@@ -13,6 +13,7 @@ public import ConfidenceBalls.GaussianOrbitPaper
 public import ConfidenceBalls.GaussianRegistryTheorem
 public import ConfidenceBalls.WorkedTheorem
 public import ConfidenceBalls.RawRegistryKnownRates
+public import ConfidenceBalls.RawRegistryPaper
 public import ConfidenceBalls.ContactWindowScale
 public import ConfidenceBalls.ContactWindowTest
 public import ConfidenceBalls.ContactWindowLimit
