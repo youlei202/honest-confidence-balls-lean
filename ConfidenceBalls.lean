@@ -5,13 +5,16 @@ public import ConfidenceBalls.Contact
 public import ConfidenceBalls.Directional
 public import ConfidenceBalls.DiscardedStudies
 public import ConfidenceBalls.FiberSelection
+public import ConfidenceBalls.GaussianFaceReference
 public import ConfidenceBalls.GramReflection
 public import ConfidenceBalls.LowerCovariance
+public import ConfidenceBalls.MultiGaussianFaces
 public import ConfidenceBalls.MultiWishart
 public import ConfidenceBalls.Orbit
 public import ConfidenceBalls.OrbitPadding
 public import ConfidenceBalls.Profile
 public import ConfidenceBalls.RawBoundedProjection
+public import ConfidenceBalls.RawExpLimit
 public import ConfidenceBalls.RawOuter
 public import ConfidenceBalls.SingleUpperPaper
 public import ConfidenceBalls.Spectral

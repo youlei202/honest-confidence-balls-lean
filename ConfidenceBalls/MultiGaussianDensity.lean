@@ -70,7 +70,7 @@ private theorem density_factor (A : Matrix ι ι ℝ) (hA : A.det≠0) (x : ι �
   congr 1
   ring
 
-private theorem factor_of_posDef {G : Matrix ι ι ℝ} (hG : G.PosDef) :
+theorem factor_of_posDef {G : Matrix ι ι ℝ} (hG : G.PosDef) :
     ∃ A : Matrix ι ι ℝ, A.det≠0 ∧ A*Aᵀ=G := by
   let A := CFC.sqrt G
   have hA : A.PosSemidef := (CFC.sqrt_nonneg G).posSemidef
