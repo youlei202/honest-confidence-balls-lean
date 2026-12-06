@@ -2,9 +2,11 @@ module
 
 public import ConfidenceBalls.AnchoredFaces
 public import ConfidenceBalls.Contact
+public import ConfidenceBalls.ContactGaussianEquality
 public import ConfidenceBalls.Directional
 public import ConfidenceBalls.DiscardedStudies
 public import ConfidenceBalls.FiberSelection
+public import ConfidenceBalls.GaussianFacePaper
 public import ConfidenceBalls.GaussianHonestLower
 public import ConfidenceBalls.GramReflection
 public import ConfidenceBalls.LowerCovariance
@@ -15,6 +17,9 @@ public import ConfidenceBalls.OrbitPadding
 public import ConfidenceBalls.Profile
 public import ConfidenceBalls.RawBoundedProjection
 public import ConfidenceBalls.RawPolyLimit
+public import ConfidenceBalls.RawLinear
+public import ConfidenceBalls.RawPolynomialKnown
+public import ConfidenceBalls.RawShapeRates
 public import ConfidenceBalls.RawOuter
 public import ConfidenceBalls.SingleUpperPaper
 public import ConfidenceBalls.Spectral

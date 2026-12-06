@@ -24,6 +24,9 @@ def mean (θ : E σ) (b : σ→ι→ℝ) (r : σ) (j : Option ι) := j.elim (θ 
 
 def model (G : Full ι) (s : State σ ι) := observed G (mean s.1 s.2)
 
+instance (G : Full ι) (s : State σ ι) : IsProbabilityMeasure (model G s) :=
+  inferInstanceAs (IsProbabilityMeasure (observed G (mean s.1 s.2)))
+
 def nominal (J : Finset ι) : Set (State σ ι) := {s | ∀ r j,j∈J→s.2 r j=0}
 
 def coverage (F : Finset (Finset ι)) : Set (State σ ι) := {s | ∃ A∈F,s∈nominal A}
