@@ -1,4 +1,4 @@
-# Honest confidence balls with possibly biased auxiliary data
+# Honest confidence balls with auxiliary data
 
 Lean 4 proofs accompanying the manuscript. A trusted study and one or more auxiliary studies report Gaussian estimates of the same target. Some auxiliary estimates may be biased. Coverage must hold throughout the allowed model, and the reported ball must cover the target **and** have small radius on the same event in the submodel being evaluated.
 
