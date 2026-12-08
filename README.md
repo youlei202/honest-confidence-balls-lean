@@ -1,6 +1,6 @@
 # Honest confidence balls with possibly biased auxiliary data
 
-Lean 4 proofs accompanying the manuscript by Lei You and Jinran Yi. A trusted study and one or more auxiliary studies report Gaussian estimates of the same target. Some auxiliary estimates may be biased. Coverage must hold throughout the allowed model, and the reported ball must cover the target **and** have small radius on the same event in the submodel being evaluated.
+Lean 4 proofs accompanying the manuscript. A trusted study and one or more auxiliary studies report Gaussian estimates of the same target. Some auxiliary estimates may be biased. Coverage must hold throughout the allowed model, and the reported ball must cover the target **and** have small radius on the same event in the submodel being evaluated.
 
 The theorem labels below refer to the manuscript source at revision `d05d91d64c01f3ed70efb286a531f68f0f71cefd`. All eight main-text theorems have complete statistical proofs in Lean. The statements in the Lean files give the precise spaces, hypotheses, loss and quantifiers.
 
