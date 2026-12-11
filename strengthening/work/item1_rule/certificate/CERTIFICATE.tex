@@ -1,0 +1,22 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=19mm]{geometry}
+\usepackage{amsmath}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\Large\bfseries Coverage certificate on \(0\le\|b\|\le11.74\)}\par
+One auxiliary, dimension 25, gate \(\|Y-X\|^2\le78\), \(a=17.66\).
+
+\textbf{Computed with outward rounding.} The switched ball with squared radii 24.5 and 37.652484 has coverage at least \textbf{0.9510115053} throughout the compact interval. Increasing the second radius preserves this lower bound. The 189 integration anchors have minimum lower bound 0.9522718675. The 3,007 certified fine-grid points have minimum lower bound 0.9517927553.
+
+\textbf{Proved here.} Set \(b=se_1\) and \(Y-X=(s+Z,R\omega)\). The independent coordinates have \(Z\sim N(0,2)\) and \(R^2/2\sim\chi^2_{24}\). The independent midpoint has covariance \(I/2\). Put \(v=s+Z,\ L=v^2+R^2\). Conditional coverage at squared radius \(q\) is \(F_{25,\lambda}(2q)\), where \(2\lambda=(s-gv)^2+g^2R^2\). Use \(g=1/3\) for \(L\le78\) and \(g=1-35.32/L\) otherwise.
+
+\textbf{Proved here.} Partition \([-8,8]\times[0,14]\) in \(Z,R\) into squares of side \(h=1/64\), counting zero outside. Jensen's inequality gives the \(Z\)-cell at midpoint \(m\) mass at least \(h\exp(-m^2/4-h^2/48)/(2\sqrt{\pi})\). The \(R\)-cell mass is the difference of endpoint survivals \(e^{-u}\sum_{i=0}^{11}u^i/i!\), \(u=R^2/4\). Multiply independent lower masses. Bound \(L\) by endpoint squares, then \(g\) by outward integer divisions at scale \(2^{15}\). Bound \(|s-gv|\) and \(gR\) by their interval maxima, and round \(\lambda\) up to a multiple of \(1/128\). The CDF decreases with \(\lambda\). Use the smaller of applicable branch lower bounds on a gate-crossing cell.
+
+\textbf{Proved here.} With \(x=\lambda/2,\ k=12.5\), the CDF is the Poisson mixture of \(P(k+j,q)\), where \(P\) is the regularized lower gamma function. Drop weights after \(j=300\) and evaluate the remaining positive polynomial downwards. Compute \(P(t,q)\) by its positive series starting with \(e^{-q}q^t/\Gamma(t+1)\), with successive ratios \(q/(t+i)\), \(i=1,2,\ldots\). For upper bounds use the geometric tail once the ratio is below one. Use the half-integer gamma recurrence and alternating rational Machin sums for \(\pi\). Floor all table weights at scale \(2^{32}\). Sum with integer products and downward shifts; checked marginal sums prevent overflow.
+
+\textbf{Proved here.} Gaussian differentiation gives \(f''(s)=E_s[1_{\rm cover}(Z_0^2-1)]\le1\) for the unit-variance axial residual of \(Y\). Subtract \(H^2t(1-t)/2\) from the chord at fraction \(t\) between anchors \(H=1/16\) apart. This certifies the fine grid (spacing at most \(1/256\)). The TV distance to a nearest point is at most \(0.4/512=0.00078125\).
+
+\textbf{Execution assumptions.} The outward bounds assume correct Python integer and Fraction arithmetic, libmpdec's directed decimal operations and correctly rounded nearest exp, ln and sqrt (expanded by one ulp), and conforming C++ 64-bit integer execution. The certificate uses Python 3.10.12, libmpdec 2.5.1 and g++ 11.4.0. Run \texttt{./run.sh}; see \texttt{grid.csv}, \texttt{anchors.csv}, \texttt{certificate.log} and \texttt{tables.log}. The independent floating-point exploration is separate.
+\end{document}
