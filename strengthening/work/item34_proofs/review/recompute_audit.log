@@ -1,0 +1,57 @@
+=== 1. SUPPLEMENT SHA-256 CHECK ===
+Computed : cab59c4d0083e290f5606ae57a7ca4d893dccc573218840a259cdb402e4b47b9
+Expected : cab59c4d0083e290f5606ae57a7ca4d893dccc573218840a259cdb402e4b47b9
+Match    : True
+
+=== 2. EXACT RATIONAL DESIGN CONSTANTS ===
+det(Gamma) = 191/8000
+s          = 191/2235 (claimed 191/2235: True)
+alpha      = [Fraction(25, 447), Fraction(88, 149), Fraction(158, 447)]
+beta       = [Fraction(88, 149), Fraction(158, 447)] (claimed [1320/2235, 790/2235]: True)
+C          = [[Fraction(41, 40), Fraction(39, 40)], [Fraction(39, 40), Fraction(6, 5)]] (= [[1.025, 0.975], [0.975, 1.2]])
+A = C^-1   = [[Fraction(640, 149), Fraction(-520, 149)], [Fraction(-520, 149), Fraction(1640, 447)]]
+s_1        = 49/410 (claimed 49/410: True), pair weights w^(1) = [Fraction(3, 41), Fraction(38, 41)]
+s_2        = 1/6 (claimed 1/6: True), pair weights w^(2) = [Fraction(1, 6), Fraction(5, 6)]
+R_col^T Gamma R_col == diag(s, C): True
+
+=== 3A. PURE EXACT-RATIONAL (FRACTION) ENCLOSURE OF F2 ===
+Rational check: phi_1(451/100) >= 1.001851423243 > 1
+Rational pair bounds: (451/100)*s_1 = 539/1000 < 0.752, (451/100)*s_2 = 451/600 < 0.752
+Rational label 1: root in [1.6361619929, 1.6361619931], witness loss >= 0.8582580977 > 0.85825
+Rational label 2: root in [1.5121595260, 1.5121595262], witness loss >= 0.9047078530 > 0.90468
+
+=== 3B. OUTWARD-ROUNDED 80-DIGIT MPMATH.IV VERIFICATION OF F2 ===
+q_1(1) enclosed in [4.505241495792883366998624, 4.505241495792883366998624]
+phi_1(4.51) in [1.00185142324271, 1.00185142324271] > 1: True
+Right pair bound label 1: q_1(1)*s_1 in [0.5384313007167105, 0.5384313007167105] < 0.752: True
+Right pair bound label 2: q_1(1)*s_2 in [0.7508735826321472, 0.7508735826321472] < 0.752: True
+Shifted nominal witness cost (z=2/5): exact 894/955 = 0.9361256545 < 1
+
+--- Label i = 1 (free column f = 2) ---
+30-digit switching length c_1 = 1.63616199297326075297707350005
+10-decimal-place value        = 1.636161993 (claimed 1.6361619930)
+Interval [1.6361619929, 1.6361619931] brackets root: True
+Shifted witness loss (Schur)  in [0.85825809770796, 0.85825809795252]
+Shifted witness loss (3x3)    in [0.85825808468014, 0.85825811098033]
+Exceeds claimed 0.85825: True
+Unshifted (z=0) mixture loss  in [0.54945825647942, 0.54945825665829] (< 0.58: True)
+
+--- Label i = 2 (free column f = 1) ---
+30-digit switching length c_2 = 1.51215952612246138854742369329
+10-decimal-place value        = 1.5121595261 (claimed 1.5121595261)
+Interval [1.5121595260, 1.5121595262] brackets root: True
+Shifted witness loss (Schur)  in [0.90470785298252, 0.90470785346395]
+Shifted witness loss (3x3)    in [0.90470783870332, 0.90470786774315]
+Exceeds claimed 0.90468: True
+Unshifted (z=0) mixture loss  in [0.57603983160826, 0.57603983188291] (< 0.58: True)
+
+=== 4. INDEPENDENT FLOATING-POINT CHECK OF F2 OPTIMIZED TABLE ===
+Label 1: c = 1.63616199, left = 0.95318671, right = 0.52488511 (p* = 0.513924)
+Label 2: c = 1.51215953, left = 1.09510016, right = 0.71956910 (p* = 0.538126)
+
+=== 5. INDEPENDENT CHECK OF A3/A4 WITNESS IDENTITY AND RANK-LOSS CONTINUITY ===
+Rank-2 -> Rank-1 continuity error at eps=1e-8: 1.096e-08
+Exact contact label 1: c* = 3.14935337, |S_A3 - S_sup| = (4.44e-15, 5.33e-15), equal-mix g = 1.80142861, rational-cert proj LB = 1.74146071 (> 1.73: True)
+Exact contact label 2: c* = 2.91066821, |S_A3 - S_sup| = (2.66e-15, 7.99e-15), equal-mix g = 1.90179181, rational-cert proj LB = 1.83789337 (> 1.73: True)
+
+ALL INDEPENDENT CHECKS PASSED.

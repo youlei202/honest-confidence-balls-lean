@@ -1,0 +1,3 @@
+dim 2, K=3 q=2: numerical sup radius=0.7071   formula=0.7071
+dim 2, K=3 q=3: numerical sup radius=0.5000   formula=0.5000
+dim 2, K=3 q=1: numerical sup radius=1.0000   formula=1.0000

@@ -1,0 +1,334 @@
+% Result 3: width requirement at a fixed probability. Build: pdflatex item3_fixed_probability.tex (twice).
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\here}{\textsc{Proved here.}\ }
+\newcommand{\given}{\textsc{Manuscript input.}\ }
+\newcommand{\ms}[2]{\texttt{\detokenize{#1}} (lines~#2)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\smalltag}{\mathsf{s}}
+\newtheoremstyle{proofstatement}{7pt}{7pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{proofstatement}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{prop}{Proposition}
+\renewcommand{\theprop}{F\arabic{prop}}
+\newtheorem{cor}[prop]{Corollary}
+\title{Honest balls with a fixed probability of a small report}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textit{Reading convention.} Status applies through the end of each
+paragraph, including its displays. Manuscript labels and lines refer to
+the supplement, \texttt{supplement.tex}. Lemma S1 is proved in the companion
+\texttt{shared\_lemma.tex}. Squared radii below are in $L/n$ units.
+
+\section*{Criteria and the limiting fiber}
+\given Adopt \ms{th:labelbias}{979--1005, 1040--1058}. The $d$ coordinate
+rows of the three study errors are independent Gaussian with covariance
+$\Gamma/n$, $\Gamma\succ0$. The column means are $\theta,\theta+b_1,\theta+b_2$,
+and $b_1=0$ or $b_2=0$. Let $L=\log(1/\delta)\to\infty$,
+$d/L\to\tau\in(0,\infty)$. With $D=(e_1-e_0,e_2-e_0)$, let
+$C=D^\top\Gamma D$, $H=(n/L)(XD)^\top XD$, $U=\sqrt{n/L}(X-\theta\one^\top)$
+and $S=U^\top U$. Put $A_j=\{0,j\}$, $h(S)=D^\top SD$ and
+$g(S)=(\one^\top S^{-1}\one)^{-1}$.
+On $\mathcal H_i(B)$, $b_i=0$ and $n\norm{b_f}^2/L=B$, $f=3-i$;
+the target and orientation are unrestricted. Honesty always means coverage
+at least $1-e^{-L}$ on the union of both full faces.
+
+\here For a ball rule $\mathcal C$ put $Y_L=(n/L)\rad(\mathcal C)^2$.
+With $0<\gamma<1$ fixed, define
+\[
+ V^\gamma_{i,L}(B)=\inf_{\mathcal C\ {\rm honest}}
+ \inf\{y:\inf_{\mathcal H_i(B)}\Prob(Y_L\le y)\ge\gamma\}.
+\]
+The same formula with the event $\{\theta\in\mathcal C,Y_L\le y\}$
+defines the joint variant. For the bounded expected-size criterion set
+\[
+ a_L=\Gamma_{00}\chi^2_{d,1-\delta/2}/L,\qquad
+ E_{i,L}(B)=\inf_{\substack{\mathcal C\ {\rm honest}\\0\le Y_L\le a_L\
+ {\rm a.s.\ at\ all\ states}}}
+ \sup_{\mathcal H_i(B)}\E Y_L .
+\]
+Here $\chi^2_{d,\rho}$ denotes a quantile. This ceiling equals the radius
+squared of the trusted ball at error $\delta/2$, in the displayed units.
+It makes reporting costs finite even on rare observations. We also treat
+the unrestricted expectation infimum in the proof.
+
+\given For $k$ columns write
+\[
+ \W_{v,G}(T)=\tfrac12\{\tr(G^{-1}T)-kv-v\log\det(G^{-1/2}TG^{-1/2}/v)\}.
+\] For face $j$ the
+full cost, its slice, and the profiled diagnostic cost are
+\begin{align*}
+ I_{v,j}(S)&=\min_{0\prec T\preceq S}
+ \{\W_{v,\Gamma}(T)+\tfrac12\tr[\Gamma_{A_j A_j}^{-1}(S-T)_{A_j A_j}]\},\\
+ \Fcal_{v,j}^{\,t}(H)&=\{S\succ0:h(S)=H,\ I_{v,j}(S)\le t\},\qquad
+ \Fcal_{v,j}(H)=\Fcal_{v,j}^{\,1}(H),\\
+ J_{v,j}(H)&=\inf_{b\ge0}N_{v,j}(H,b).
+\end{align*}
+Here $N_{v,j}$ is the conjugate of the diagnostic cumulant $\Lambda_v$
+in \ms{sec:labelbias}{992--1005}. These definitions use
+\ms{eq:ms-profile}{671--688}. The minimum full cost at a prescribed
+$H$ is $J_{v,j}(H)$: contraction gives one inequality and extension with
+the independent all-study GLS residual at its typical value gives equality,
+as in \ms{lb:contact}{1014--1022}. In particular strict inequality
+$J_{v,j}(H)<1$ gives a strict full lift at the very same $H$.
+
+\here Set $H_i^0(B)=\tau C+B e_fe_f^\top$. Define
+\begin{align*}
+ F^{\rm typ}_{\tau,i}(B)&=\max_{S\in\Fcal_{\tau,i}(H_i^0(B))}g(S),\\
+ M^{\rm typ}_{\tau,i}(B)&=\max_{\substack{0\le p\le1\\
+ S_j\in\Fcal_{\tau,j}(H_i^0(B)),\ j=1,2}}
+   g(pS_1+(1-p)S_2),\\
+ T_i(B)&=\max\{F^{\rm typ}_{\tau,i}(B),M^{\rm typ}_{\tau,i}(B)\}.
+\end{align*}
+An empty mixed maximum is $-\infty$. These are fixed-diagnostic versions
+of $F,M$ in \ms{lb:mixed}{1024--1036}. The true slice has strict cost
+zero at its typical Gram. Define $\widehat B_i$ by
+$J_{\tau,f}(H_i^0(\widehat B_i))=1$; this is a different equation from
+the contact $B_i^*(\tau)$ in \ms{lb:contact}{1008--1013}.
+
+\here In fact this switch exists uniquely for any $\Gamma\succ0$.
+Set $A=C^{-1}$, $u=A_{ff}$ and $v_0=A_{if}^2/A_{ii}$, so $u>v_0\ge0$.
+The radial formula in \ms{lb:radial}{1245--1270} gives
+\[
+ J_{\tau,f}(H_i^0(B))
+ =\tfrac12\{B(u-v_0)-\tau\log(1+Bu/\tau)+\tau\log(1+Bv_0/\tau)\}.
+\]
+Indeed the minimizing competing squared length is
+$b=B(A_{if}/A_{ii})^2$ and $\det H_i^0/\det(\tau C)=1+Bu/\tau$.
+Twice the derivative equals $(u-v_0)[1-
+((1+Bu/\tau)(1+Bv_0/\tau))^{-1}]$. The cost starts at zero, is strictly
+increasing for $B>0$ and tends to infinity.
+
+\begin{prop}[Off-switch widths]\label{fixed}
+For any finite $B_L\to B\ne\widehat B_i$, each of $V^\gamma_{i,L}(B_L)$,
+its joint variant, and $E_{i,L}(B_L)$ tends to $T_i(B)$. This also holds
+with the expectation ceiling removed. Convergence is uniform over $B$
+in any compact subset of $[0,\infty)\setminus\{\widehat B_i\}$, with
+the limiting function evaluated at that $B$. One honest rule realizes
+all the upper limits for both labels without knowing $B$ or $\gamma$.
+\end{prop}
+
+\begin{proof}
+\here\emph{Continuity of the realized fiber.}
+For $H$ near $H_i^0(B)$, $v$ near $\tau$, and $t\to1$, bounded costs
+bound the eigenvalues of the optimizing $T$ above and away from zero.
+The trace penalty bounds $(S-T)_{00}$ because $0\in A_j$, so $S_{00}$
+is bounded. The Gram triangle inequality
+$\sqrt{S_{jj}}\le\sqrt{S_{00}}+\sqrt{H_{jj}}$ bounds all of $S$.
+As $S\succeq T$, these are compact positive-definite patches.
+The fixed-dimensional minimization is continuous in $(v,S)$ on the
+interior: compactness gives the lower semicontinuity; in the factor
+representation fix $Y$ with $T=S-Y^\top Y\succ0$ and perturb $S,v$
+to obtain the reverse bound. See also \ms{lem:ms-profile}{690--700},
+\ms{th:ms-front}{733--745} and \ms{cfg:noncentral}{891--896}.
+Thus a sequence of feasible lifts has only feasible limiting lifts.
+
+\here Below the switch both faces have strict lifts at $H_i^0$.
+Mix a closed optimizer on each used face with a strict lift on the same face
+at the same diagnostic. Convexity of $I$ makes the lifts strict and the
+loss changes continuously. To move to $H'$ near $H_i^0$, add
+$D(D^\top D)^{-1}(H'-H_i^0)(D^\top D)^{-1}D^\top$ to each lift.
+This preserves positivity and the strict inequalities for sufficiently
+small perturbations of $(H,v,t)$. Above the switch the other face is
+absent locally, by continuity of the displayed radial cost as a function
+of $(v,H)$ from \ms{lb:radial}{1245--1270}; the true face still has a
+strict lift. This proves lower semicontinuity of the fiber supremum in
+both regimes. For upper semicontinuity, take maximizing lifts and weights
+along a subsequence; use the preceding compactness, passing to a fixed
+list of contributing faces. Each face is convex, so one lift per face
+suffices to describe the convex hull. Consequently its maximum of $g$
+tends to $T_i(B)$ whenever $(v,t,H)\to(\tau,1,H_i^0(B))$ away from
+the switch. This proves continuity in $B$ there as well.
+
+\here\emph{Attainment and finite calibration.}
+Use $v_L=d/L$. For $k=3$, $a=2$ unbiased columns, the pivot
+$Z_{k,a}$ of \ms{th:ms-front}{760--768} bounds the true full cost
+on its generating face, uniformly in the unbounded free mean. Explicitly,
+it is $\W_{v_L,I}(W/L)+\chi^2_{ka}/(2L)$ with independent
+$W\sim\mathrm{Wishart}_k(d-k,I)$ and chi-square term. Take $t_L$ to be
+the maximum of one and its $1-\delta/2$ quantile. Then $t_L\to1$ by the
+same cited calibration. In small dimensions use the trusted ball. For
+other indices, at the observed $H$ minimize over $\one^\top w=1$
+the maximum of $w^\top Sw$ over the union of the two
+$\Fcal^{t_L}_{v_L,j}(H)$. On a nonempty union the minimax identity
+of \ms{th:gram}{269--275} gives precisely $\max_{\conv\cup\Fcal}g$.
+Choose a measurable affine weight within $1/L$ of the infimum
+(rational enumeration on compact fiber graphs as there); use center
+$Xw$ and the actual supremum for that weight as squared radius in scaled
+units. At $H$ singular or the fiber empty choose the trusted ball.
+Return the smaller of the resulting ball and the trusted ball at level
+$1-\delta/2$. If the generating Gram passes and the trusted ball covers,
+the returned ball covers. The union bound proves global honesty, including
+every source orientation and every translation, and gives the pathwise
+ceiling $a_L$. No individual label selection is required.
+
+\here The ceiling does not reduce the limiting fiber value. For any
+feasible $S$ the full cost dominates $\phi_\tau(S_{00}/\Gamma_{00})$,
+where $\phi_\tau(x)=(x-\tau-\tau\log(x/\tau))/2$; this is the anchor
+marginal bound of \ms{th:ms-front}{737--741}. Therefore every feasible
+$S_{00}\le\Gamma_{00}q_\tau(1)$, with $q_\tau(1)$ the upper root
+$\phi_\tau(q)=1$. Use the anchor weight in the minimax to obtain
+$T_i(B)\le\Gamma_{00}q_\tau(1)$. Also $a_L\to\Gamma_{00}q_\tau(1)$:
+the central $\chi^2_d/L$ density has speed-$L$ cost $\phi_\tau$ by the
+scalar Wishart formula in \ms{lem:ms-profile}{690--695}; exponential
+tightness at infinity follows from its moment generating function.
+The tails at $q_\tau(1)\pm\eta$ bracket $\delta/2$ for small $\eta>0$.
+On the nominal sequence, $H-(v_LC+B_Le_fe_f^\top)\to0$ in probability
+by the entry variance bound of Lemma S1. Thus the reported $Y_L$ tends
+in probability to $T_i(B)$. Its law is the same for every orientation
+and translation, with the rational choice depending on $H$ only.
+The ceiling is bounded along the sequence, giving convergence of its
+expectations. For any fixed positive enlargement of $T_i(B)$ the event
+of a covered report below the enlarged cap has probability tending to one.
+This proves all upper bounds, also for the joint variant.
+
+\here\emph{Converse.} Choose any nonnegative cap $y<T_i(B)$. A pure
+lift or two lifts with one mixing weight at $H_i^0(B)$ give loss strictly
+above $y$. The strictification already proved makes their costs strictly
+less than one while preserving this inequality. Strict full costs
+provide admissible fixed mean factors: equivalently use the construction
+of \ms{lem:ms-profile}{690--699} with the required columns exactly zero.
+Apply the fixed-probability branch (P) of Lemma S1 to $r=\sqrt y$.
+Its nominal box is centered at $v_LC+B_Le_fe_f^\top$, even if this
+approaches $H_i^0(B)$ slowly. Its guaranteed kernel mass is of order
+at least $L^{-3/2}$; the fixed alternative density floors therefore
+contradict honesty. The argument holds for any fixed $\gamma>0$ and
+any subsequence, including near minimizers of the cap infimum. The joint
+lower bound follows by event inclusion. If along a subsequence an honest
+rule had worst nominal expectation at most $a<T_i(B)$, choose
+$a<y<T_i(B)$. Markov gives nominal small-report probability at least
+$1-a/y>0$ at that cap. The same contradiction applies, without assuming
+any ceiling for the lower bound.
+
+\here Finally, failure of uniform convergence on a stated compact set
+would furnish a sequence of squared bias lengths and indices with a fixed
+gap. A further subsequence has $B_L\to B$ in the set. The sequential
+bounds and the continuity of $T_i$ proved above contradict that gap.
+\end{proof}
+
+\section*{The worked covariance}
+\begin{cor}[One-sided gaps]\label{worked}
+For $\tau=1$ take the covariance in \ms{eq:ms-example}{804--813},
+\[
+ \Gamma=\begin{pmatrix}1&1/20&0\\1/20&1/8&1/40\\0&1/40&1/5\end{pmatrix}.
+\]
+The two
+label-specific curves in Proposition F1 have strictly separated
+one-sided limits. The envelope for width required under either label
+also has a strict gap at the larger switch.
+\end{cor}
+
+\begin{proof}
+\here As $B$ increases to $\widehat B_i$, compactness bounds the
+left limsup by the closed mixed-or-pure program at $H_i^0(\widehat B_i)$.
+Conversely mix each closed lift with $\Gamma$ in proportion $1-t$.
+Its cost is at most $t<1$ and its diagnostic is exactly
+$H_i^0(t\widehat B_i)$. Sending $t\uparrow1$ proves equality to the
+closed value on the left. The right limit is the single-face value
+there, by the true face's strict lift. One procedure works on both labels. On their union any minimax criterion is bounded below by the larger separate optimum; the common procedure achieves the larger upper bound, since there are only two labels. This gives the common limit away from their two switching points.
+
+\given In the coordinates (full GLS error, two differences), use
+$s=(\one^\top\Gamma^{-1}\one)^{-1}=191/2235$,
+$\alpha=s\Gamma^{-1}\one$, $\beta=(\alpha_1,\alpha_2)^\top
+=(1320,790)^\top/2235$, and
+$C_{11}=1.025,C_{12}=.975,C_{22}=1.2$.
+The GLS noise is independent of the differences; see
+\ms{lb:contact}{1014--1022}, \ms{cor:labels-jump}{1491--1508}.
+In these coordinates $g$ is the Schur complement of $H$, since affine
+estimators are precisely GLS plus a linear combination of the differences.
+
+\here At the switch let $c=\sqrt{\widehat B_i}$,
+$H=C+c^2 e_fe_f^\top$. On the nominal face realize a fluctuation of
+size $z=2/5$ in the independent GLS noise along the bias unit vector.
+The central Gram stays $\operatorname{diag}(s,C)$; the finite-row
+factor becomes $(\beta_f c+z,c e_f^\top)$. Its full cost is at most
+$z^2/(2s)<1$. Set $m=\beta_f c+z$. The top entry/cross column of this
+lift are $s+m^2$ and $mc e_f$. On the competitor take $P=b e_i e_i^\top$
+at its minimizing length $b=c^2(A_{if}/A_{ii})^2$. Its typical
+conditional lift has top entry $s+b\beta_i^2$ and cross column
+\[
+ h_c=HAe_i\, b\beta_i/(1+b A_{ii}).
+\]
+Indeed \ms{cfg:noncentral}{898--907} yields the rank-one cross Gram
+$2HAP/(1+\sqrt{1+4b(AHA)_{ii}})$; the square root here is
+$1+2b A_{ii}$. Equivalently this is the projection formula in
+\ms{sup:perturb}{1774--1779}. The independent GLS lift has the same
+cost as its diagnostic, namely one. Averaging these two Grams gives
+a closed left witness with loss
+\[
+ s+\tfrac12(m^2+b\beta_i^2)-\bar h^\top H^{-1}\bar h,
+ \qquad \bar h=(mc e_f+h_c)/2 .
+\]
+On the right, fit the known pair as a candidate affine weight. Its
+cost-budget-one squared loss is at most $q_1(1)s_i$, by applying the
+scalar marginal bound to the unbiased pair GLS column, or equivalently
+\ms{th:labelbias}{1049--1052} and \ms{cor:labels-jump}{1491--1508}. Here $s_1=49/410$,
+$s_2=1/6$. At the later switch the other label is already on this
+single-face branch.
+
+\noindent\textsc{Computed with outward rounding.}
+The bundled \texttt{typical\_gap.py} brackets the monotone scalar root
+on each label by interval evaluations at the two endpoints and evaluates
+the entire witness expression on that interval. It uses 48-decimal-digit
+\texttt{mpmath.iv} interval arithmetic; the output is in
+\texttt{typical\_gap.log}. The two intervals for $c$ are
+$[1.6361619929,1.6361619931]$ and $[1.5121595260,1.5121595262]$.
+The respective shifted witnesses exceed $.85825$ and $.90468$; the
+unshifted equal-typical mixtures are below $.58$ on both labels.
+The same script checks $\phi_1(4.51)>1$ and $4.51/6<.752$.
+Both left witnesses thus clear both right bounds. This proves the
+three asserted strict comparisons.
+\end{proof}
+
+\noindent\textsc{Computed in floating point.}
+Maximizing the nominal full-Gram loss and its mixture with the
+competing lift at the switching diagnostic gives
+\[
+\begin{array}{c|ccc}
+ i & c & \text{left squared height} & \text{right squared height}\\\hline
+ 1&1.636162& .953187& .524885\\
+ 2&1.512160&1.095100& .719569
+\end{array}
+\]
+\here At unit competing diagnostic cost the minimizing length is unique by
+\ms{lb:radial}{1255--1270}. Equality of full and diagnostic cost forces
+the unique typical independent-noise extension: at the optimal diagnostic
+tilt the strictly convex central and finite-factor minimizations have
+the unique solutions in \ms{cfg:noncentral}{898--907}. In independent
+GLS/difference coordinates the added central residual cost and the
+added finite-row noise square must each vanish. The Schur decomposition
+therefore forces zero central cross block, central GLS entry $s$, and
+finite-row GLS data equal to their mean. This is the equality argument of
+\ms{sec:labelbias}{1640--1653}. Hence fixing this competitor in the
+closed boundary program is justified.
+
+\noindent\textsc{Computed in floating point.} The script
+\texttt{typical\_programmes.py} uses the nominal constraints above,
+a Schur-complement semidefinite objective and a scalar search over
+the mixture weight. Its log records the solver outputs. The four
+optimized heights are estimates; the strict inequalities above have
+independent interval enclosures.
+
+\noindent\textsc{Not proved.} No limiting median, expected width or
+optimal decision at the exact switching diagnostic is asserted. There
+the competitor has cost exactly one and cannot be strictified while
+holding the typical diagnostic fixed. Convergence from a fixed side,
+a moving boundary sequence, and the population quantile at an atom
+are different assertions. The original high-confidence contact in
+\ms{lb:contact}{1008--1013} concerns a different width requirement.
+\end{document}
+
