@@ -1,0 +1,12 @@
+strengthening/work/window/checks/check_window_constants.py:63: RuntimeWarning: invalid value encountered in log
+  H = np.array([[x[0], x[1]], [x[1], x[2]]]); return (np.trace(Cin@H) - 2 - np.log(np.linalg.det(H)/np.linalg.det(Cn)))/2
+label 1: B* = 9.918426618331, competing squared length = 6.519815019582
+  cost of the typical nominal lift (biased study 2): 0.831161260874;  of the competing lift (biased study 1): 1.000000000000
+  g(nominal typical) = 0.12271024, g(competing) = 0.16386683, equal mixture = 1.80142861
+  optimiser: mixed height = 1.9515487940 at p = 0.49854805, cost of the true-face lift = 1.000000000000
+  feasible point with cost 0.999999978661 < 1: value 1.9515487792
+label 2: B* = 8.471989403158, competing squared length = 7.632954169266
+  cost of the typical nominal lift (biased study 1): 0.879296893260;  of the competing lift (biased study 2): 1.000000000000
+  g(nominal typical) = 0.17429309, g(competing) = 0.11833812, equal mixture = 1.90179181
+  optimiser: mixed height = 2.0218217829 at p = 0.50582354, cost of the true-face lift = 1.000000000000
+  feasible point with cost 0.999999985879 < 1: value 2.0218217711
