@@ -1,6 +1,7 @@
 module
 
 public import ConfidenceBalls.AnchoredFaces
+public import ConfidenceBalls.MajorityRadius
 public import ConfidenceBalls.Contact
 public import ConfidenceBalls.ContactGaussianTheorem
 public import ConfidenceBalls.ContactGaussianDimension
@@ -12,6 +13,9 @@ public import ConfidenceBalls.GaussianFacePaper
 public import ConfidenceBalls.GaussianOrbitPaper
 public import ConfidenceBalls.GaussianRegistryTheorem
 public import ConfidenceBalls.WorkedTheorem
+public import ConfidenceBalls.WorkedContactBox
+public import ConfidenceBalls.WorkedLeftLower
+public import ConfidenceBalls.WorkedLeftLimits
 public import ConfidenceBalls.RawRegistryKnownRates
 public import ConfidenceBalls.RawRegistryPaper
 public import ConfidenceBalls.ContactWindowScale
