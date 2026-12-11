@@ -1,0 +1,57 @@
+% Text proposed for the manuscript (a remark only; theorem statements and Lean unchanged).
+% It summarises note_cubic_contact.tex: one-sided density bound, conditional on good pilots,
+% n-N = Theta(L^6), and a necessity statement that holds for the smoothed statistic itself.
+
+% ---------------------------------------------------------------------------
+% (1) supplement.tex: insert immediately after \end{proof} of Corollary~\ref{sup:rawat}
+%     (before \section{Proofs for general Gaussian designs}).
+%     An unnumbered paragraph, so the numbering of all later items is unchanged.
+% ---------------------------------------------------------------------------
+\paragraph{A cubic sample size with exponential moments.}
+In the exponential class, Lemma~\ref{sup:strongcomparison} and Corollary~\ref{sup:rawat} hold under \(L^3=o(n)\)
+with supplied covariance and under \(L^7=o(n)\) with the same covariance pilot. The statistic is unchanged: keep
+\(x=L/N\) and \(v=\sqrt x\). Only the Fourier bound changes. For \(\norm h\le A\sqrt L\) put \(a=h/\sqrt N\). Under
+the tilt, the third absolute moments of centered unit projections are bounded by a constant \(C_3\ge1\) depending
+only on \(K\). By Hölder's inequality the derivative of a unit directional variance along \(ta\) is at most
+\(C_3\norm a\), so the tilted covariance differs from the identity in operator norm by at most
+\(\delta=\eta+C_3A\sqrt x\). Write \(\phi_a\) for the tilted row characteristic function. For \(r_0=1/C_3\) and
+\(\norm s\le r_0\) the centered Taylor expansion gives, eventually,
+\[
+ |\phi_a(s)|\le1-(1-\delta)\norm s^2/2+C_3\norm s^3/6\le1-\norm s^2/4 .
+\]
+Take \(M^2\ge8(D_1\log2+1)\). On \(\norm t\le M\sqrt L\) the first bound at \(s=t/\sqrt N\), raised to the power
+\(N\), gives an integral at most \((2\pi)^{p/2}\exp[O(p\delta+L^{3/2}/\sqrt N)]\). Up to \(r_0\sqrt N\) the
+remaining integral is at most \((2\pi)^{p/2}2^pe^{-M^2L/8}\le(2\pi)^{p/2}e^{-L}\) by the second bound and the
+Gaussian tail estimate. Beyond that radius the smoothing factor gives at most
+\((2\pi)^{p/2}(2/v)^{p/2}e^{-vNr_0^2/4}\), negligible relative to \((2\pi)^{p/2}\) when \(L=o(N)\). Together with
+the normalizer estimate this bounds the log density ratio from above by \(O(L(\eta+v)+L^{3/2}/\sqrt N)+o(1)=o(1)\)
+on the central ball. The tail argument is unchanged. With supplied covariance \(N=n\). The pilot uses
+\(n-N=\Theta(L^6)\) rows, so replacing \(N\) by \(n\) in the reference costs \(O(L^7/n)\) in log density on the
+central ball; for this pilot and reference that cost is not negligible when \(n\asymp L^7\).
+
+For this smoothing and the uncorrected reference the cubic condition is necessary, even with supplied covariance
+and Gaussian rows. Each standardized marginal is then \(N(0,1+v)\), so on \([\sqrt L,\sqrt L+1]\) the log density
+ratio is at least \(-\tfrac12\log(1+v)+Lv/(2(1+v))\). This stays bounded away from zero along a subsequence if
+\(\limsup L^3/n>0\), while the reference probability of that interval is \(e^{-L/2+o(L)}\), which dominates the
+additive error. In a class that contains a centered exponential coordinate (as it does for \(K\ge2\)) a smaller
+smoothing variance would not help: for any \(v\to0\) such a coordinate gives a log density ratio at least \((1-o(1))L^{3/2}/(3\sqrt n)-o(1)\) on the same interval.
+
+% ---------------------------------------------------------------------------
+% (2a) main.tex, INSERT-ONLY variant (the default): add after the existing sentence
+%     "Under the stronger sample-size conditions the same construction gives log density error \(o(1)\)
+%      on that region and outer failure probability \(O(e^{-5L})\)."
+% ---------------------------------------------------------------------------
+With exponential moments the supplement shows that \(L^3=o(n)\) already suffices for this upper bound with
+supplied covariance, and \(L^7=o(n)\) with the covariance pilot used there.
+
+% ---------------------------------------------------------------------------
+% (2b) main.tex, REPLACEMENT variant: replace the existing sentence
+%     "Under the stronger sample-size conditions the same construction gives log density error \(o(1)\)
+%      on that region and outer failure probability \(O(e^{-5L})\)."
+%     by the following. (The first sentence also makes the existing claim one-sided, which is what both
+%     the original proof and the new one establish.)
+% ---------------------------------------------------------------------------
+Under the stronger sample-size conditions the same construction bounds the log density ratio from above by
+\(o(1)\) on that region, with outer failure probability \(O(e^{-5L})\). For an estimated covariance the bound holds
+conditionally on good pilots. With exponential moments the supplement shows that \(L^3=o(n)\) suffices with
+supplied covariance and \(L^7=o(n)\) with the covariance pilot used there.
