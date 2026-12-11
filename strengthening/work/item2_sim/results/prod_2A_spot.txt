@@ -1,0 +1,6 @@
+delta=0.05 c=0 label=1:  screened_union: coverage 0.9999, (a) 7.842, (b) 7.842;  exact_pivot_hull: coverage 0.9971, (a) 2.949, (b) 2.957;  hybrid: coverage 0.9989, (a) 3.191, (b) 3.195;
+delta=0.05 c=0 label=2:  screened_union: coverage 0.9999, (a) 7.844, (b) 7.844;  exact_pivot_hull: coverage 0.9970, (a) 2.950, (b) 2.960;  hybrid: coverage 0.9988, (a) 3.192, (b) 3.196;
+delta=0.05 c=2.73 label=1:  screened_union: coverage 0.9954, (a) 10.819, (b) 10.867;  exact_pivot_hull: coverage 0.9977, (a) 5.359, (b) 5.372;  hybrid: coverage 0.9951, (a) 5.120, (b) 5.155;
+delta=0.05 c=2.73 label=2:  screened_union: coverage 0.9954, (a) 11.014, (b) 11.072;  exact_pivot_hull: coverage 0.9978, (a) 5.844, (b) 5.856;  hybrid: coverage 0.9950, (a) 5.251, (b) 5.292;
+delta=0.01 c=3.35 label=1:  screened_union: coverage 0.9991, (a) 1.975, (b) 1.975;  exact_pivot_hull: coverage 0.9999, (a) 6.145, (b) 6.147;  hybrid: coverage 0.9991, (a) 1.975, (b) 1.975;
+delta=0.01 c=3.35 label=2:  screened_union: coverage 0.9993, (a) 2.754, (b) 2.754;  exact_pivot_hull: coverage 0.9999, (a) 6.866, (b) 6.869;  hybrid: coverage 0.9993, (a) 2.754, (b) 2.754;
