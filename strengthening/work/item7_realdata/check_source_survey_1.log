@@ -1,0 +1,10 @@
+npz arrays: {'Y': (318215,), 'Yhat': (318215,), 'X': (318215, 2)}
+rows: 318215 | band counts: [89008, 41914, 32960, 26991, 21129, 25891, 17461, 17876, 23267, 21718]
+ACS: bias per band (percentage points): [0.75, 0.83, 1.27, 2.14, 1.04, 1.01, 0.67, 0.87, 0.54, 0.59]
+ACS B_D: {500: 0.3, 1000: 0.42, 2000: 0.6} (survey: 0.30 / 0.42 / 0.60)
+PurpleAir columns: ['', 'Date', 'ID', 'State', 'PM25FM', 'AQIcategory', 'PM25PAcor_withholding', 'RH', 'PM25cf1'] | rows: 12430
+distinct (State, ID, Date) keys: 9692
+states with at least 120 keys: ['AK', 'AZ', 'CA', 'IA', 'KS', 'NC', 'OK', 'VT', 'WA', 'WI'] | keys kept: 9368
+PurpleAir corrected B_D: {500: 1.63, 1000: 2.3, 2000: 3.26}
+PurpleAir raw B_D: {500: 11.28, 1000: 15.96, 2000: 22.57}
+(survey: corrected 1.63 / 2.30 / 3.26, raw 11.28 / 15.96 / 22.57)

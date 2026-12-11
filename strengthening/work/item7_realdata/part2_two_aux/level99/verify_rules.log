@@ -1,0 +1,20 @@
+python 3.10.12 (main, Nov 20 2023, 15:14:05) [GCC 11.4.0] numpy 2.2.6 scipy 1.15.3 cvxpy 1.7.5
+nice 10 OMP_NUM_THREADS 1 OPENBLAS_NUM_THREADS 1
+verified 432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6 11 input rows
+dates ['2021-01-11', '2021-02-01', '2021-02-22', '2021-03-01', '2021-03-22', '2021-04-05', '2021-04-19', '2021-05-10'] gamma [1.         0.01060452 0.04456753] extra SD [[0.0, 0.0], [0.08449137627162837, 0.11946522189691178], [0.07994354900961385, 0.12633382485837766], [0.07836514543130828, 0.11981242095936412], [0.082038428188805, 0.15260339732169412], [0.08394795256592974, 0.12194667628120848], [0.08550500396277455, 0.09502414433631043], [0.08007500527456292, 0.03252719737508693]]
+screened_union max absolute [r2, norm2 error] differences [7.10542736e-15 5.68434189e-14]
+exact_pivot_hull max absolute [r2, norm2 error] differences [4.54747351e-13 2.27373675e-13]
+hybrid_no_honesty_proof max absolute [r2, norm2 error] differences [1.42108547e-14 5.68434189e-14]
+100 manuscript calls matched the d<14 fallback and d<16 selection guard
+trusted reference squared cutoffs no slack and with slack 20.090235029663233 20.377017766805572
+contact squared cutoff 33.679809635838126 exact Gaussian fallback probability 0.9999535725635244
+screen cutoffs (np.float64(3.2905267314918945), np.float64(27.868046403382344), np.float64(26.124481558376143)) hull cutoffs (np.float64(21.948291599397578), np.float64(0.8357815705060937)) (np.float64(23.77122214442283), np.float64(0.8665439432812684))
+dates ['2021-01-11', '2021-02-01', '2021-02-22', '2021-03-01'] gamma [1.         0.01060452 0.04456753] extra SD [[0.0, 0.0], [0.08449137627162837, 0.11946522189691178], [0.07994354900961385, 0.12633382485837766], [0.07836514543130828, 0.11981242095936412]]
+screened_union max absolute [r2, norm2 error] differences [3.55271368e-15 5.68434189e-14]
+exact_pivot_hull max absolute [r2, norm2 error] differences [2.27373675e-13 1.13686838e-13]
+hybrid_no_honesty_proof max absolute [r2, norm2 error] differences [7.10542736e-15 5.68434189e-14]
+100 manuscript calls matched the d<14 fallback and d<16 selection guard
+trusted reference squared cutoffs no slack and with slack 13.276704135987625 13.518881993488527
+contact squared cutoff 25.60633541990498 exact Gaussian fallback probability 0.9999620131154004
+screen cutoffs (np.float64(3.2905267314918945), np.float64(19.99735499524761), np.float64(18.466826952903173)) hull cutoffs (np.float64(14.854564542849495), np.float64(0.9740013211973478)) (np.float64(16.421126391354576), np.float64(0.9836514735182126))
+PASS

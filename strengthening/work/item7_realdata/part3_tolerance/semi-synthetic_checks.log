@@ -1,0 +1,11 @@
+Input sha256 432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6
+Including semi-synthetic markers. No realized ball is reported.
+B curve 109 rules checked 122 MC cells 1035 min H 0.952257 min L95 0.9519048123510915 lowest simultaneous limit 0.9513414874234872
+largest order change 4.244493645444436e-12 largest direct change 1.1217471396207657e-11
+B all [('-10%', 19.9472), ('-5%', 16.73585), ('0%', 13.55319), ('+5%', 10.4255), ('+10%', 7.42262)]
+B through_Mar08 [('-10%', 6.64368), ('-5%', 5.40717), ('0%', 4.17938), ('+5%', 2.97112), ('+10%', 1.8217)]
+A curve 108 rules checked 125 MC cells 1035 min H 0.951975 min L95 0.9516218307940295 lowest simultaneous limit 0.9510569443632276
+largest order change 1.7387428163928575e-09 largest direct change 4.954148202784836e-12
+A all [('-10%', 29.63206), ('-5%', 26.16748), ('0%', 22.70707), ('+5%', 19.25306), ('+10%', 15.80965)]
+A through_Mar08 [('-10%', 15.7832), ('-5%', 14.06895), ('0%', 12.3566), ('+5%', 10.64705), ('+10%', 8.94191)]
+PASS

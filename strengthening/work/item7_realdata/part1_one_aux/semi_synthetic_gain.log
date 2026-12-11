@@ -1,0 +1,25 @@
+semi-synthetic seed 237311 nice 10 input 432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6
+interpolation B_early 95 robust_map_50 max absolute posterior-tail error at grid midpoints 1.0834277919258284e-11
+interpolation A_early 95 robust_map_50 max absolute posterior-tail error at grid midpoints 2.0878361539633516e-11
+interpolation B_all 95 robust_map_50 max absolute posterior-tail error at grid midpoints 1.044344472012071e-11
+interpolation A_all 95 robust_map_50 max absolute posterior-tail error at grid midpoints 7.116912614790749e-11
+interpolation B_early 95 robust_map_80 max absolute posterior-tail error at grid midpoints 8.358404246511242e-12
+interpolation A_early 95 robust_map_80 max absolute posterior-tail error at grid midpoints 1.538596819394833e-10
+interpolation B_all 95 robust_map_80 max absolute posterior-tail error at grid midpoints 1.0483308665598656e-11
+interpolation A_all 95 robust_map_80 max absolute posterior-tail error at grid midpoints 4.6283684523862334e-10
+interpolation B_early 99 robust_map_50 max absolute posterior-tail error at grid midpoints 2.255191866584738e-11
+interpolation A_early 99 robust_map_50 max absolute posterior-tail error at grid midpoints 2.7569821425821317e-12
+interpolation B_all 99 robust_map_50 max absolute posterior-tail error at grid midpoints 2.197868623210475e-12
+interpolation A_all 99 robust_map_50 max absolute posterior-tail error at grid midpoints 1.3085980216098747e-11
+interpolation B_early 99 robust_map_80 max absolute posterior-tail error at grid midpoints 4.624826563381923e-12
+semi-synthetic B_early plug-in length 4.179375083270984
+interpolation A_early 99 robust_map_80 max absolute posterior-tail error at grid midpoints 3.7724988063980724e-11
+semi-synthetic A_early plug-in length 12.356598765067
+interpolation B_all 99 robust_map_80 max absolute posterior-tail error at grid midpoints 2.20451087939999e-12
+semi-synthetic B_all plug-in length 13.5531875470407
+interpolation A_all 99 robust_map_80 max absolute posterior-tail error at grid midpoints 1.5650806345357537e-10
+semi-synthetic A_all plug-in length 22.70707067332091
+semi-synthetic completed B_early 52 x 50000
+semi-synthetic completed A_early 52 x 50000
+semi-synthetic completed B_all 52 x 50000
+semi-synthetic completed A_all 52 x 50000

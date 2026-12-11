@@ -1,0 +1,58 @@
+Hash verified {PosixPath('strengthening/work/item7_realdata/sources/acs_ppi/census_healthcare.npz'): '86b01e52488e0415c04ad0c817ebceacb20903eb3dbf419548b89559d544e535', PosixPath('strengthening/work/item7_realdata/sources/purpleair/withheldfinaldataset_Fig7.csv'): 'b58140ecf0b6d4cae0e853d078b786af4f10375961bda17c2b36c93b62b4d7a7'}
+Census 318215 sensor original 12430 complete 12413 keys 9692 retained 9368
+seed 238201 nice 10 R 100000 block 5000 replay True
+{'dataset': 0, 'block': 0, 'reps': 5000, 'digest': '18f5f46a003ffc47911278b0f52ee9ca5ea0a22ab943f596dedc124118ebfc3a'} elapsed 3.41
+{'dataset': 1, 'block': 0, 'reps': 5000, 'digest': '02de14b499a85e2bbfa87e1b807e49ff97f7068d057f536dd1647c7439a0f524'} elapsed 3.41
+{'dataset': 0, 'block': 1, 'reps': 5000, 'digest': 'b63a9875512156d9226c9fc9f83ff3f8866053900e9386940c925eeeed8c9fa3'} elapsed 3.52
+{'dataset': 1, 'block': 1, 'reps': 5000, 'digest': '6ff289ff97678d62cf2e012cf465cf93454c26fa6d57d8e232ef52831150c996'} elapsed 3.52
+{'dataset': 0, 'block': 2, 'reps': 5000, 'digest': 'be0848f582b6867a32c669a8043fcf5d808e3e00f2407c9dac23ab4899eb89c4'} elapsed 5.79
+{'dataset': 1, 'block': 2, 'reps': 5000, 'digest': '7dd7275c0bbeb91ff85531a933056cb5b7afb554ec6ba1ed96f37206b14fa9b7'} elapsed 5.79
+{'dataset': 0, 'block': 3, 'reps': 5000, 'digest': '7e282eb1e18f03a057958cdcdf8c807246f9a347107e6b15167105ca051fd850'} elapsed 6.78
+{'dataset': 1, 'block': 3, 'reps': 5000, 'digest': '84b642e0054d43ebd36b206428f20a2ddb489b6e883da0ec5b2d9b211cd88a54'} elapsed 6.78
+{'dataset': 0, 'block': 4, 'reps': 5000, 'digest': 'd2cad011fd9722b464d873b452fe74d0741894e454869d8c88e4f8ca16d8ebf1'} elapsed 8.11
+{'dataset': 1, 'block': 4, 'reps': 5000, 'digest': 'd2f8877434970720acce2352fdfff6a7cf750e9f56bd9313872aa1f66e882612'} elapsed 8.11
+{'dataset': 0, 'block': 5, 'reps': 5000, 'digest': '330de01ed3dbdbb13e9e59fff4e8b7c6e179e077995a9781c5c9184461530f7e'} elapsed 9.1
+{'dataset': 1, 'block': 5, 'reps': 5000, 'digest': '3e74af7344c41d98667a2443b7446a0aa96797542f3a09161ae906e530726279'} elapsed 9.1
+{'dataset': 0, 'block': 6, 'reps': 5000, 'digest': '37fd8aacc5e8bcea415cc681e84af139610b3d0bddc459396acb76627f7b00b6'} elapsed 11.39
+{'dataset': 1, 'block': 6, 'reps': 5000, 'digest': '2e214d5e26c7f21d1b98e9fb3659f57deeb2e2c360858e4dee7bbf244fbdbd14'} elapsed 11.39
+{'dataset': 0, 'block': 7, 'reps': 5000, 'digest': 'cb327103ede8c59a689af873372305db12e5964535458c505755b03837ff10f1'} elapsed 12.32
+{'dataset': 1, 'block': 7, 'reps': 5000, 'digest': 'd8056b747bc0cc06365e3eac0211b265e74241d147ef67057e430b2402d48dd3'} elapsed 12.32
+{'dataset': 0, 'block': 8, 'reps': 5000, 'digest': '17bdde3e4128b4e78cc0d1e3dbabacb972ec6781c09177443bc12a36e7376d52'} elapsed 13.7
+{'dataset': 1, 'block': 8, 'reps': 5000, 'digest': '4a2a32bcd148c96a70f2b4ddff2bb7fbf55e720d33b371fcb1b94bed7d78fef7'} elapsed 13.7
+{'dataset': 0, 'block': 9, 'reps': 5000, 'digest': '7a3591d0fb191df5375f0c46408499af3bf08cf2defbee2859b9d3dbc7280c32'} elapsed 14.76
+{'dataset': 1, 'block': 9, 'reps': 5000, 'digest': '73d30fff10a092300bc59c9aa875e8d47b0edcdb3f16a7142070f561b3e4592a'} elapsed 14.76
+{'dataset': 0, 'block': 10, 'reps': 5000, 'digest': '9c72d390a4bef6e780ae51075fa4032ad5fa0d813ccaf9be79ea5a0a6b5f11b9'} elapsed 16.92
+{'dataset': 1, 'block': 10, 'reps': 5000, 'digest': 'd447b9cf36284e29c3d4f782bccc00e3b53288284f9227203cadf30833783ef3'} elapsed 16.92
+{'dataset': 0, 'block': 11, 'reps': 5000, 'digest': 'c455c44e68bc5a9a19e67c2f3737ba6c1960142887fe6167322d6095408c2ea2'} elapsed 17.84
+{'dataset': 1, 'block': 11, 'reps': 5000, 'digest': 'ae81efb6f12c7c7e41b5e7bd0bb87cf6b40f43295741b5ca94470a671d0bc3ff'} elapsed 17.84
+{'dataset': 0, 'block': 12, 'reps': 5000, 'digest': 'c8b7cf139a1fde60dee53dcca04d6e19bb3278bb9741523caaa8f743b681ae9b'} elapsed 19.27
+{'dataset': 1, 'block': 12, 'reps': 5000, 'digest': '8567ecba49f256fb7a5959f6dbeba6b9807253747207adc3a7da97dde79c1bef'} elapsed 19.27
+{'dataset': 0, 'block': 13, 'reps': 5000, 'digest': 'e7c551d966971591585b86de588556143212ad73413810b8842d9c54540af37b'} elapsed 20.37
+{'dataset': 1, 'block': 13, 'reps': 5000, 'digest': '0827d9c9797e97fcd0785a1d0630de961e73ffe82241050f506ba0c976aafcbb'} elapsed 20.37
+{'dataset': 0, 'block': 14, 'reps': 5000, 'digest': '51d01a047236bba34f5db122a271488344a5b58522f96e2e6773bbca6d4e39ae'} elapsed 22.47
+{'dataset': 1, 'block': 14, 'reps': 5000, 'digest': 'f22b4dd3eb3b034549ba4a4a4488bad957e450d6c20fe39d268e085da0b6638f'} elapsed 22.47
+{'dataset': 0, 'block': 15, 'reps': 5000, 'digest': 'd17fc0091987fb6fddbd1d181b4a05d48a5bc596f958e0fad17feb326a8482fe'} elapsed 23.43
+{'dataset': 1, 'block': 15, 'reps': 5000, 'digest': '55471167a5959e814d06b64d69ef18da7bf5495d07634fb7eebe2423c37fb74b'} elapsed 23.43
+{'dataset': 0, 'block': 16, 'reps': 5000, 'digest': '3b67bd4f7b9b2567b5348c42280f7f2b66c2285284ba7ca078a52301ecb91d70'} elapsed 24.86
+{'dataset': 1, 'block': 16, 'reps': 5000, 'digest': '56108894aca841229aa7a36f4d1656b6ee3cbbe18747cc71deadcbd3654bc420'} elapsed 24.86
+{'dataset': 0, 'block': 17, 'reps': 5000, 'digest': '515de560b133a0767c70852eea1b4f0a8c1372d0614ba348ffc794ddf29c8cc6'} elapsed 25.98
+{'dataset': 1, 'block': 17, 'reps': 5000, 'digest': 'd94f7af4f0ab14a8e313c32c09f56a4dd5310ebf8d43a43a38154d14c1dea0f3'} elapsed 25.98
+{'dataset': 0, 'block': 18, 'reps': 5000, 'digest': 'a64eec7bbb6c2fa49ce2657e1230c1ba7e49f49daf3f2ccf5d6285d071015ca9'} elapsed 28.04
+{'dataset': 1, 'block': 18, 'reps': 5000, 'digest': '160fc023ee5b56421a1931a52e9d4f5f182d2104d4e4d58b757231532665cd83'} elapsed 28.04
+{'dataset': 0, 'block': 19, 'reps': 5000, 'digest': '5e809c7839a4c21022eca35d11aff023740d9ad89ed8bbbce3152f3388192d41'} elapsed 28.99
+{'dataset': 1, 'block': 19, 'reps': 5000, 'digest': '1a97235f117fb2f5d76c5a173d61e6e6d285a31104db0d049af7ac665660275b'} elapsed 28.99
+PASS 40 blocks
+calibration.csv: OK
+cap_checks.csv: OK
+conditional_envelopes.csv: OK
+conditional_quadrature.csv: OK
+coordinates.csv: OK
+counts.csv: OK
+draw_hashes.csv: OK
+frame_groups.csv: OK
+gated_results.csv: OK
+gaussian_trusted_check.csv: OK
+geometry.csv: OK
+matrices.csv: OK
+paired_results.csv: OK
+search.csv: OK

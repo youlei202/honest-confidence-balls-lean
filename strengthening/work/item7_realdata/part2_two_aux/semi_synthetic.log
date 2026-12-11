@@ -1,0 +1,40 @@
+Semi-synthetic, seed 2026121005 replications 100000 lambda grid [1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35, 0.3, 0.275, 0.25, 0.225, 0.2, 0.175, 0.15, 0.125, 0.1, 0.09, 0.08, 0.07, 0.06, 0.05, 0.04, 0.03, 0.02, 0.01, 0.0]
+semi-synthetic d 8 bias norms [21.31060852 13.55318755] separation 9.6728746874874
+semi-synthetic 8 1.0 screened_union coverage, smaller, median, p95 0.0 1.0 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 1.0 exact_pivot_hull coverage, smaller, median, p95 0.0 0.0 1.368666322325919 1.4162770335871646
+semi-synthetic 8 1.0 hybrid_no_honesty_proof coverage, smaller, median, p95 0.0 1.0 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.5 screened_union coverage, smaller, median, p95 0.0 1.0 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.5 exact_pivot_hull coverage, smaller, median, p95 0.0 0.0 2.032493288587073 2.0801537620297537
+semi-synthetic 8 0.5 hybrid_no_honesty_proof coverage, smaller, median, p95 0.0 1.0 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.1 screened_union coverage, smaller, median, p95 0.02093 0.99998 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.1 exact_pivot_hull coverage, smaller, median, p95 0.00203 0.0 2.630786704204416 2.6783933401570446
+semi-synthetic 8 0.1 hybrid_no_honesty_proof coverage, smaller, median, p95 0.02093 0.99998 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.05 screened_union coverage, smaller, median, p95 0.80157 0.99969 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.05 exact_pivot_hull coverage, smaller, median, p95 0.53665 0.0 2.7075619250268756 2.755113458312309
+semi-synthetic 8 0.05 hybrid_no_honesty_proof coverage, smaller, median, p95 0.80157 0.99969 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.02 screened_union coverage, smaller, median, p95 0.98962 0.99883 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.02 exact_pivot_hull coverage, smaller, median, p95 0.96989 0.0 2.75375497477365 2.8013373771026284
+semi-synthetic 8 0.02 hybrid_no_honesty_proof coverage, smaller, median, p95 0.98962 0.99883 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.0 screened_union coverage, smaller, median, p95 0.99701 0.99751 0.2545007334897991 0.2545007334897991
+semi-synthetic 8 0.0 exact_pivot_hull coverage, smaller, median, p95 0.99875 0.0 2.784607094494006 2.832190322747961
+semi-synthetic 8 0.0 hybrid_no_honesty_proof coverage, smaller, median, p95 0.99701 0.99751 0.2545007334897991 0.2545007334897991
+semi-synthetic d 4 bias norms [9.55073348 4.17937508] separation 5.442927689901535
+semi-synthetic 4 1.0 screened_union coverage, smaller, median, p95 0.0 1.0 0.270008409282405 0.270008409282405
+semi-synthetic 4 1.0 exact_pivot_hull coverage, smaller, median, p95 0.0 0.10876 1.0455399616173744 1.106100971603151
+semi-synthetic 4 1.0 hybrid_no_honesty_proof coverage, smaller, median, p95 0.0 1.0 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.5 screened_union coverage, smaller, median, p95 0.0 1.0 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.5 exact_pivot_hull coverage, smaller, median, p95 0.0 0.0 1.3607588070848786 1.4212865315582885
+semi-synthetic 4 0.5 hybrid_no_honesty_proof coverage, smaller, median, p95 0.0 1.0 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.1 screened_union coverage, smaller, median, p95 0.94292 0.99944 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.1 exact_pivot_hull coverage, smaller, median, p95 0.87539 0.0 1.615260312432413 1.6758993165141476
+semi-synthetic 4 0.1 hybrid_no_honesty_proof coverage, smaller, median, p95 0.94292 0.99944 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.05 screened_union coverage, smaller, median, p95 0.99095 0.99863 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.05 exact_pivot_hull coverage, smaller, median, p95 0.9829 0.0 1.6471433967073361 1.7078176425374454
+semi-synthetic 4 0.05 hybrid_no_honesty_proof coverage, smaller, median, p95 0.99095 0.99863 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.02 screened_union coverage, smaller, median, p95 0.99664 0.99798 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.02 exact_pivot_hull coverage, smaller, median, p95 0.99661 0.0 1.6663013303935998 1.726972077436767
+semi-synthetic 4 0.02 hybrid_no_honesty_proof coverage, smaller, median, p95 0.99664 0.99798 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.0 screened_union coverage, smaller, median, p95 0.99743 0.99745 0.270008409282405 0.270008409282405
+semi-synthetic 4 0.0 exact_pivot_hull coverage, smaller, median, p95 0.99911 0.0 1.6790718862611471 1.7397392109229521
+semi-synthetic 4 0.0 hybrid_no_honesty_proof coverage, smaller, median, p95 0.99743 0.99745 0.270008409282405 0.270008409282405
+complete 462 semi-synthetic rows

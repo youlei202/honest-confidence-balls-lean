@@ -1,0 +1,24 @@
+Running calibrate.py at nice 10
+Running check_quadrature.py at nice 10
+Running rules.py at nice 10
+Running screen.py at nice 10
+Running observed.py at nice 10
+Running semi_synthetic_gain.py at nice 10
+Running fig_real.py at nice 10
+Running fig_semi_synthetic.py at nice 10
+Running audit.py at nice 10
+Running audit_semi_synthetic.py at nice 10
+Completed both levels and audits.
+calibration.csv: OK
+calibration_search.csv: OK
+conditional_bounds.csv: OK
+quadrature_profile.csv: OK
+quadrature_summary.csv: OK
+real_balls.csv: OK
+real_centres.csv: OK
+real_scenarios.csv: OK
+screen_cells.csv: OK
+screen_summary.csv: OK
+semi_synthetic_gain.csv: OK
+semi_synthetic_landmarks.csv: OK
+waves.csv: OK

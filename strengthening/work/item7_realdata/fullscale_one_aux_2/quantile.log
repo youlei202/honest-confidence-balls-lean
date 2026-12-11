@@ -1,0 +1,8 @@
+100000 quantiles seconds 1.4108965122140944
+gamma expansion max absolute difference 1.4566126083082054e-13
+mesh check maximum relative change 2.5202062658991053e-14
+rank 1.. 12 maximum absolute difference 1.84385839929746e-12
+100000 quantiles seconds 1.6457719099707901
+gamma expansion max absolute difference 1.0018652574217413e-12
+mesh check maximum relative change 3.143263427318743e-12
+rank 1.. 20 maximum absolute difference 9.166711834041052e-11

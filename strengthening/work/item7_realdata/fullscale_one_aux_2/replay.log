@@ -1,0 +1,61 @@
+SHA256 verified for three transport files. Rows before join 12198 10409 15560 retained 7878 correlation 0.9947817819445919 identical fraction 0.14737242955064736
+Galaxy SHA256 verified. Rows 16743 retained 5936 boundary ties 0
+seed 238401 nice 10 R 100000 block 5000 replay True
+{'dataset': 0, 'block': 0, 'reps': 5000, 'digest': 'b3521cd7df6cde16b1691034e089010789ea2eed1ad76f03978737ed3b21b98f'} elapsed 1.88
+{'dataset': 1, 'block': 0, 'reps': 5000, 'digest': 'ef09dcbc48ff89b5d70785fca5e9bf3393ee7241055869575191dfcc76241167'} elapsed 2.08
+{'dataset': 0, 'block': 1, 'reps': 5000, 'digest': '7061b161e8c0643ddc249dccd276063ce15c79f84cfad29301eb5bf17c7e347d'} elapsed 2.08
+{'dataset': 1, 'block': 1, 'reps': 5000, 'digest': '5eafa8ccf297083932f46e304c09deeadc4804891256ef9eb5cb70dee2feb1fa'} elapsed 2.08
+{'dataset': 0, 'block': 2, 'reps': 5000, 'digest': '0b98714ba9abb9ecc28dfe86251699639d1c0d268935e266bae890f0d7dd5dc0'} elapsed 3.65
+{'dataset': 1, 'block': 2, 'reps': 5000, 'digest': '50836d6b135c1a5ff741fd99e9987867cc1ff951c8514dff8c95cbec20a359ab'} elapsed 3.66
+{'dataset': 0, 'block': 3, 'reps': 5000, 'digest': 'a9a8563dfce3b966bd02bc957e86ea17a38ac806458ec3eab9777a6beea9511f'} elapsed 3.69
+{'dataset': 1, 'block': 3, 'reps': 5000, 'digest': '5370430527e2d9ce62c86c8e44a05c5ed418f3a0db074d7f544fb0fc90880a8e'} elapsed 4.03
+{'dataset': 0, 'block': 4, 'reps': 5000, 'digest': 'c2cf32133162206abd4b8e7719285c130210d15d2bbd31b31c6789ec605b425e'} elapsed 5.46
+{'dataset': 1, 'block': 4, 'reps': 5000, 'digest': '4161519e4a9a737a03ff8dd553b8a562e875358957df522fbd82d914fa3370b5'} elapsed 5.46
+{'dataset': 0, 'block': 5, 'reps': 5000, 'digest': '673d4018bece36c4305e377f6f10651638c2b1f8e1e2b1df48917a22aa774bbd'} elapsed 5.51
+{'dataset': 1, 'block': 5, 'reps': 5000, 'digest': '08c2492741105e3e286e72dee6f16c34f1ed859ba393ca89e953ac7e47ae7699'} elapsed 5.99
+{'dataset': 0, 'block': 6, 'reps': 5000, 'digest': '00fb11accf5af64d9d632fa7d5984c3c102243ead59fbae3bb0273a8096714db'} elapsed 7.23
+{'dataset': 1, 'block': 6, 'reps': 5000, 'digest': 'b8908f989eb980813d6046ac41e67373ec9978685560b981aa0738dc0287afc5'} elapsed 7.23
+{'dataset': 0, 'block': 7, 'reps': 5000, 'digest': '711e6ad0927064741ae947230f2cfdf4af7d86759931414de32c3da2626b2acb'} elapsed 7.32
+{'dataset': 1, 'block': 7, 'reps': 5000, 'digest': 'aadee91a4d23c1b8388ae6c149f1889cfc026b436175b20e874943f2dc78f13c'} elapsed 7.87
+{'dataset': 0, 'block': 8, 'reps': 5000, 'digest': '6c5ea49146a00072354f4f584612c7d49787ddcc04fabb6cf176439b92d09a83'} elapsed 9.04
+{'dataset': 1, 'block': 8, 'reps': 5000, 'digest': 'f0ce7b32d2fb65b7276c6257c442beac7c7f23ba79e9ba9414b64c89bd759b9a'} elapsed 9.04
+{'dataset': 0, 'block': 9, 'reps': 5000, 'digest': '3f226c1216e29d31c45ca5d5fe89c15f8c1a77b49a1876a884b5d01fe3cdfc2c'} elapsed 9.13
+{'dataset': 1, 'block': 9, 'reps': 5000, 'digest': '9ec10a106781ae969bfaf4c126752550e19d498b627cc730d327ce260a5383e4'} elapsed 9.82
+{'dataset': 0, 'block': 10, 'reps': 5000, 'digest': 'f5b1c8f63a287c9d2425adc412684ea4441dd7c1acc27c882272637f4540385e'} elapsed 10.81
+{'dataset': 1, 'block': 10, 'reps': 5000, 'digest': 'e54feac7f327878d5573840c6f012b53c2646e681365091d598c9751d2b6221c'} elapsed 10.81
+{'dataset': 0, 'block': 11, 'reps': 5000, 'digest': '95fc148b2e895fd1b6c14dbab30a2a5b899542ff202021868c35b65943165f2e'} elapsed 10.92
+{'dataset': 1, 'block': 11, 'reps': 5000, 'digest': '6b7cd7ac6495bed52bfe0339397ee6d83d1b24ac890f26cbfb5acf00b1cfc93e'} elapsed 11.68
+{'dataset': 0, 'block': 12, 'reps': 5000, 'digest': '16754d2821e4dc092c6aaacf9849ca8f9a3ad79aa1dc43fe2c343ffd82e7c013'} elapsed 12.6
+{'dataset': 1, 'block': 12, 'reps': 5000, 'digest': '26f8f15c359ba4f47e4542c00dd9f337e6d001ed4cca4e3ef9a65baaa83fe4ac'} elapsed 12.6
+{'dataset': 0, 'block': 13, 'reps': 5000, 'digest': '05ce82305d2bce4adc311bf9b2c33534020fa070c774e1c8cf0af825cd99bd23'} elapsed 12.72
+{'dataset': 1, 'block': 13, 'reps': 5000, 'digest': 'd73e4029b1530cf432223894d49d5e29fc313dba2985bcbbaca6b1163ac6b326'} elapsed 13.63
+{'dataset': 0, 'block': 14, 'reps': 5000, 'digest': '34ff8748a0be837344cbb24211ea80062baff2e3cc25f858bcefa8e2db8702b8'} elapsed 14.44
+{'dataset': 1, 'block': 14, 'reps': 5000, 'digest': 'd20c0898c8b182c3aa574c189138a436e6060acba341d2b0443b672231fafc74'} elapsed 14.44
+{'dataset': 0, 'block': 15, 'reps': 5000, 'digest': '97d0c557c370497ca7cfc4cb2915e1137c1976caf9f183c4c1a5f58bdf4e9de6'} elapsed 14.52
+{'dataset': 1, 'block': 15, 'reps': 5000, 'digest': '8801b01f3851934942f0c68023211013461e56a1cb1eca5a62fe2977d50bf4ec'} elapsed 15.49
+{'dataset': 0, 'block': 16, 'reps': 5000, 'digest': '4843fc721a787f4291822815fc5553c679521268b9dd283456616bdd02480689'} elapsed 16.21
+{'dataset': 1, 'block': 16, 'reps': 5000, 'digest': '6507aa5e8e76073916706a04fd48677ce8b004caf2929af969fb62560f4ee5fe'} elapsed 16.34
+{'dataset': 0, 'block': 17, 'reps': 5000, 'digest': '5db9b96260735df1f1bfb5fe3706525bf5076b7149a574aa83a5ab4dfc8f5da5'} elapsed 16.36
+{'dataset': 1, 'block': 17, 'reps': 5000, 'digest': 'd5d8efd4e89b5094365505e2f15feb1b0cebbbd11c1d288fe0f295062fd1bc7a'} elapsed 17.47
+{'dataset': 0, 'block': 18, 'reps': 5000, 'digest': '9c1736f5a1710012169d7f6a6f1dffbe022d0067bafa9f5f4ef1ca9cf647ae13'} elapsed 18.0
+{'dataset': 1, 'block': 18, 'reps': 5000, 'digest': '0083dab6313b41bbb2a707d372a3ac6f55755d483f60485a37f83e2ff089b50b'} elapsed 18.12
+{'dataset': 0, 'block': 19, 'reps': 5000, 'digest': '0e63d65e53c6dc648283fe77366c52d869e9705e90b9f2ffef7372c8dfcf4293'} elapsed 18.16
+{'dataset': 1, 'block': 19, 'reps': 5000, 'digest': 'f908c03e9d4486e789f289eab0bea7e0ea2a97b77ec34bbe0f76522d97aa5771'} elapsed 19.32
+PASS 40 blocks
+calibration.csv: OK
+cap_checks.csv: OK
+conditional_envelopes.csv: OK
+conditional_quadrature.csv: OK
+coordinates.csv: OK
+counts.csv: OK
+draw_hashes.csv: OK
+frame_groups.csv: OK
+galaxy_singularity.csv: OK
+gated_results.csv: OK
+gaussian_gate_pool_check.csv: OK
+gaussian_trusted_check.csv: OK
+geometry.csv: OK
+matrices.csv: OK
+paired_results.csv: OK
+search.csv: OK
+calibration_mc.csv: OK

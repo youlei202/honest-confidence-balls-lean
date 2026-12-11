@@ -1,0 +1,33 @@
+census insurance prediction: frame 318215, d=10, smallest group share 0.0549 (expected draws at n=500: 27.4)
+   trusted correlations between coordinates: min -0.1092, max -0.0518
+   variance ratio auxiliary/trusted at m=n, per coordinate: min 0.4559, max 0.9578; trace ratio 0.8939
+   m=1n: standard-error ratio range 0.6752 to 0.9787
+   m=5n: standard-error ratio range 0.3020 to 0.4377
+   m=20n: standard-error ratio range 0.1510 to 0.2188
+   n=500: B_W=0.470  B_D=0.300
+   n=1000: B_W=0.664  B_D=0.425
+   n=2000: B_W=0.939  B_D=0.601
+   n=5000: B_W=1.485  B_D=0.950
+   n=10000: B_W=2.100  B_D=1.343
+air sensors, corrected: frame 9368, d=10, smallest group share 0.0133 (expected draws at n=500: 6.7)
+   trusted correlations between coordinates: min -0.2594, max -0.0130
+   variance ratio auxiliary/trusted at m=n, per coordinate: min 0.6215, max 1.4076; trace ratio 0.8413
+   m=1n: standard-error ratio range 0.7884 to 1.1864
+   m=5n: standard-error ratio range 0.3526 to 0.5306
+   m=20n: standard-error ratio range 0.1763 to 0.2653
+   n=500: B_W=1.553  B_D=1.629
+   n=1000: B_W=2.197  B_D=2.303
+   n=2000: B_W=3.107  B_D=3.257
+   n=5000: B_W=4.912  B_D=5.150
+   n=10000: B_W=6.947  B_D=7.283
+air sensors, raw: frame 9368, d=10, smallest group share 0.0133 (expected draws at n=500: 6.7)
+   trusted correlations between coordinates: min -0.2594, max -0.0130
+   variance ratio auxiliary/trusted at m=n, per coordinate: min 1.8691, max 4.8839; trace ratio 2.3794
+   m=1n: standard-error ratio range 1.3672 to 2.2099
+   m=5n: standard-error ratio range 0.6114 to 0.9883
+   m=20n: standard-error ratio range 0.3057 to 0.4942
+   n=500: B_W=18.229  B_D=11.284
+   n=1000: B_W=25.779  B_D=15.958
+   n=2000: B_W=36.457  B_D=22.568
+   n=5000: B_W=57.644  B_D=35.683
+   n=10000: B_W=81.521  B_D=50.463
