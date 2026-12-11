@@ -1,0 +1,7 @@
+   conditional coverage given the auxiliary at distance s (cholesterol m=20n, d=12; inner/trusted radius 0.71736; se .0002): 0: 0.9991  3: 0.9706  4.54: 0.9508  6: 0.9773  10: 0.9686  16: 0.9583  40: 0.9517
+   conditional coverage given the auxiliary at distance s (galaxy m=20n, d=20; inner/trusted radius 0.66355; se .0002): 0: 1.0000  3: 0.9828  4.87: 0.9513  6: 0.9768  10: 0.9855  16: 0.9685  40: 0.9537
+cholesterol n=1000 m=20n: B_W 0.301; 40000 resamples (se about 0.0011): trusted 0.9510  gated 0.9949  smaller and covered 0.9486  inner branch 0.9528
+cholesterol n=5000 m=20n: B_W 0.673; 10000 resamples (se about 0.0022): trusted 0.9465  gated 0.9926  smaller and covered 0.9367  inner branch 0.9427
+galaxy n=500 m=20n: B_W 1.061; 40000 resamples (se about 0.0011): trusted 0.9445  gated 0.9981  smaller and covered 0.9259  inner branch 0.9275
+galaxy n=2000 m=20n: B_W 2.121; 40000 resamples (se about 0.0011): trusted 0.9492  gated 0.9921  smaller and covered 0.8234  inner branch 0.8311
+galaxy n=5000 m=20n: B_W 3.354; 10000 resamples (se about 0.0022): trusted 0.9491  gated 0.9751  smaller and covered 0.5224  inner branch 0.5471

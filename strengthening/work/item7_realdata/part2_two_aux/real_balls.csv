@@ -1,0 +1,15 @@
+d,rule,radius,ratio_to_trusted,branch,kept,rejected,inside_minus10,inside_minus05,inside_base,inside_plus05,inside_plus10
+8,screened_union,1.0071554387268986,0.2545007334897991,screen,B,A,False,False,False,False,False
+8,exact_pivot_hull,5.369317940237569,1.3567869482566923,hull,AB,none,False,False,False,False,False
+8,hybrid_no_honesty_proof,1.0071554387268986,0.2545007334897991,screen,B,A,False,False,False,False,False
+8,manuscript,5.418843410786616,1.3693016685237966,dimension guard,unused,not tested,False,False,True,True,True
+8,trusted,3.957377351791669,1.0,trusted only,unused,not tested,False,False,False,True,False
+8,revealed_A,0.4053800021108624,0.10243652956858665,assumed valid,A,not tested,False,False,False,False,False
+8,revealed_B,0.8174261082596629,0.20655753434520976,assumed valid,B,not tested,False,False,False,False,False
+4,screened_union,0.8371044767205549,0.270008409282405,screen,B,A,False,False,False,False,False
+4,exact_pivot_hull,3.1981992880460353,1.0315805569651737,hull,AB,none,False,False,False,False,False
+4,hybrid_no_honesty_proof,0.8371044767205549,0.270008409282405,screen,B,A,False,False,False,False,False
+4,manuscript,4.661659909250796,1.5036204102544146,dimension guard,unused,not tested,True,True,True,True,True
+4,trusted,3.100290390752302,1.0,trusted only,unused,not tested,False,True,True,True,False
+4,revealed_A,0.31758298828350323,0.10243652956858665,assumed valid,A,not tested,False,False,False,False,False
+4,revealed_B,0.6403883388679423,0.20655753434520974,assumed valid,B,not tested,False,False,False,False,False

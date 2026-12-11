@@ -1,0 +1,19 @@
+Input and compilation
+432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6  ../prepared/vaccine_waves.csv
+755880c3b528b0736f0c993548e331f33d91788e1e8ab382432474a5d3f98362  ../prepare_vaccine.py
+7dadf814e2cabff73d47c5dfd4848c3d216ef26dfcf1bceb894d3a56d09b621f  ../../item1_rule/rule_family.py
+81a3ad9fc857cdf7b6cc1413ff6fcb8abf7b4f38429a1162e398a0c0cab3964e  ../../item1_rule/calibrate_grid.py
+input 11 nice 10 python 3.10.12 numpy 2.2.6 scipy 1.15.3 matplotlib 3.9.2
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Running calibrate
+Running verify
+Running simulate
+Running bounds
+Running semi-synthetic_positions
+Running semi-synthetic_figure
+Running semi-synthetic_checks
+All checks passed

@@ -1,0 +1,4 @@
+coverage_single.csv 2040 rows, 280 distinct hit counts checked against scipy binomtest, 0 upper endpoints repaired. All lower limits and decisions unchanged.
+coverage_both.csv 1020 rows, 205 distinct hit counts checked against scipy binomtest, 0 upper endpoints repaired. All lower limits and decisions unchanged.
+coverage_minima.csv 60 rows, 24 distinct hit counts checked against scipy binomtest, 0 upper endpoints repaired. All lower limits and decisions unchanged.
+gate.csv 20 rows, 17 distinct hit counts checked against scipy binomtest, 0 upper endpoints repaired. All lower limits and decisions unchanged.

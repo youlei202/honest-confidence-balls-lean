@@ -1,0 +1,3 @@
+cholesterol pairs: N=7878 adults, 12 strata [548, 540, 604, 633, 775, 707, 612, 678, 649, 732, 738, 662]; allocation at n=1000 [70, 68, 77, 80, 98, 90, 78, 86, 82, 93, 94, 84]; B = [0.247, 0.362, 0.553]  (reported .247 / .362 / .553); correlation 0.9948, identical values 0.147
+air sensors, 2019 by month: N=8625 rows, strata [609, 780, 770, 766, 701, 836, 895, 877, 993, 708, 348, 342]; corrected B = [2.315, 3.377, 5.129] (reported 2.315 / 3.377 / 5.129); raw B = [22.936, 33.488, 50.785] (reported 22.936 / 33.488 / 50.785)
+galaxy labels: 16743 rows, 5936 retained, strata sizes [296, 297]; B = [1.429, 2.12, 3.358] (reported 1.429 / 2.120 / 3.358)

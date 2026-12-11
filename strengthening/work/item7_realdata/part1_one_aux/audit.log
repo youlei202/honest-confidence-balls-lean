@@ -1,0 +1,33 @@
+Environment python 3.10.12 numpy 2.2.6 scipy 1.15.3 matplotlib 3.9.2
+nice 10 BLAS 1 OMP 1 input SHA256 432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6
+interpolation A_all 95 robust_map_50 max absolute posterior-tail error at grid midpoints 7.116912614790749e-11
+interpolation A_all 95 robust_map_80 max absolute posterior-tail error at grid midpoints 4.6283684523862334e-10
+interpolation A_all 99 robust_map_50 max absolute posterior-tail error at grid midpoints 1.3085980216098747e-11
+interpolation A_all 99 robust_map_80 max absolute posterior-tail error at grid midpoints 1.5650806345357537e-10
+Verified all 8 centres and mixture posterior masses on 10000 extra draws for A_all
+A_all 95 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+A_all 99 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+interpolation B_all 95 robust_map_50 max absolute posterior-tail error at grid midpoints 1.044344472012071e-11
+interpolation B_all 95 robust_map_80 max absolute posterior-tail error at grid midpoints 1.0483308665598656e-11
+interpolation B_all 99 robust_map_50 max absolute posterior-tail error at grid midpoints 2.197868623210475e-12
+interpolation B_all 99 robust_map_80 max absolute posterior-tail error at grid midpoints 2.20451087939999e-12
+Verified all 8 centres and mixture posterior masses on 10000 extra draws for B_all
+B_all 95 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+B_all 99 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+interpolation A_early 95 robust_map_50 max absolute posterior-tail error at grid midpoints 2.0878361539633516e-11
+interpolation A_early 95 robust_map_80 max absolute posterior-tail error at grid midpoints 1.538596819394833e-10
+interpolation A_early 99 robust_map_50 max absolute posterior-tail error at grid midpoints 2.7569821425821317e-12
+interpolation A_early 99 robust_map_80 max absolute posterior-tail error at grid midpoints 3.7724988063980724e-11
+Verified all 8 centres and mixture posterior masses on 10000 extra draws for A_early
+A_early 95 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+A_early 99 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+interpolation B_early 95 robust_map_50 max absolute posterior-tail error at grid midpoints 1.0834277919258284e-11
+interpolation B_early 95 robust_map_80 max absolute posterior-tail error at grid midpoints 8.358404246511242e-12
+interpolation B_early 99 robust_map_50 max absolute posterior-tail error at grid midpoints 2.255191866584738e-11
+interpolation B_early 99 robust_map_80 max absolute posterior-tail error at grid midpoints 4.624826563381923e-12
+Verified all 8 centres and mixture posterior masses on 10000 extra draws for B_early
+B_early 95 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+B_early 99 validated calibration, compact intervals, tail, lower bound, eligibility, centres and scenario distances
+Rounding Counter({('95', 'can_flip'): 28, ('99', 'can_flip'): 20, ('99', 'always_in'): 12, ('95', 'always_out'): 9, ('99', 'always_out'): 8, ('95', 'always_in'): 3})
+real PNG (2244, 1096)
+PASS

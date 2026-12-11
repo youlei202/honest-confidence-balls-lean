@@ -1,0 +1,55 @@
+seed 2026121002 M 250000 batch 25000 workers 4 nice 10
+input 432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6 slack control alpha 0.009 directions ('first', 'equal', 'observed') lengths (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0, 24.0)
+Per label / direction, zero length is a repeated clean control.
+10/306 cells, 4.2s
+20/306 cells, 6.9s
+30/306 cells, 10.8s
+40/306 cells, 13.5s
+50/306 cells, 17.4s
+60/306 cells, 20.1s
+70/306 cells, 24.0s
+80/306 cells, 26.7s
+90/306 cells, 30.5s
+100/306 cells, 33.3s
+110/306 cells, 37.2s
+120/306 cells, 40.0s
+130/306 cells, 43.8s
+140/306 cells, 46.8s
+150/306 cells, 50.5s
+160/306 cells, 53.2s
+170/306 cells, 56.5s
+180/306 cells, 59.1s
+190/306 cells, 62.4s
+200/306 cells, 64.9s
+210/306 cells, 68.2s
+220/306 cells, 70.8s
+230/306 cells, 74.1s
+240/306 cells, 76.7s
+250/306 cells, 80.0s
+260/306 cells, 82.6s
+270/306 cells, 85.8s
+280/306 cells, 88.6s
+290/306 cells, 91.7s
+300/306 cells, 94.7s
+306/306 cells, 96.4s
+8 screened_union B_biased observed 6.0 0.998888 0.9987493888592971 pass
+8 exact_pivot_hull A_biased observed 0.5 0.998464 0.9983025552462954 pass
+8 hybrid_no_honesty_proof B_biased observed 6.0 0.998888 0.9987493888592971 pass
+8 manuscript A_biased first 0.0 0.999964 0.9999316618912097 pass
+8 trusted A_biased first 0.0 0.99124 0.990866972409423 pass
+8 revealed_A A_biased first 0.0 0.991048 0.9906710298588964 pass
+8 revealed_B A_biased first 0.0 0.99076 0.9903771966367149 pass
+8 trusted_no_slack A_biased first 0.0 0.990332 0.9899406979592911 fail
+8 revealed_A_no_slack A_biased first 0.0 0.99002 0.9896226241294896 fail
+8 revealed_B_no_slack A_biased first 0.0 0.989736 0.9893331799341699 fail
+4 screened_union B_biased observed 6.0 0.998968 0.9988341626916005 pass
+4 exact_pivot_hull A_biased observed 0.5 0.999332 0.9992226923784168 pass
+4 hybrid_no_honesty_proof B_biased observed 6.0 0.998968 0.9988341626916005 pass
+4 manuscript A_biased first 0.0 0.999972 0.9999423101549889 pass
+4 trusted A_biased first 0.0 0.991024 0.9906465401067365 pass
+4 revealed_A A_biased first 0.0 0.991048 0.9906710298588964 pass
+4 revealed_B A_biased first 0.0 0.991132 0.9907567493257677 pass
+4 trusted_no_slack A_biased first 0.0 0.990008 0.9896103924888853 fail
+4 revealed_A_no_slack A_biased first 0.0 0.990112 0.9897164048310813 fail
+4 revealed_B_no_slack A_biased first 0.0 0.990088 0.9896919394799002 fail
+complete 306 cells 76500000 cell-draws with shared noise 96.43 seconds

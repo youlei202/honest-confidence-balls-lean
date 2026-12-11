@@ -1,0 +1,19 @@
+SHA256 verified for three transport files. Rows before join 12198 10409 15560 retained 7878 correlation 0.9947817819445919 identical fraction 0.14737242955064736
+Galaxy SHA256 verified. Rows 16743 retained 5936 boundary ties 0
+cholesterol 20 500 matched alternative metric counts in both arms [[100000, 95113, 99534, 95406, 95028, 4424, 3], [100000, 92031, 99017, 91993, 91470, 6990, 4]]
+cholesterol 20 1000 matched alternative metric counts in both arms [[100000, 95062, 99540, 95332, 94956, 4484, 6], [100000, 93621, 99411, 93457, 93080, 5792, 2]]
+cholesterol 20 2000 matched alternative metric counts in both arms [[100000, 95005, 99418, 95057, 94578, 4417, 4], [100000, 94316, 99367, 93951, 93486, 5055, 4]]
+cholesterol 20 5000 matched alternative metric counts in both arms [[100000, 95019, 99348, 94338, 93792, 4351, 22], [100000, 94706, 99392, 93562, 93092, 4697, 11]]
+cholesterol 1 500 matched alternative metric counts in both arms [[100000, 95113, 97641, 97458, 95244, 2823, 295], [100000, 92031, 95644, 95494, 91726, 4010, 397]]
+cholesterol 1 1000 matched alternative metric counts in both arms [[100000, 95062, 97611, 97391, 95149, 2833, 284], [100000, 93621, 96724, 96414, 93467, 3460, 357]]
+cholesterol 1 2000 matched alternative metric counts in both arms [[100000, 95005, 97539, 97122, 94837, 2845, 311], [100000, 94316, 97219, 96594, 94060, 3202, 299]]
+cholesterol 1 5000 matched alternative metric counts in both arms [[100000, 95019, 97497, 96919, 94591, 2822, 344], [100000, 94706, 97434, 96576, 94220, 3037, 309]]
+galaxy 20 500 matched alternative metric counts in both arms [[100000, 94604, 99820, 92885, 92721, 5216, 0], [76363, 59765, 74257, 54548, 54230, 14496, 4]]
+galaxy 20 1000 matched alternative metric counts in both arms [[100000, 94731, 99624, 90225, 89866, 4907, 14], [98404, 79434, 95750, 67799, 67303, 16347, 31]]
+galaxy 20 2000 matched alternative metric counts in both arms [[100000, 94824, 99166, 83092, 82273, 4609, 267], [99990, 88463, 98613, 69118, 68494, 10322, 172]]
+galaxy 20 5000 matched alternative metric counts in both arms [[100000, 94959, 97428, 55556, 53002, 4673, 2204], [100000, 92734, 98043, 48172, 46375, 6870, 1561]]
+galaxy 1 500 matched alternative metric counts in both arms [[100000, 94604, 99085, 94252, 93374, 4585, 104], [76363, 59765, 71104, 58952, 56034, 11596, 257]]
+galaxy 1 1000 matched alternative metric counts in both arms [[100000, 94731, 98941, 92680, 91653, 4358, 148], [98404, 79434, 93445, 74942, 72664, 14210, 199]]
+galaxy 1 2000 matched alternative metric counts in both arms [[100000, 94824, 98702, 88606, 87337, 4185, 307], [99990, 88463, 97430, 78037, 76500, 9253, 286]]
+galaxy 1 5000 matched alternative metric counts in both arms [[100000, 94959, 97703, 71144, 68887, 4035, 1291], [100000, 92734, 97941, 64354, 62533, 6192, 985]]
+PASS 32 analytic checks and 32 direct-metric replays

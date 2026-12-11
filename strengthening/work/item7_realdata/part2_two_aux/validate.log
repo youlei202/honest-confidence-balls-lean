@@ -1,0 +1,12 @@
+Checking 95 input hash 432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6
+Replaying all 250000 draws at the main-rule gate minima [(4, 'A_biased', 'equal', 5.0), (4, 'A_biased', 'first', 0.0), (4, 'A_biased', 'observed', 0.5), (8, 'A_biased', 'first', 0.0), (8, 'A_biased', 'first', 0.5), (8, 'B_biased', 'observed', 5.0)]
+Exact replay of minimum cells passed
+d 8 Gaussian whitened second moment [[ 1.00003941e+00  2.33032323e-03 -1.75545268e-03]
+ [ 2.33032323e-03  9.98633602e-01 -9.56488483e-04]
+ [-1.75545268e-03 -9.56488483e-04  1.00138060e+00]]
+d 8 all real vectors, scenarios and original-rule distances checked
+d 4 Gaussian whitened second moment [[1.00259637e+00 4.67917424e-04 6.79768484e-04]
+ [4.67917424e-04 1.00126233e+00 3.30949145e-04]
+ [6.79768484e-04 3.30949145e-04 1.00145748e+00]]
+d 4 all real vectors, scenarios and original-rule distances checked
+PASS

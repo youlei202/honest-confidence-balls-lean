@@ -1,0 +1,10 @@
+python 3.10.12 2.2.6 1.15.3 isolated 1 nice 10
+Hash verified {PosixPath('strengthening/work/item7_realdata/sources/acs_ppi/census_healthcare.npz'): '86b01e52488e0415c04ad0c817ebceacb20903eb3dbf419548b89559d544e535', PosixPath('strengthening/work/item7_realdata/sources/purpleair/withheldfinaldataset_Fig7.csv'): 'b58140ecf0b6d4cae0e853d078b786af4f10375961bda17c2b36c93b62b4d7a7'}
+Census 318215 sensor original 12430 complete 12413 keys 9692 retained 9368
+census dense frame moments and direct sample covariance checks passed
+corrected dense frame moments and direct sample covariance checks passed
+raw dense frame moments and direct sample covariance checks passed
+Eligible [('census', 20, 500, 'known'), ('census', 20, 1000, 'known'), ('census', 20, 2000, 'known'), ('census', 20, 5000, 'known'), ('census', 20, 5000, 'estimated'), ('census', 1, 500, 'known'), ('census', 1, 1000, 'known'), ('census', 1, 2000, 'known'), ('census', 1, 5000, 'known'), ('census', 1, 5000, 'estimated'), ('corrected', 20, 1000, 'known'), ('corrected', 20, 2000, 'known'), ('corrected', 20, 5000, 'known'), ('corrected', 1, 1000, 'known'), ('corrected', 1, 2000, 'known'), ('corrected', 1, 5000, 'known'), ('raw', 20, 1000, 'known'), ('raw', 20, 2000, 'known'), ('raw', 20, 5000, 'known')]
+Flags by method, mode and arm Counter({('pool', 'known', 'resample'): 20, ('trusted', 'estimated', 'resample'): 20, ('pool', 'estimated', 'resample'): 20, ('pool', 'known', 'gaussian'): 20, ('pool', 'estimated', 'gaussian'): 20, ('trusted', 'estimated', 'gaussian'): 18, ('gated', 'estimated', 'resample'): 12, ('trusted', 'known', 'resample'): 6, ('gated', 'estimated', 'gaussian'): 2, ('gated', 'known', 'resample'): 1})
+Worst Gaussian trusted absolute z vs chi-square or Hotelling law 2.079347109999186
+PASS

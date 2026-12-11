@@ -1,0 +1,9 @@
+trusted squared radius 18.307038; inner/trusted radius: census 0.73649, corrected 0.73834, raw 0.76165
+   conditional coverage given the auxiliary at distance s from the truth (census m=20n; se .00015): 0: 0.9980  2: 0.9812  4.46: 0.9512  4.82: 0.9533  6: 0.9748  8: 0.9699  12: 0.9599  16: 0.9561  40: 0.9511
+   conditional coverage given the auxiliary at distance s from the truth (raw m=20n; se .00015): 0: 0.9979  2: 0.9852  4.46: 0.9528  4.82: 0.9508  6: 0.9692  8: 0.9701  12: 0.9598  16: 0.9557  40: 0.9509
+census n=500 m=20n (40000 resamples, se about 0.0011): trusted 0.9485  gated 0.9927  smaller and covered 0.9431  inner branch 0.9480
+census n=5000 m=20n (10000 resamples, se about 0.0022): trusted 0.9493  gated 0.9850  smaller and covered 0.8699  inner branch 0.8811
+sensor corrected n=1000 m=20n (40000 resamples, se about 0.0011): trusted 0.9466  gated 0.9797  smaller and covered 0.7428  inner branch 0.7573
+sensor corrected n=2000 m=20n (40000 resamples, se about 0.0011): trusted 0.9481  gated 0.9653  smaller and covered 0.4930  inner branch 0.5208
+sensor corrected n=5000 m=20n (10000 resamples, se about 0.0022): trusted 0.9473  gated 0.9565  smaller and covered 0.0394  inner branch 0.0717
+sensor raw n=1000 m=20n (40000 resamples, se about 0.0011): trusted 0.9467  gated 0.9486  smaller and covered 0.0000  inner branch 0.0000

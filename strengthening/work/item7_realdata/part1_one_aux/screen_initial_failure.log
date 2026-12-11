@@ -1,0 +1,38 @@
+seed 237310 nice 10 input 432cdeefa85bf145e0452e72f286c19c9c9f07b641de2b64646352d9098761d6
+interpolation B_early 95 robust_map_50 max absolute posterior-tail error at grid midpoints 3.0808316314745454e-10
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "<python3.10 stdlib>/concurrent/futures/process.py", line 246, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "<python3.10 stdlib>/concurrent/futures/process.py", line 205, in _process_chunk
+    return [fn(*args) for args in chunk]
+  File "<python3.10 stdlib>/concurrent/futures/process.py", line 205, in <listcomp>
+    return [fn(*args) for args in chunk]
+  File "strengthening/work/item7_realdata/part1_one_aux/screen.py", line 13, in screen
+    cfg=Design(key)
+  File "strengthening/work/item7_realdata/part1_one_aux/rules.py", line 72, in __init__
+    m=Mix(self.d,self.v,pi,level)
+  File "strengthening/work/item7_realdata/part1_one_aux/rules.py", line 31, in __init__
+    assert self.err<2.e-9,self.err
+AssertionError: 0.95
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "strengthening/work/item7_realdata/part1_one_aux/screen.py", line 47, in <module>
+    rows=[row for group in ex.map(screen,CONFIGS) for row in group]
+  File "strengthening/work/item7_realdata/part1_one_aux/screen.py", line 47, in <listcomp>
+    rows=[row for group in ex.map(screen,CONFIGS) for row in group]
+  File "<python3.10 stdlib>/concurrent/futures/process.py", line 575, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "<python3.10 stdlib>/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "<python3.10 stdlib>/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "<python3.10 stdlib>/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "<python3.10 stdlib>/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+AssertionError: 0.95

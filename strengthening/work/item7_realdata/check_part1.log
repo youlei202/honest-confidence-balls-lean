@@ -1,0 +1,16 @@
+A all: d=11  observed D=20.1802  gate sqrt(G)=4.5286  outer weight=0.01463  outer/trusted radius=1.00885  inner/trusted radius=0.73400
+   bias  0.00 (observed direction): coverage 0.99876 (MC se 0.00006)  P(inner ball) 0.95971  P(inner and covered) 0.95971
+   bias  2.00 (observed direction): coverage 0.99177 (MC se 0.00014)  P(inner ball) 0.82235  P(inner and covered) 0.81610
+   bias  4.00 (observed direction): coverage 0.96145 (MC se 0.00030)  P(inner ball) 0.25622  P(inner and covered) 0.22245
+   bias  4.75 (observed direction): coverage 0.95469 (MC se 0.00033)  P(inner ball) 0.09510  P(inner and covered) 0.05709
+   bias  5.50 (observed direction): coverage 0.96837 (MC se 0.00028)  P(inner ball) 0.02362  P(inner and covered) 0.00278
+   bias  8.00 (observed direction): coverage 0.97601 (MC se 0.00024)  P(inner ball) 0.00001  P(inner and covered) 0.00000
+   bias 24.00 (observed direction): coverage 0.95734 (MC se 0.00032)  P(inner ball) 0.00000  P(inner and covered) 0.00000
+B all: d=8  observed D=10.6755  gate sqrt(G)=4.1337  outer weight=0.03094  outer/trusted radius=1.01010  inner/trusted radius=0.79171
+   bias  0.00 (observed direction): coverage 0.99489 (MC se 0.00011)  P(inner ball) 0.96518  P(inner and covered) 0.96466
+   bias  2.00 (observed direction): coverage 0.98441 (MC se 0.00020)  P(inner ball) 0.81302  P(inner and covered) 0.80369
+   bias  4.00 (observed direction): coverage 0.96009 (MC se 0.00031)  P(inner ball) 0.22717  P(inner and covered) 0.19989
+   bias  4.75 (observed direction): coverage 0.95524 (MC se 0.00033)  P(inner ball) 0.07887  P(inner and covered) 0.05065
+   bias  5.50 (observed direction): coverage 0.96398 (MC se 0.00029)  P(inner ball) 0.01830  P(inner and covered) 0.00332
+   bias  8.00 (observed direction): coverage 0.96684 (MC se 0.00028)  P(inner ball) 0.00001  P(inner and covered) 0.00000
+   bias 24.00 (observed direction): coverage 0.95630 (MC se 0.00032)  P(inner ball) 0.00000  P(inner and covered) 0.00000

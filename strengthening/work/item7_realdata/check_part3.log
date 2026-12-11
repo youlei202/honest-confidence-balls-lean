@@ -1,0 +1,27 @@
+B: trusted radius 3.937933  zero ratio 0.771474  outer ratio 1.005140  lower-bound ratio at zero 0.696068
+   bias  0.000: coverage 0.99057   P(small ball and covered) 0.95228   (MC se about 0.00022)
+   bias  0.200: coverage 0.99041   P(small ball and covered) 0.95116   (MC se about 0.00022)
+   bias  0.265: coverage 0.99005   P(small ball and covered) 0.95024   (MC se about 0.00022)
+   bias  0.330: coverage 0.98965   P(small ball and covered) 0.94827   (MC se about 0.00022)
+   bias  0.500: coverage 0.98899   P(small ball and covered) 0.94376   (MC se about 0.00022)
+   bias  3.000: coverage 0.96424   P(small ball and covered) 0.48741   (MC se about 0.00022)
+   bias  6.200: coverage 0.97040   P(small ball and covered) 0.00001   (MC se about 0.00022)
+   bias 12.000: coverage 0.95893   P(small ball and covered) 0.00000   (MC se about 0.00022)
+   bias 40.000: coverage 0.95322   P(small ball and covered) 0.00000   (MC se about 0.00022)
+A: trusted radius 4.435667  zero ratio 0.718365  outer ratio 1.004506  lower-bound ratio at zero 0.676708
+   bias  0.000: coverage 0.99785   P(small ball and covered) 0.95214   (MC se about 0.00022)
+   bias  0.200: coverage 0.99752   P(small ball and covered) 0.95088   (MC se about 0.00022)
+   bias  0.265: coverage 0.99731   P(small ball and covered) 0.94993   (MC se about 0.00022)
+   bias  0.330: coverage 0.99687   P(small ball and covered) 0.94885   (MC se about 0.00022)
+   bias  0.500: coverage 0.99569   P(small ball and covered) 0.94396   (MC se about 0.00022)
+   bias  3.000: coverage 0.96618   P(small ball and covered) 0.51433   (MC se about 0.00022)
+   bias  6.200: coverage 0.98059   P(small ball and covered) 0.00000   (MC se about 0.00022)
+   bias 12.000: coverage 0.96427   P(small ball and covered) 0.00000   (MC se about 0.00022)
+   bias 40.000: coverage 0.95398   P(small ball and covered) 0.00000   (MC se about 0.00022)
+part3_tolerance/curve_B.csv columns: ['aux', 'd', 'epsilon', 'weight', 'gate_length', 'gate_T', 'r_inner', 'kappa', 'trusted', 'outer', 'a', 'ratio'] rows: 109
+part3_tolerance/curve_A.csv columns: ['aux', 'd', 'epsilon', 'weight', 'gate_length', 'gate_T', 'r_inner', 'kappa', 'trusted', 'outer', 'a', 'ratio'] rows: 108
+recalibrated rules read from the curve files (independent simulation of them):
+ B eps=3: ratio 0.889074 weight 0.1664 gate 5.9433 | s=0: cov 0.9759, small&cov 0.9759 | s=3: cov 0.9689, small&cov 0.9528 | s=4.5: cov 0.9598, small&cov 0.7345 | s=6: cov 0.9524, small&cov 0.2270 | s=7.5: cov 0.9588, small&cov 0.0085 | s=40: cov 0.9529, small&cov 0.0000
+ B eps=10: ratio 0.983738 weight 0.0297 gate 13.1517 | s=0: cov 0.9564, small&cov 0.9564 | s=10: cov 0.9536, small&cov 0.9522 | s=11.5: cov 0.9527, small&cov 0.8694 | s=13: cov 0.9528, small&cov 0.4254 | s=14.5: cov 0.9548, small&cov 0.0477 | s=40: cov 0.9539, small&cov 0.0000
+ A eps=3: ratio 0.837473 weight 0.2383 gate 6.0885 | s=0: cov 0.9864, small&cov 0.9864 | s=3: cov 0.9774, small&cov 0.9523 | s=4.5: cov 0.9646, small&cov 0.7024 | s=6: cov 0.9524, small&cov 0.1922 | s=7.5: cov 0.9668, small&cov 0.0030 | s=40: cov 0.9534, small&cov 0.0000
+ A eps=10: ratio 0.969841 weight 0.0527 gate 13.0895 | s=0: cov 0.9624, small&cov 0.9624 | s=10: cov 0.9553, small&cov 0.9524 | s=11.5: cov 0.9528, small&cov 0.8402 | s=13: cov 0.9529, small&cov 0.3572 | s=14.5: cov 0.9572, small&cov 0.0294 | s=40: cov 0.9536, small&cov 0.0000

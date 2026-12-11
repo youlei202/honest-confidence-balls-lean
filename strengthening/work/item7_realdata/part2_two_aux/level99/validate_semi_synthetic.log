@@ -1,0 +1,3 @@
+Semi-synthetic 99 all 462 rows, binomial intervals, decision frequencies, ratios, overlap checks passed
+Largest absolute deviation from exact comparator coverage in MC SE units, with MC SE floored at 1/M 2.1764829766793454
+PASS

@@ -1,0 +1,7 @@
+Verified 55 report links.
+cholesterol PNG (2475, 1171)
+galaxy PNG (2475, 1171)
+Verified all 32 opening rows and all 320 estimates with their Monte Carlo errors.
+Verified every CSV against tables.sha256.
+Removed generated sample blocks and duplicate per-cell files. Digests and counts retained.
+PASS

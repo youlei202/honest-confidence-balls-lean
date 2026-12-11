@@ -1,0 +1,10 @@
+semi-synthetic full-bias replay A_all 95 covered 47890 smaller 0
+semi-synthetic full-bias replay A_all 99 covered 49645 smaller 0
+semi-synthetic full-bias replay B_all 95 covered 47982 smaller 0
+semi-synthetic full-bias replay B_all 99 covered 49656 smaller 0
+semi-synthetic full-bias replay A_early 95 covered 47984 smaller 0
+semi-synthetic full-bias replay A_early 99 covered 49661 smaller 0
+semi-synthetic full-bias replay B_early 95 covered 47738 smaller 7554
+semi-synthetic full-bias replay B_early 99 covered 49576 smaller 15798
+semi-synthetic PNG (2176, 1623)
+PASS semi-synthetic 3328 rows. Empty covered quantile pairs 523
