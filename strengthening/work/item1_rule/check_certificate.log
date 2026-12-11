@@ -1,0 +1,14 @@
+(1) anchors: 189; independent value minus certified lower bound: min 6.286e-05 (at s=0.0), max 6.863e-04, mean 3.284e-04
+    all certified bounds below the independent values: True ; smallest certified anchor 0.9522718675434589
+    fine grid: 3007 points, spacing 0.0039062, last s 11.74, min lower 0.9517927553 at 6.34375
+    fine grid spot check (61 points): independent value minus lower bound in [6.286e-05, 1.151e-03]
+(2) gate P(T<=39) at s=11.74: 9.818883763737e-05
+(3) exact .95: F=0.950000000000; H(44/sqrt2)=0.9580535656 (certified lower bound .9567660062)
+(3) literal 37.652484: F=0.949999998515; H(44/sqrt2)=0.9580535643 (certified lower bound .9567660062)
+(4) closed-form K=8.387629; numerically (H-F)rho^2: rho=30: 7.7529, rho=60: 8.2242, rho=120: 8.3465, rho=300: 8.3810, rho=1000: 8.3870
+    H on rho in (6.146, 60): max 0.999539 at 6.146; decreasing on the grid: True; min-F=2.284e-03
+    H on [0,c]: min 0.999552 (>= F required), at rho=6.136
+(5) s=3.0: f''~-0.0033 (bound used 1; 2phi(1)=0.4839)
+(5) s=6.36: f''~+0.0122 (bound used 1; 2phi(1)=0.4839)
+(5) s=9.0: f''~-0.0083 (bound used 1; 2phi(1)=0.4839)
+(5) s=11.0: f''~-0.0017 (bound used 1; 2phi(1)=0.4839)

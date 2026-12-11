@@ -1,0 +1,4 @@
+z.bin: sum 0.999994779006; table<=exact everywhere: True; max(exact-table)=1.668e-08; min(exact-table)=9.017e-12
+r.bin: sum 0.999999911292; table<=exact everywhere: True; max(exact-table)=2.323e-10; min(exact-table)=5.580e-60
+small.bin: q=24.5; table<=scipy everywhere: True; max(scipy-table)=2.328e-10 at lambda=4.305; min=2.564e-24; entries with table==0: 14561 (first at lambda=142.25)
+large.bin: q=37.652484; table<=scipy everywhere: True; max(scipy-table)=2.328e-10 at lambda=173.734; min=4.114e-17; entries with table==0: 8325 (first at lambda=190.96875)

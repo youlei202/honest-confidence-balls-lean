@@ -1,0 +1,16 @@
+V1 lower: F(c)F(2q) = 0.9499987216912942 (claimed < 0.949998721691294)
+V1 lower: F(c/(1+k/2))[1-F(q(2+k)/(1+k))] = 0.0500092238230687 (claimed > 0.0500092238230686)
+V2 upper: max over s in [0,14] step .05 of pooled-branch miss = 0.044847 at s=6.25  (claimed <= 0.04776 on the grid, <= 0.048364 everywhere)
+V2 upper: miss at s=12: 4.814e-05  (claimed bound 0.0125 for s>=12)
+V2 upper: total miss bound with .001 fallback = 0.045847
+V2 upper: zero-bias P(T<=39 and covered) = 0.9533611  (claimed > 0.9533398)
+V2 MC at s=6.25: accept 0.3341, accept-and-miss 0.04508 (quadrature 0.04485)
+V2 MC at s=0: accept-and-cover 0.95315 (quadrature 0.95336)
+V3: x=1.6518716401 y=3.1720087904 c=y/sqrt2=2.2429489257 (claimed 1.6518716401, 3.1720087904, 2.2429489257)
+V3: alpha=0.04928036 beta=0.000756942 (claimed 0.04928036, 0.000756942); Phi((x-y)/2)^2=0.050000
+V3: d/2+sqrt(d/2)*y at d=25 = 23.715  (certified bracket 23.427..24.5)
+V3: delta=0.0001: c/sqrt(L)=1.9506  (limit 1+sqrt2=2.4142)
+V3: delta=1e-08: c/sqrt(L)=2.1500  (limit 1+sqrt2=2.4142)
+V3: delta=1e-16: c/sqrt(L)=2.2614  (limit 1+sqrt2=2.4142)
+V3: delta=1e-40: c/sqrt(L)=4.4208  (limit 1+sqrt2=2.4142)
+V3: pooled-at-M, whole-space fallback: smallest feasible q at d=25 ~ 27.700473208321974
