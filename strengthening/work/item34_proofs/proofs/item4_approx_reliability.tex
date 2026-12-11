@@ -1,0 +1,494 @@
+% Result 4: approximate reliability. Build: pdflatex item4_approx_reliability.tex (twice).
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\here}{\textsc{Proved here.}\ }
+\newcommand{\given}{\textsc{Manuscript input.}\ }
+\newcommand{\ms}[2]{\texttt{\detokenize{#1}} (lines~#2)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\smalltag}{\mathsf{s}}
+\newtheoremstyle{proofstatement}{7pt}{7pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{proofstatement}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{result}{Proposition}
+\renewcommand{\theresult}{A\arabic{result}}
+\newtheorem{lem}[result]{Lemma}
+\newtheorem{thm}[result]{Theorem}
+\title[Approximate reliability]{Approximate reliability and a one-sided gap at a moving contact}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textit{Reading convention.} Paragraph tags apply also to their
+displays. Manuscript labels and lines refer to the supplement, \texttt{supplement.tex}.
+The common-diagnostic converse used below is Lemma S1 in the standalone
+companion \texttt{shared\_lemma.tex}. All statistical assertions here
+concern Gaussian studies with known covariance.
+
+\section*{Parameters and a finite comparison}
+\given In the notation of \ms{sec:labelbias}{979--1005}, the independent
+coordinate rows of $X$ have noise covariance $\Gamma/n$, $\Gamma\succ0$.
+The means in columns $0,1,2$ are $\theta,\theta+b_1,\theta+b_2$.
+Write $D=(e_1-e_0,e_2-e_0)$, $C=D^\top\Gamma D$, $H=(n/L)(XD)^\top XD$,
+$S=U^\top U$, $U=\sqrt{n/L}(X-\theta\one^\top)$ and $h(S)=D^\top S D$.
+Put $g(S)=(\one^\top S^{-1}\one)^{-1}$. Take $L\to\infty$,
+$d/L\to\tau\in(0,\infty)$ and $\delta=e^{-L}$.
+
+\here Face $j$ now imposes $\sqrt{n/L}\norm{b_j}\le\varepsilon$.
+Honesty requires coverage $\ge1-\delta$ everywhere on the union of the
+two faces. On label $i$, with $f=3-i$, the nominal shell adds
+$n\norm{b_f}^2/L=B$, without a restriction on the angle. Denote by
+$W^\varepsilon_{i,L}(B)$ the infimum, over honest rules, of the squared caps
+$y$ for which the joint event $\{\theta\in\mathcal C,\,
+(n/L)\rad(\mathcal C)^2\le y\}$ has probability $\ge1-\delta$ uniformly
+on this shell, including every translation. For a common width take the
+union of both nominal shells at the same $B$. All subscripts $L$ allow
+dependence on $d,n$.
+
+\begin{result}[Gaussian shift and continuity]\label{shift}
+Set $\kappa=\max_{j=1,2}\sqrt{(\Gamma^{-1})_{jj}}$,
+$\delta'=\Phi(\Phi^{-1}(\delta)-\varepsilon\kappa\sqrt L)$, and
+$L'=\log(1/\delta')$. At the same $d,n$,
+\[
+ W^0_{i,L}(B)\ \le\ W^\varepsilon_{i,L}(B)\
+ \le\ (L'/L)\, W^0_{i,L'}(BL/L').
+\]
+An exact-face procedure calibrated at $\delta'$ gives the upper
+comparison. If $\varepsilon_L\to0$ and $B_L\to B<\infty$ away from
+the exact contact $B_i^*(\tau)$, then $W^{\varepsilon_L}_{i,L}(B_L)$
+has the exact-face limit at $(\tau,B)$. No rate is required for
+$\varepsilon_L\sqrt L$.
+\end{result}
+\begin{proof}
+\here The enlarged coverage family and enlarged nominal shell both contain
+the corresponding exact sets, giving the lower inequality. In any enlarged
+state choose a genuinely near-reliable column $j$ and set just its bias
+to zero. The Mahalanobis distance between the two laws is
+$\sqrt n\norm{b_j}\sqrt{(\Gamma^{-1})_{jj}}\le\varepsilon\kappa\sqrt L$,
+including correlated studies. For two Gaussians at distance $u$ the
+probability of any event of original probability $\le p$ after shifting
+is at most $\Phi(\Phi^{-1}(p)+u)$: the largest shifted probability for
+given original mass is achieved by thresholding the scalar log likelihood
+ratio, which is Gaussian with variance $u^2$ under both laws and means
+differing by $u^2$. This also holds for randomized tests. Apply it to a
+miss and, on the nominal shell using $j=i$, separately to joint failure.
+Zeroing column $i$ leaves the free length unchanged. At the tighter error
+its normalized squared length is $BL/L'$; changing back squared-radius
+units gives $L'/L$. Taking near-infima proves the inequalities.
+
+\here By Gaussian tail asymptotics $L'/L=(1+\kappa\varepsilon/\sqrt2)^2
++o(1)$ for bounded $\varepsilon$ (use $-\Phi^{-1}(e^{-L})/\sqrt{2L}\to1$
+and the log-normal-tail asymptotic at the shifted argument).
+For $\varepsilon_L\to0$ both $d/L'$ and $B_LL/L'$ have the original
+limits. Apply \ms{th:labelbias}{1040--1057} on both sides. This proves
+the stated continuity and exhibits all three required rescalings.
+\end{proof}
+
+\section*{The enlarged variational problem}
+\given We use the cost at a fixed mean Gram from
+\ms{cfg:noncentral}{891--907}, written $\Psi_{v,G}(V,P)$ after undoing
+whitening. In factor form, for $k$ columns it is the minimum of
+\[
+ \W_{v,G}(T)+\tfrac12\norm{(Y-A)G^{-1/2}}_F^2,\qquad
+ T+Y^\top Y=V,\quad A^\top A=P,\quad T\succ0 ,
+\]
+where $\W_{v,G}(T)=\{\tr(G^{-1}T)-kv-v\log\det(G^{-1/2}TG^{-1/2}/v)\}/2$.
+Use $2k$ factor rows. The central cost controls every eigenvalue on
+its sublevels. The joint block-Gram representation with off-diagonal
+$Y^\top A$ makes $\Psi$ jointly convex in $(V,P)$, and the factor
+form gives continuity on $V\succ0,P\succeq0,v>0$, including loss of
+rank (\ms{cfg:noncentral}{892--896}). Assign infinite cost outside the
+positive-definite cone in $V$.
+
+\here Write $\mathcal P_j^\varepsilon=\{P\succeq0:P_{jj}\le\varepsilon^2\}$
+for two-column diagnostic means (indices 1,2), and
+$P^\uparrow=\operatorname{diag}(0,P)$ for study-coordinate mean Grams.
+Define
+\begin{align*}
+ I^\varepsilon_{v,j}(S)&=\inf_{P\in\mathcal P_j^\varepsilon}
+                   \Psi_{v,\Gamma}(S,P^\uparrow),\\
+ N^\varepsilon_{v,i}(H,B)&=\inf_{\substack{P\in\mathcal P_i^\varepsilon\\P_{ff}=B}}
+                   \Psi_{v,C}(H,P),\qquad
+ J^\varepsilon_{v,j}(H)=\inf_{P\in\mathcal P_j^\varepsilon}\Psi_{v,C}(H,P).
+\end{align*}
+At $\varepsilon=0$, $N,J$ agree with the exact model. In particular the
+fixed-$P$ diagnostic cumulant used in this notation is
+\[
+ \Lambda_{v,C}(E;P)=-\tfrac v2\log\det(I-2K)
+       +\tr[C^{-1/2}PC^{-1/2}K(I-2K)^{-1}],\quad K=C^{1/2}EC^{1/2}\prec I/2 .
+\]
+This follows by Gaussian integration, or by substituting the whitened
+$P$ in the dual of \ms{cfg:noncentral}{898--907}; it specializes to
+$\Lambda_v(E;B,f)$ in \ms{sec:labelbias}{992--1004}.
+
+\here Write $\Fcal^\varepsilon_{v,j}(H)=\{S\succ0:h(S)=H,\
+ I^\varepsilon_{v,j}(S)\le1\}$, and
+\[
+ B_i^*(v,\varepsilon)=\max\{B:N^\varepsilon_{v,i}(H,B)\le1,\
+              J^\varepsilon_{v,f}(H)\le1\text{ for some }H\}.
+\]
+Use $F^\varepsilon_{v,i}(B)$ for the maximum of $g(S_i)$ with
+$S_i\in\Fcal^\varepsilon_{v,i}(H)$ and $N^\varepsilon_{v,i}(H,B)\le1$.
+Use $M^\varepsilon_{v,i}(B)$ for the maximum of $g(pS_1+(1-p)S_2)$
+with $S_j\in\Fcal^\varepsilon_{v,j}(H)$, $0\le p\le1$ and the same
+nominal constraint. Each maximum also ranges over $H$. An empty mixed
+maximum is $-\infty$. The prescribed-shell mean, the two latent
+means, and their optimizing factors are distinct optimization variables.
+Only $H$ is common. These definitions extend
+\ms{lb:contact}{1008--1022} and \ms{lb:mixed}{1024--1036}.
+
+\begin{result}[Finite shells away from enlarged contact]\label{var}
+Fix $\varepsilon\ge0$. The contact is positive, finite and attained.
+If $B_L\to B<\infty$ and $B\ne B_i^*(\tau,\varepsilon)$, then
+\[
+ W^\varepsilon_{i,L}(B_L)\longrightarrow
+ V^\varepsilon_i(B)=\max\{F^\varepsilon_{\tau,i}(B),
+                            M^\varepsilon_{\tau,i}(B)\}.
+\]
+Above contact the mixed term is empty. One rule realizes both label
+bounds. The limiting curve is continuous away from contact. Its left
+limit at contact is the closed maximum there; its right limit is the
+single-face value there. This statement concerns one-sided limits
+of the off-contact profile.
+\end{result}
+\begin{proof}
+\here\emph{Compactness and projections.} Write any factor realization
+as columns of $\binom{Y}{T^{1/2}}$ with mean factor $\binom{A}{0}$.
+A bounded cost bounds $\norm{Y-A}_F$ and makes $T$ uniformly positive
+definite and bounded, also for $v$ near $\tau$. On a bounded nominal
+shell the columns of $A$ are bounded, so the observed diagnostic Gram
+is in a compact positive-definite patch. At common diagnostics, even
+without fixing $B$, each column is near-reliable on one of the two
+faces, giving a bound on both diagonal entries of $H$ for bounded
+$\varepsilon$. All mean factors realizing bounded costs above such $H$
+are then bounded. In the full coordinates the anchor mean vanishes,
+so $S_{00}$ is bounded and
+$\sqrt{S_{jj}}\le\sqrt{S_{00}}+\sqrt{H_{jj}}$ bounds the rest.
+Also $S\succeq T$, which excludes singular limits. Thus minimizing
+sequences for the costs on the indicated patches and maximizing tuples
+have convergent subsequences. Feasibility passes to the limit. This
+includes cutoffs tending to one and tolerances tending to zero. The
+central tuple $H=vC$, $P=0$, $S=v\Gamma$ is strictly feasible.
+Positive contact follows already by exact-face embedding and
+\ms{th:labelbias}{1040--1043}; compactness proves finiteness and
+attainment.
+
+\here To check that the minimum full cost above $H$ on face $j$
+equals $J^\varepsilon_{v,j}(H)$, change columns by
+$R=[\alpha,D]$ where $\alpha=s\Gamma^{-1}\one$,
+$s=(\one^\top\Gamma^{-1}\one)^{-1}$ and
+$\beta=(\alpha_1,\alpha_2)^\top$. This is invertible and
+$R^\top\Gamma R=\operatorname{diag}(s,C)$. The mean of the first
+(GLS) column is the diagnostic mean times $\beta$. Congruence leaves
+the factor cost invariant if the covariance is transformed with it.
+Discarding the first coordinate decreases the central cost: the block
+determinant formula splits it into the cost of the retained block,
+a nonnegative scalar cost of the residual Schur complement, and a
+nonnegative cross-regression quadratic. It also drops a nonnegative
+noise square from the factor cost. Conversely append to a diagnostic
+optimizer its mean GLS column $A\beta$ on the factor rows, with no
+GLS noise there, and independent central GLS variance $vs$. This
+attains the same total cost and respects the required study means on
+transforming back. This proves projection, including strict feasible
+lifts at strictly feasible diagnostics; compare the exact-label
+construction in \ms{lb:contact}{1014--1022}.
+
+\here\emph{The common upper rule.}
+Pad the full or diagnostic mean into the first six rows. Take
+$v_L=(d-6)/L$ for the finite cutoffs; $v_L\to\tau$.
+For $k=2,3$ let
+\[
+ Z_k=\W_{v_L,I_k}(W/L)+\chi^2_{6k}/(2L),
+ \qquad W\sim\mathrm{Wishart}_k(d-6,I_k),
+\]
+with independent terms. At the true $P$ the fixed-Gram cost is bounded
+by this pivot in distribution by inserting the actual factors; compress
+their joint Gram to $2k$ rows if necessary. This is the calibration
+in the proof of \ms{th:allorbits}{923--930}. Let $t_L$ be the maximum of
+one and both $1-\delta/2$ quantiles. Then $t_L\to1$ by the cited
+Wishart normalizer/moment bound at lines 925--928 (for any fixed $h<1$,
+$L^{-1}\log\E e^{hLZ_k}\to0$). There is no nuisance-length dependence.
+In the finitely many inadmissibly small dimensions use the trusted ball.
+
+\here Retain the full slices from the two faces, with cutoffs $t_L$
+and finite parameter $v_L$. Over their union at the observed $H$, minimize
+the maximum affine squared loss, choose measurable weights within $1/L$
+of its infimum and report the actual upper loss with that center.
+Use the trusted ball if the union is empty. The fiber minimax identity
+and rational-weight selection in \ms{th:gram}{269--275} apply by the
+compactness above (on each bounded $H$ region the feasible graph is
+closed and compact). Thus the optimal fiber value is the maximum of $g$
+on its convex hull, and convexity within each face reduces the hull to
+one Gram from each present face. Noncoverage requires failure of the
+true latent test and hence costs at most $\delta/2$. For joint success,
+also intersect the event $N^\varepsilon_{v_L,i}(H,B_L)\le t_L$,
+which costs at most another $\delta/2$ on the nominal shell. This diagnostic
+test is used only in the analysis. The true face is present on the first
+event. Consequently the worst width on their intersection is bounded
+by the enlarged-cutoff nominal and mixed programs, up to $1/L$.
+Their limsup is at most the claimed closed maximum by compactness
+of near-maximizers and continuity of $g$. Above contact a mixed
+subsequence would give an impossible unit-cost overlap in the limit.
+This proves the upper bound with a rule independent of shell and label.
+
+\here\emph{Matching strict witnesses.} Joint convexity of the factor
+cost in the two Grams implies convexity of the constraints with
+respect to $B,H,P,S$ on each indicated branch. Given a closed contact
+tuple, interpolation of its diagnostic and means with $(vC,0)$ in
+proportion $1-t$ reduces $B^*$ to $tB^*$ and makes each diagnostic
+cost at most $t<1$. Projection provides strict full lifts there on
+both faces. Thus every $0\le B<B_i^*$ has a strictly feasible joint
+tuple at that same $B$. Mix any closed mixed optimizer at that $B$
+with this tuple, using the same small interpolation proportion for
+both lifts and the nominal constraint. This keeps $B$ fixed, gives
+strict costs, and changes the objective by a quantity tending to zero.
+For a pure optimizer the zero-cost tuple with prescribed nominal
+bias in column $f$ and column $i$ zero gives strictification in
+exactly the same way at every $B$. For $B_L\to B$ change only the
+prescribed column of the nominal factor as described in Lemma S1;
+the latent honesty alternatives have no prescribed free length.
+Lemma S1(E) now yields the limiting lower bound for each such mixture,
+and for a pure lift. The nominal joint guarantee implies its wide-report
+bound. This proves the formula for separate optima. The common upper
+rule and the individual lower bounds also prove the maximum formula
+for the common width, wherever both separate limits are asserted.
+
+\here\emph{Limits of the programs.} Upper semicontinuity at any finite
+$B$ follows by extraction of optimizing tuples. For a strict tuple
+at $B$ the prescribed mean column can be changed continuously to length
+$\sqrt{B'}$ while holding its other column fixed. Thus the strict
+inequalities persist for nearby $B'$; all full-Gram witnesses can be
+kept fixed. Starting with the strictifications above proves lower
+semicontinuity away from contact and continuity of the pure program
+at contact as well. For the left limit, mix a maximizing closed contact
+tuple with $(vC,0,v\Gamma)$ on each face. This gives exactly $B'=tB^*$
+and costs strictly below one for every $t<1$. The resulting objectives
+approach the closed value. Above contact only the continuous pure
+program remains, giving the right limit.
+\end{proof}
+
+
+\section*{A witness that follows the moving contact}
+\begin{lem}[Continuity of contact witnesses]\label{moving}
+Fix $\tau=1$ and the worked design \ms{eq:ms-example}{804--813},
+\[
+ \Gamma=\begin{pmatrix}1&1/20&0\\1/20&1/8&1/40\\0&1/40&1/5\end{pmatrix}.
+\]
+For any maximizing contact tuples, as $\varepsilon\downarrow0$ their
+squared lengths, diagnostics, nominal mean Grams and competing mean
+Grams converge to the exact-contact quantities. There exist two feasible
+full lifts at each such tuple for which the equal-mixture loss converges
+to the loss of the two exact conditional typical lifts. The closed
+left height is bounded below by that witness loss.
+\end{lem}
+\begin{proof}
+\here\emph{Which quantities converge.}
+For bounded $\varepsilon$, the common-diagnostic and factor bounds
+in Proposition A2 apply at every maximizing tuple.
+Embedding the exact contact gives $B_i^*(1,\varepsilon)\ge B_i^*(1,0)$.
+Take any sequence of maximizers with tolerances decreasing to zero and
+pass to a convergent subsequence. The limit lies on the two exact faces,
+so its squared length cannot exceed the exact maximum. Consequently the
+length converges to that maximum and the limiting $H$ is an exact
+contact diagnostic. In the exact problem this $H_*$ is unique: the
+fixed-length nominal cost is strictly convex in $H$; if two distinct
+diagnostics were feasible, their midpoint would have strict nominal
+slack. A small interpolation toward a zero of the competing convex cost
+would give both constraints strict, permitting a larger length. This is
+the uniqueness argument of \ms{th:labelbias}{1060--1091}.
+The exact contact spends the full diagnostic budget on both sides by
+the same strictification argument. Thus the nominal limiting mean Gram
+is $B_i^*(1,0)e_fe_f^\top$. The competing mean Gram is $b_*e_ie_i^\top$,
+since any attainable limiting cost at most one must minimize the
+competing cost there. The unique minimizing free length is
+$b_*=(z_i-\tau h_i)_+/h_i^2$, $h_i=e_i^\top C^{-1}e_i$,
+$z_i=e_i^\top C^{-1}H_* C^{-1}e_i$, by
+\ms{lb:radial}{1245--1270}. This identifies the limits of all
+subsequences. Uniqueness of the perturbed tuples is unnecessary.
+
+\given\emph{The optimal diagnostic tilt.}
+The next calculation is the general positive-semidefinite-mean identity
+in \ms{cfg:noncentral}{898--907}, whose optimizing factors are used in
+\ms{sec:labelbias}{1640--1653}. We give the details to track the
+cross Gram through rank changes. Put $H'=C^{-1/2}HC^{-1/2}$,
+$P'=C^{-1/2}PC^{-1/2}$ and $U_*=H'^{1/2}$. We use $v>0$ in the
+calculation. In whitened coordinates fix a padded factor $A'$ with
+$A'^\top A'=P'$. Subtract
+$\tr[E(T+Y^\top Y-H')]$ from the defining objective, with
+$E\prec I/2$. Its interior minimizers in $T$ and $Y$ are respectively
+$vQ$ and $A'Q$, $Q=(I-2E)^{-1}$. The two minimizations are strict by
+the log determinant and the positive quadratic Hessian. Feasibility of
+these minimizers asks for $H'=vQ+QP'Q$. Writing $Q=U_* R U_*$ gives
+$I=vR+R(U_*P'U_*)R$. The positive solution is
+\[
+ Q=2 U_*[vI+(v^2I+4U_*P'U_*)^{1/2}]^{-1}U_* .
+\]
+For uniqueness, premultiply and postmultiply the last equation for $R$
+by $R^{-1}$ to obtain $U_*P'U_*=R^{-2}-vR^{-1}$. Hence $R$ commutes
+with $U_*P'U_*$; each positive scalar solution is
+$2/(v+\sqrt{v^2+4\lambda})$, also at $\lambda=0$. Taking
+$E=(I-Q^{-1})/2$ realizes the cost by the above feasible minimizers.
+
+\here\emph{Construct the full lifts.}
+In the original diagnostic coordinates the optimal cross Gram of
+observed factor rows with their deterministic means is
+$K=C^{1/2}QP'C^{1/2}$, since $(A'Q)^\top A'=QP'$.
+It need not be symmetric. In the $(\mathrm{GLS},D)$ coordinates
+of Proposition A2, append the central block $vs$ and the finite GLS
+factor $A\beta$ at its true mean (here $A=A'C^{1/2}$).
+This gives the full witness
+\[
+ \widetilde S(H,P)=
+ \begin{pmatrix}
+    vs+\beta^\top P\beta &(K\beta)^\top\\ K\beta&H
+ \end{pmatrix},\qquad
+ S(H,P)=R_{\rm col}^{-\top}\widetilde S(H,P)R_{\rm col}^{-1},
+ \qquad R_{\rm col}=[\alpha,D].
+\]
+The full cost at the specified mean Gram equals the diagnostic cost
+at this lift: the construction gives the upper bound at zero added
+cost and marginal contraction gives the lower bound. Profiling the
+full face can only reduce it. Both lifted Grams remain positive definite,
+since their central blocks before congruence are positive definite.
+Each matrix operation is continuous on $H\succ0$, $P\succeq0$.
+In particular the inverse in $Q$ is bounded by $1/(2v)$ for the
+matrix in square brackets, and no inverse or eigenvector of $P$ is used.
+At rank one the construction agrees with the exact-model lifts in
+\ms{sup:perturb}{1774--1781}. This verifies continuity of the
+\emph{selected feasible witnesses}, which does not follow from upper
+semicontinuity of the optimal loss alone. Applying continuity of $g$
+to their equal mixture proves the claimed convergence.
+
+\here\emph{Transfer to the left side.}
+At a contact tuple with nominal squared length $B_*$ fix both lifted
+Grams as above. For $0<t<1$ replace $H$ by $tH+(1-t)vC$, each mean
+Gram by $tP$, and each study-coordinate lift by $tS+(1-t)v\Gamma$.
+The diagnostic is still shared. The formerly bounded bias variance is
+at most $t\varepsilon^2$ and the nominal squared length is $tB_*$.
+Every diagnostic or full constraint has cost at most $t$ by joint
+convexity with a zero-cost tuple. For the nominal full alternative
+the original specified-shell Gram itself is an admissible choice;
+the competing alternative has its own independent choice. Lemma S1(E)
+now lower bounds the shell limit by the equal-mixture loss of the
+interpolated Grams. Passing $t\uparrow1$ for each fixed $\varepsilon$
+first proves the left-height assertion. This step converts continuity
+of the witness into the required lower semicontinuity bound for
+the moving left height.
+\end{proof}
+
+\begin{thm}[Qualitative persistence in the worked design]\label{gap}
+There exists $\varepsilon_0>0$ such that, for every
+$0\le\varepsilon<\varepsilon_0$, both $V^\varepsilon_i$ at their
+respective $B_i^*(1,\varepsilon)$, and the common profile at the
+larger contact, have left limits strictly above their right limits.
+\end{thm}
+\begin{proof}
+\given For the worked design the exact typical-lift \emph{equal mixture}
+has loss greater than $1.73$ on both labels. The rational comparison is
+in \ms{sup:perturb}{1774--1781}, with the witness construction in
+\ms{cor:labels-shape}{1366--1390}. The pair bounds are
+$q_1(1)s_1=q_1(1)49/410$ and $q_1(1)s_2=q_1(1)/6$, each below $.752$
+(\ms{cor:labels-jump}{1491--1508}). The two exact contacts in length
+units are ordered with the larger on label 1
+(\ms{cor:labels-shape}{1293--1305}).
+These are inputs about the exact design only.
+
+\here By Lemma A3, on each label the liminf as $\varepsilon\downarrow0$
+of the moving contact's left height is greater than or equal to its
+exact typical-mixture witness loss. In particular both left heights
+exceed $1.5$ for all sufficiently small tolerances. The contacts keep
+their order and stay apart. A witness for the right-height bound need
+not identify a label at its contact. By Proposition A2 it suffices to
+bound the closed pure optimization $F^\varepsilon_{1,i}$.
+
+\here Use the GLS weight vector $w$ of the pair $(0,i)$ padded with
+a zero at $f$, and denote its $i$th weight by $\lambda_i$ and its variance
+$w^\top\Gamma w$ by $s_i$. In a full factor realization with unit cost set
+$x=w^\top T w/s_i>0$ and $y=\norm{(Y-A)w}^2/s_i$. Projection of the
+central cost gives $\W_{v,\Gamma}(T)\ge\phi_v(x)$ for
+$\phi_v(x)=(x-v-v\log(x/v))/2$: whiten and rotate $w$ to one
+coordinate, then use the Schur complement block decomposition of the
+central cost. Cauchy--Schwarz bounds the Gaussian cost below by $y/2$.
+Hence $\phi_v(x+y)\le\phi_v(x)+y/2\le1$, and $x+y\le q_v(1)$.
+In the stacked factor representation this bounds the norm of the noise
+applied to $w$ by $\sqrt{s_i q_v(1)}$. The mean factor applied to $w$
+has norm $\le|\lambda_i|\varepsilon$ since the anchor is trusted.
+The triangle inequality gives, for every feasible $S$,
+\[
+ g(S)\le w^\top S w
+ \le\big(\sqrt{s_i q_v(1)}+|\lambda_i|\varepsilon\big)^2 .
+\]
+This upper bound tends to $s_i q_1(1)<.752$ at $v=1$ and is below $.9$
+on both labels for all sufficiently small tolerances. It bounds the
+right limit and all separated-shell values on that label. Taking one
+small enough common $\varepsilon_0$ gives the label-specific assertions.
+Just to the right of the larger contact both labels are separated; just
+to its left the common width is at least the label-1 width. The other
+label is on a continuous pure branch nearby, so the one-sided limits
+of their maximum exist. The bounds $1.5$ and $.9$ separate them.
+\end{proof}
+
+\here For a fixed finite $B$ away from its old contact the moving-contact
+convergence also puts it away from the new contact for small tolerances
+for the worked design. More generally, contact-length convergence alone follows for any fixed design by the compactness and embedding in A2: a limiting maximizing tuple is exact-feasible, and every exact maximizer is feasible at every tolerance. Proposition A1 gives continuity of the profile
+at zero tolerance in the iterated sense as well: if a sequence of
+fixed-tolerance profile values failed to converge, use Proposition A2
+at each tolerance to choose an index with error tending to zero, then
+apply the vanishing-tolerance statement of A1 on this diagonal.
+This reasoning never assigns a value at a switching point.
+
+\noindent\textsc{Computed in floating point (illustration only).}
+For $\varepsilon=.01$, the two numerical contact lengths $\sqrt{B_i^*}$
+were $3.15935536,\,2.92061811$. The equal-mixture \emph{witness}
+evaluations there were about $1.80131746,\,1.90197350$. These are
+reported in an earlier independent floating-point calculation whose
+script is not included in this repository.
+They are neither exact left optima nor inputs to Theorem A4.
+
+\noindent\textsc{Not proved.} No numerical lower bound on
+$\varepsilon_0$, no optimized height exactly at a moved contact,
+and no persistence of an exactly flat plateau is claimed.
+
+\section*{Unpaired studies and unequal sample sizes}
+\here Suppose study $j$ reports a mean of $n_j$ independent Gaussian
+vectors with per-person covariance $\sigma_j^2 I_d$. Subjects in
+different studies are independent; each participant has outcome mean vector $\theta+b_j$. Set $n=n_0$. The joint study
+means then have exactly the replicated Gaussian law used above with
+\[
+ \Gamma=\operatorname{diag}\big(\sigma_0^2,
+           (n_0/n_1)\sigma_1^2,(n_0/n_2)\sigma_2^2\big).
+\]
+This follows by taking the covariance of each sample mean and using
+independence between studies and Gaussian independence of uncorrelated
+coordinate errors. Dense within-study outcome covariances are not
+repeated scalar blocks. Shared subjects or a shared comparison group
+also require the corresponding cross-study covariance. With fixed
+positive ratios $n_j/n_0$ and fixed variances the design is fixed;
+if the design varies, additional uniformity or a separate convergence
+argument is needed. Normalize the free bias using $n_0$, and state
+the near-reliability allowance as $\varepsilon\sqrt{L/n_0}$ in the
+declared Euclidean outcome units. The two columns need not have the
+same standard error to use this parameterization.
+
+\noindent\textsc{Not proved here.} For non-Gaussian unpaired samples,
+matching covariances gives only a proposed Gaussian summary experiment.
+A transfer at failure $e^{-L}$ requires a uniform comparison for the
+actual separate sample sizes, laws and covariance estimates.
+\ms{th:raw}{2233--2252} assumes an iid original-vector experiment and
+its moment/sample-size conditions. Stacking independent unequal-sized
+files or quoting an ordinary fixed-level CLT does not establish that
+comparison. The worked-design numerical height and gap assertions are
+specific to its stated correlated $\Gamma$.
+
+\end{document}
+

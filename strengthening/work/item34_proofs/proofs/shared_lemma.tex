@@ -1,0 +1,234 @@
+% Lemma S1, the common-diagnostic lower bound used by results 3 and 4. Build: pdflatex shared_lemma.tex (twice).
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\here}{\textsc{Proved here.}\ }
+\newcommand{\given}{\textsc{Manuscript input.}\ }
+\newcommand{\ms}[2]{\texttt{\detokenize{#1}} (lines~#2)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\smalltag}{\mathsf{s}}
+\newtheoremstyle{proofstatement}{7pt}{7pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{proofstatement}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\title[A common-diagnostic lower bound]{A common-diagnostic lower bound with polynomial small-report mass}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textit{Reading convention.} A status at the start of a paragraph applies to
+all its assertions and displays. ``Manuscript input'' identifies the label and
+line numbers in the manuscript's \texttt{supplement.tex}. There are no numerical inputs.
+
+\section*{Experiment and fixed-mean costs}
+\given We use the coordinates of \ms{th:gram}{232--241, 256--267}.
+Let $L\to\infty$, $d/L\to\tau\in(0,\infty)$ and fix $m\ge2$.
+In units $\sqrt{n/L}$ observe $Z=\xi\one^\top+U$, with $\xi\in\R^d$
+unrestricted. The rows of $U$ have independent Gaussian noise of covariance
+$\Gamma/L$, $\Gamma\succ0$. The deterministic mean of column zero is zero.
+The allowed and nominal mean families are each closed under simultaneous
+left rotations. Write
+\[
+ D=(e_1-e_0,\ldots,e_{m-1}-e_0),\quad
+ M=ZD,\quad S=U^\top U,\quad h(S)=D^\top SD=H=M^\top M.
+\]
+Lebesgue measure on symmetric matrices means Lebesgue measure on the
+independent entries. A rule is a Markov kernel on balls, possibly with infinite
+radius. Its coverage must be at least $1-\delta_L$, $\delta_L=e^{-L}$, at
+every allowed mean and translation. For $\one^\top w=1$, the loss of $Zw$
+is $w^\top Sw$; put $g(S)=(\one^\top S^{-1}\one)^{-1}$.
+
+\given For a $k$-column Gram $V$ with row covariance $G/L$ and mean Gram
+$P$, undo whitening in \ms{cfg:noncentral}{891--907}. Its cost is
+\[
+ \Psi_{v,G}(V,P)=\inf\{\W_{v,G}(T)+\tfrac12\norm{(Y-A)G^{-1/2}}_F^2:
+       T+Y^\top Y=V,\ A^\top A=P,\ T\succ0\},
+\]
+where $v>0$ and
+$\W_{v,G}(T)=\{\tr(G^{-1}T)-kv-v\log\det(G^{-1/2}TG^{-1/2}/v)\}/2$.
+An infeasible cost is infinity. One may pad $A,Y$ to $h_0=2k$ rows:
+their joint Gram has rank at most $2k$. Rotations allow the same
+padded square root $A$ of $P$ for all comparisons, even at rank loss.
+For a closed class of mean Grams, ``strict at $V$'' means that some
+admissible witness has cost strictly less than one. Cost strictness on
+the nominal diagnostic and on each full alternative may use different means.
+
+\begin{lemma}[Polynomial mass on a common diagnostic]\label{shared}
+Fix $H_*\succ0$ and finitely many $S_j\succ0$ with $h(S_j)=H_*$. For
+each $j$ suppose an admissible full mean Gram $P_j$ has
+$\Psi_{\tau,\Gamma}(S_j,P_j)<1$. It is enough that its fixed-row mean
+factor be the limit of admissible factors for the experiments at hand.
+Let $p_j\ge0$, $\sum p_j=1$, and $0\le r$ with $r^2<g(\sum p_jS_j)$. A sequence of
+honest rules cannot satisfy any of the following small-radius requirements,
+even on a subsequence:
+\begin{itemize}
+\item[(E)] At all nominal translations/orientations the probability of
+radius $>r$ is at most $\delta_L$. A nominal diagnostic mean Gram $P_N$
+is strict at $H_*$ for covariance $C=D^\top\Gamma D$, with admissible
+nominal factors converging to a factor of $P_N$.
+\item[(P)] At all nominal translations/orientations the probability of
+radius $\le r$ is at least a fixed $\gamma>0$. There is a nominal
+sequence with diagnostic mean Grams $P_{N,L}\to P_N$ and
+$H_*=\tau C+P_N$.
+\end{itemize}
+More generally the same contradiction follows if the small-radius
+requirement, after the equivariant reduction below, implies
+\[
+ \int_{A_L}Q_H(\R^m,\smalltag)\,dH \ \ge\ c L^{-a}
+ \qquad(c>0,\ a\ge0)                                             \tag{M}
+\]
+eventually, for measurable $A_L$ in a sufficiently small common box about
+$H_*$. Here $Q_H$ is the projected kernel defined in the proof and
+$\smalltag$ means radius $\le r$. The box need not be centered at the
+limiting diagnostic at each index. Both (E) and (P) allow, for example,
+two auxiliaries with one bias norm $\le\varepsilon$ in scaled units and
+arbitrary relative angle.
+\end{lemma}
+
+\begin{proof}
+\here\emph{1. Local densities with prescribed factors.}
+For either the $k=m$ full columns or the $k=m-1$ diagnostics rotate an
+actual mean onto the first $h_0=2k$ rows. The density of the data $Y$
+there is $(L/2\pi)^{h_0k/2}(\det G)^{-h_0/2}
+\exp[-L\norm{(Y-A_L)G^{-1/2}}_F^2/2]$. The residual rows supply an
+independent central Gram $T$, distributed as $G^{1/2} W G^{1/2}/L$
+with $W\sim\mathrm{Wishart}_k(d-h_0,I)$. For a strict witness choose
+$Y_*,T_*$ whose summed cost is below $1-3\eta$ for some $\eta>0$.
+After rotation $A_L\to A$ with $A^\top A=P$. For example, on a moving
+shell one rescales the free column to length $\sqrt{B_L}$; if the old
+column was zero, insert a column of that length in a fixed direction.
+The bound on the other column and the anchor zero are preserved. Left
+rotations do not change Gram laws. Thus there is no change of variables
+through an inverse of $P$, even on its boundary.
+
+\given The Wishart density and its uniform logarithmic approximation on
+positive-definite compact sets are the calculation in
+\ms{lem:ms-profile}{686--699}. Specifically its determinant power here is
+$(d-h_0-k-1)/2$; changing the fixed number of padded rows leaves the
+limit $L^{-1}\log f_T(T)=-\W_{\tau,G}(T)+o(1)$ unchanged. The
+fixed-factor moving-orbit use of this integration is in the proof of
+\ms{th:allorbits}{923--932}.
+
+\here For fixed $Y$, the map $T\mapsto V=T+Y^\top Y$ has Jacobian one.
+On fixed open balls about $V_*$ and $Y_*$, chosen sufficiently small,
+$V-Y^\top Y$ remains in a compact positive-definite set and the sum of
+costs remains below $1-2\eta$, uniformly for large $L$. Integrating the
+product density on the $Y$ ball shows $f_V(V)\ge e^{-(1-\eta)L}$
+throughout the $V$ ball eventually. Its fixed positive volume and the
+subexponential normalizing errors were absorbed in the slack $\eta$.
+There are finitely many witnesses, so take the smallest slack. For latent
+patches use linear coordinates $(H,V')$ extending the surjection $h$:
+also $R_0=[e_0,D]$ is invertible and $R_0^\top SR_0$ has lower block
+$H$. The corresponding Lebesgue Jacobian is fixed and positive.
+A box in $V'$ can have fixed positive volume even if its $H$ base shrinks.
+
+\here\emph{2. Remove the translation at the error scale.}
+Follow the construction in the proof of \ms{th:gram}{277--294}.
+Given $M$, feed an independent uniform point on $[-b_L,b_L]^d$ in
+place of the anchor input to the original offset/radius kernel, and add
+the sampled offset to the actual anchor. Compare with applying the
+original kernel at a translation uniform on the same cube. Given all
+errors, the two anchor inputs differ by a shift $U_0$ in distribution.
+The lost overlap of two such cubes is at most
+$\min(1,\norm{U_0}_1/(2b_L))$ (sum of the coordinate losses).
+Take $b_L=e^{2L}(1+\E\norm{U_0}_1)$, independent of the bias because
+the anchor is trusted. Thus each selected risk changes by at most
+$e^{-2L}$, also on every rotation of the listed laws. The averaged
+original risks obey the bounds by uniformity in $\xi$. The new kernel is
+exactly translation equivariant. Apply an independent Haar rotation to
+its inputs and undo it on the output. Stability of the families gives
+the same risk bounds and both equivariances. This comparison uses
+ordinary probability measures at each $L$.
+
+\here\emph{3. Reflect the output.}
+For a whole-space report fix its center at the anchor for the kernel
+representation. For $H\succ0$, decompose the sampled center offset from column zero as
+$Ma+u$, $M^\top u=0$, and put $w=e_0+Da$. The joint subprobability of
+$w$ and a small report depends only on $H$ and is denoted $Q_H(dw,\smalltag)$.
+Indeed two frames of the same Gram are related by a left rotation; using
+$H^{1/2}$ padded with zeros gives a measurable version. Reflection
+fixing the columns of $M$ sends $u$ to $-u$ and preserves the conditional
+kernel including the radius. At fixed full data errors the mean of the
+two squared losses is $w^\top S w+\norm u^2$. Thus the conditional miss
+probability is at least
+\[
+ \tfrac12\int\one_{\{w^\top Sw>r^2\}} Q_{h(S)}(dw,\smalltag).
+\]
+No distributional symmetry for a target conditional on a finite-box
+prior is required. This is the reflection step of
+\ms{th:gram}{281--295}, valid also for randomized radii.
+
+\here\emph{4. A bound uniform over all projected weights.}
+Minimization over all affine $w$ gives $g(\sum p_jS_j)$ by completing
+the positive quadratic subject to $\one^\top w=1$. Hence for each $w$
+at least one $j$ has $w^\top S_jw\ge g(\sum p_jS_j)>r^2$. Choose
+$0<\xi_0<1$ such that $(1-\xi_0)g(\sum p_jS_j)>r^2$. Positivity
+of all $S_j$ allows fixed product boxes $A\times V'_j$ on which
+$S\succeq(1-\xi_0)S_j$ and the density floor of step 1 holds. Use the
+same diagnostic box $A$ throughout. The selected $j$ can depend on
+$w$, but the entire corresponding box works, for arbitrarily large
+$\norm w$. Summing the reflection bound integrated under the alternatives
+gives, for any $A_L\subseteq A$,
+\[
+ \sum_j\Prob_j(\mathrm{miss})\ \ge\
+ c_1 e^{-(1-\eta)L}\int_{A_L}Q_H(\R^m,\smalltag)\,dH .
+\]
+Here $c_1>0$ includes half the minimum residual-box volume and the
+coordinate Jacobian. Under (M) this dominates every fixed multiple of
+$e^{-L}$, whereas the left side is at most $\#\{j\}(e^{-L}+e^{-2L})$.
+This is the contradiction.
+
+\here\emph{5. Derive the mass hypothesis.}
+Under (E), step 1 for the nominal factors gives the same type of floor
+on $A$ after shrinking it. Integrating the nominal wide-report bound
+yields
+$\int_{A_L}(1-Q_H(\R^m,\smalltag))\,dH
+ \le(e^{-L}+e^{-2L})e^{(1-\eta)L}$.
+Thus (M) holds on $A$ or any subbox of volume bounded below by a power
+of $1/L$. This is the strict common-box argument of
+\ms{th:gram}{289--296} and \ms{th:ms-front}{747--755} with a
+polynomially small base allowed.
+
+\here Under (P) write $k=m-1$, $t_k=k(k+1)/2$ and
+$\bar H_L=(d/L)C+P_{N,L}$. Each entry of $H$ has mean the corresponding
+entry of $\bar H_L$ and variance $O(L^{-1})$: in $U_D=A_L+E$ the
+quadratic noise variance per sum is $O(d/L^2)$ and each mean/noise
+cross term has variance $O(\tr(P_{N,L})/L)$. Chebyshev and the fixed
+number of entries give probability at least $1-\gamma/2$ on the box
+$A_L$ of entrywise half-side $K/\sqrt L$ about $\bar H_L$ for some
+fixed $K$. It is eventually inside $A$.
+
+\here The nominal density is bounded above by $C_0 L^{t_k/2}$ on all of
+Gram space. To see the precise power, whiten and use the convolution
+in step 1. For $\nu=d-h_0$ the residual density has its maximum at
+$(\nu-k-1)I/L$. Its value there is
+\[
+ \frac{L^{t_k}}{2^{k\nu/2}\Gamma_k(\nu/2)}
+ (\nu-k-1)^{k(\nu-k-1)/2}\exp[-k(\nu-k-1)/2].
+\]
+Stirling applied to
+$\Gamma_k(x)=\pi^{k(k-1)/4}\prod_{j=1}^k\Gamma(x+(1-j)/2)$
+bounds this by a constant times $L^{t_k}\nu^{-t_k/2}$, hence by
+$C L^{t_k/2}$. Recoloring has a fixed Jacobian; convolution cannot
+increase the supremum. The nominal small-report mass inside $A_L$ is
+at least $\gamma/2-e^{-2L}$. Divide by the density upper bound to get
+(M) with $a=t_k/2$; for two diagnostics $a=3/2$. This last use of a
+density \emph{upper} bound replaces the nominal-density-floor step of
+(E). The alternative lower bounds hold on the original fixed patches
+and therefore on this moving box as well.
+\end{proof}
+
+\end{document}
+

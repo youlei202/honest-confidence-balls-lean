@@ -1,0 +1,141 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Var}{\operatorname{Var}}
+\title[A closed form after Theorem 6]{Draft for the manuscript: a closed form after Theorem 6, two remarks, and missing references}
+\begin{document}
+\maketitle
+
+\noindent\emph{Status.} Standalone draft, not part of \texttt{main.tex} or \texttt{supplement.tex}. Notation is
+that of the subsection ``Unknown labels with arbitrary covariance'' and of the supplement's section ``Several
+studies below the confidence exponent''. The proof below was written out and checked by hand; the formula was also
+checked numerically in target dimensions one and two (see the end of this note). It has not been machine-checked.
+
+\section{The majority closed form}
+
+Consider the replicated model with \(K\) auxiliary studies that are independent of each other and of the trusted
+study and equally precise: \(\Gamma=I_{K+1}\), each study a \(d\)-vector. The allowed faces are
+\(A=\{0\}\cup S\) with \(S\subseteq\{1,\dots,K\}\), \(|S|=q\) (``at least \(q\) of the \(K\) auxiliaries are
+reliable''), and the nominal face is \(J=\{0\}\cup S_0\) for one such set \(S_0\). For this model the supplement's
+display for \(U_1(z)\) reads
+\[
+ U_1(z)=\bigl\{\theta:\ \textstyle\sum_{j\in A}\|z_j-\theta\|^2\le1\ \text{for some allowed }A\bigr\},
+\]
+because \(\sum_{j\in A}\|z_j-\theta\|^2=h_A+(q+1)\|\theta-\widehat\theta_A\|^2\) with \(\widehat\theta_A\) the
+mean of the columns in \(A\) and \(c_A=q+1\).
+
+\begin{corollary}\label{c:majority}
+In this model, for every target dimension \(d\ge1\) and every nominal face specifying exactly \(q\) reliable
+auxiliaries,
+\[
+ D_J(1)=\frac1{\sqrt{1+(2q-K)_+}} .
+\]
+Consequently, under the condition of Theorem~6 (here \(d(K+1)=o(L)\)),
+\[
+ R_J=(1+o(1))\sqrt{\frac{2L}{n}}\;\frac1{\sqrt{1+(2q-K)_+}} ,
+\]
+to be compared with \(\sqrt{2L/n}\) for the trusted study alone and \(\sqrt{2L/n}/\sqrt{1+q}\) when the reliable
+set is known. There is no first-order gain unless a strict majority of the auxiliaries is promised to be reliable,
+and then each promised study beyond one half counts twice: the effective number of pooled studies is
+\(1+(2q-K)\).
+\end{corollary}
+
+\begin{proof}
+Write \(h=(2q-K)_+\). Any two allowed faces \(A,A'\) share the trusted study and at least \(2q-K\) auxiliaries,
+so \(|A\cap A'|\ge1+h\).
+
+\emph{Upper bound, for every \(z\).} Let \(U=U_1(z)\) be nonempty; it is compact. Let \(B(c,\rho)\) be its smallest
+enclosing ball. The centre of a smallest enclosing ball lies in the convex hull of the contact points
+\(U\cap\partial B(c,\rho)\) (otherwise a hyperplane through \(c\) strictly separates \(c\) from them and a small
+shift of the centre decreases the radius). By Carath\'eodory's theorem there is a random point \(T\), supported on
+at most \(d+1\) contact points, with \(\mathbb E T=c\); since \(\|T-c\|=\rho\),
+\[
+ \Var(T):=\mathbb E\|T-\mathbb E T\|^2=\rho^2 .
+\]
+For each support point \(\tau\) choose an allowed face \(A(\tau)\) with \(\sum_{j\in A(\tau)}\|z_j-\tau\|^2\le1\),
+and put \(A=A(T)\), \(p_j=\Pr(j\in A)\) for \(j=0,\dots,K\). Then
+\begin{align*}
+ 1\ \ge\ \mathbb E\sum_{j\in A}\|T-z_j\|^2
+ &=\sum_{j:\,p_j>0}p_j\,\mathbb E\bigl[\|T-z_j\|^2\mid j\in A\bigr]\\
+ &\ge\ \sum_{j:\,p_j>0}p_j\,\Var(T\mid j\in A),
+\end{align*}
+because a second moment about any fixed point is at least the variance. Let \((T',A')\) be an independent copy of
+\((T,A)\). For each \(j\) with \(p_j>0\), conditionally on \(\{j\in A,\ j\in A'\}\) the points \(T,T'\) are
+independent with the law of \(T\) given \(j\in A\), so
+\(\mathbb E[\|T-T'\|^2\mathbf 1\{j\in A\cap A'\}]=2p_j^2\Var(T\mid j\in A)\). Summing,
+\begin{align*}
+ \sum_{j:\,p_j>0}p_j\Var(T\mid j\in A)
+ &=\tfrac12\,\mathbb E\Bigl[\|T-T'\|^2\sum_{j\in A\cap A'}\frac1{p_j}\Bigr]\\
+ &\ge\ \tfrac12\,\mathbb E\bigl[\|T-T'\|^2\,|A\cap A'|\bigr]\\
+ &\ge\ \frac{1+h}2\,\mathbb E\|T-T'\|^2=(1+h)\rho^2 .
+\end{align*}
+Hence \(\rho\le(1+h)^{-1/2}\).
+
+\emph{Attainment.} Choose \(S_1\) with \(|S_1|=q\) and \(|S_0\cap S_1|=h\); this is possible because
+\(|S_0\cup S_1|=2q-h\le K\). Fix a unit vector \(v\) and put \(\theta_\pm=\pm v/\sqrt{1+h}\). Let \(z_0=0\),
+\(z_j=0\) for \(j\in S_0\cap S_1\), \(z_j=\theta_+\) for \(j\in S_0\setminus S_1\), \(z_j=\theta_-\) for
+\(j\in S_1\setminus S_0\), and \(z_j=0\) otherwise. Then
+\(\sum_{j\in\{0\}\cup S_0}\|z_j-\theta_+\|^2=(1+h)\|\theta_+\|^2=1\), and likewise for \(\theta_-\) and
+\(\{0\}\cup S_1\). So the nominal face is feasible at \(z\), both \(\theta_+\) and \(\theta_-\) belong to
+\(U_1(z)\), and \(\rad U_1(z)\ge\|\theta_+-\theta_-\|/2=(1+h)^{-1/2}\).
+
+The displayed limit follows from Theorem~6, since \(\operatorname{rank}\Omega=d(K+1)\).
+\end{proof}
+
+\begin{remark}[Scope]
+The upper bound uses only that any two allowed faces share at least \(1+h\) studies and that the studies are
+independent with equal precision; the lower bound uses a nominal face that meets some allowed face in exactly
+\(1+h\) studies. If further studies are promised reliable on the nominal face, or the precisions differ, the
+problem changes and the closed form is not claimed. For \(2q\le K\) the corollary recovers the last sentence of
+Theorem~6.
+\end{remark}
+
+\section{Two remarks}
+
+\begin{remark}[Balls and simultaneous intervals for contrasts]
+A ball \(\{\theta:\|\theta-c\|\le r\}\) is the intersection over unit vectors \(a\) of the slabs
+\(|a^\top(\theta-c)|\le r\). An honest ball of radius \(r\) is therefore the same object as a family of
+intervals \(a^\top c\pm r\) that hold simultaneously for all linear contrasts of unit length, and the radius
+studied here is the half-width of those simultaneous intervals. A statement about a single prespecified contrast
+is a different, one-dimensional problem.
+\end{remark}
+
+\begin{remark}[An engineering rule of the same shape, as motivation only]
+Integrity monitoring for satellite navigation combines several ranging sources, removes subsets that may be
+faulty, and reports a protection level that must contain the position error except with a very small prescribed
+probability. This has the logical shape of the reliability faces above with a very large confidence exponent. It
+is not an application of the results here: there is no trusted source, fault hypotheses carry prior
+probabilities, an alert may be raised instead of a bound, and the protected quantity is low-dimensional.
+\end{remark}
+
+\section{References to add}
+
+The bibliography has Baraud's adaptive-ball paper but lacks the classical work on recentred confidence sets that
+the fixed-confidence result for one auxiliary study relies on or should be compared with. Authors, titles, venues
+and page ranges below were compared with the Crossref records of the three DOIs on 8 December 2026; of the three,
+only Hwang and Casella's result was read (Theorem~3.1, in the authors' August 1981 manuscript). What the other two
+prove has not been checked against the papers.
+\begin{itemize}
+\item J.~T. Hwang and G. Casella (1982). Minimax confidence sets for the mean of a multivariate normal
+distribution. \emph{Ann.\ Statist.}\ 10, 868--881.
+\item G. Casella and J.~T. Hwang (1983). Empirical Bayes confidence sets for the mean of a multivariate normal
+distribution. \emph{J.\ Amer.\ Statist.\ Assoc.}\ 78, 688--698.
+\item E.~J. Green and W.~E. Strawderman (1991). A James--Stein type estimator for combining unbiased and possibly
+biased estimators. \emph{J.\ Amer.\ Statist.\ Assoc.}\ 86, 1001--1006.
+\end{itemize}
+Two further candidate items (Sato 1962; Luo and Gao 2026) have titles and venues confirmed in the
+same way, but what they prove has not been read. A 2012 review of shrinkage confidence procedures has also been
+suggested and has not been checked at all. All three should be read before they are cited.
+
+\section*{Numerical check of the corollary}
+\sloppy
+Direct maximisation of the enclosing radius over configurations \(z\) (\texttt{check\_hull.py} and
+\texttt{check\_majority\_dim2.py} in the \texttt{strengthening} folder): target
+dimension one, six pairs \((K,q)\); target dimension two, \(K=3\), \(q=1,2,3\): \(1.0000\), \(0.7071\), \(0.5000\),
+equal to the formula. An independent enumeration of all pairs of \(q\)-subsets for \(K\le6\) gave the same
+values.
+\end{document}
