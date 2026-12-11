@@ -1,0 +1,902 @@
+612 grid points; 24 workers; strengthening/work/item2_sim/results/prod_2A
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A e4df8a05fa493ffba2e9 M=20000 complete
+2A f0c9eeb9ee49195139d6 M=20000 complete
+2A 93357748038e2509ea01 M=20000 complete
+2A 50c4ed216f78952c7bc2 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 6834ab6f5a7772d7b98f M=20000 complete
+2A 769b4610f79f37845bf2 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A b110120f42b1ae913835 M=20000 complete
+2A 2842c229508771f3cc2a M=20000 complete
+2A 2da73f015679ada2280e M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 363daa812fd8fae400b9 M=20000 complete
+2A 9b3b10346dd9ffebfef7 M=20000 complete
+2A 69e3111fea33f812343a M=20000 complete
+2A e96682ebd79be420fe68 M=20000 complete
+2A ae0b31b3dbccfa52a7ba M=20000 complete
+2A d0d9122de07e9234186c M=20000 complete
+2A 3a61593f4d56795e6556 M=20000 complete
+2A ee18dba812f159c5b7b1 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 184776309d3ff41a9e31 M=20000 complete
+2A b2731ed8a930618f6593 M=20000 complete
+2A ae528a059470ecc8e8b2 M=20000 complete
+2A e4c3006c4537455a5448 M=20000 complete
+2A b0de7e3e955fa9ea3760 M=20000 complete
+2A fe50c9d2b51804e9402f M=20000 complete
+2A 7375720e56b2594595ce M=20000 complete
+2A 9ee17d1e383aef076c1e M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 6b20d4e29e0e060b2fa8 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A b49a5d5c83b33f9cfed2 M=20000 complete
+2A 27ef730757f1d4a51480 M=20000 complete
+2A 923e5589ce576f421f85 M=20000 complete
+2A dbb93e8c7e6207fded96 M=20000 complete
+2A 7f4d444b0d04432177e8 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 49fa8376155a01811ce4 M=20000 complete
+2A a5f6018be509b1b368d0 M=20000 complete
+2A 293626a44cc1e1273174 M=20000 complete
+2A 250befb5f475852c4a96 M=20000 complete
+2A 6af8d9c31d343ee0bb37 M=20000 complete
+2A c1c09b74b2d480f5a463 M=20000 complete
+2A b837fdfe09224f2c637d M=20000 complete
+2A a907b474b402a137c6cb M=20000 complete
+2A afaebed14dc9f61e7ebb M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 1c8e2680ec95d69b2721 M=20000 complete
+2A 7f9f70e7d574e0828c66 M=20000 complete
+2A 9ba76c2592b19f95255d M=20000 complete
+2A ce526bde8e3b0bbe34f0 M=20000 complete
+2A 449ddffe1273d13ad6f9 M=20000 complete
+2A 881d9b15e6e3fd65594d M=20000 complete
+2A 72d5835011b6c1024eab M=20000 complete
+2A 31e697d4947b5ff85793 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 5510ba1474c34ac47543 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 7f1641aa2fb435659512 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 67053217cd9a6e21a53f M=20000 complete
+2A 9909e7ef86d286745a55 M=20000 complete
+2A 178a4c77faab93891982 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 3e6df77800ddcdf6773b M=20000 complete
+2A d7437c26135dfd3b5b44 M=20000 complete
+2A 398cd3cf32c5c0608345 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 86f6f185b68b55a26e07 M=20000 complete
+2A d4729713b34822f94c3a M=20000 complete
+2A fad25a56c93e1235dbf5 M=20000 complete
+2A e12bf69611f7f9e1c06c M=20000 complete
+2A 65b48f75351ffa27c3b4 M=20000 complete
+2A 9124f5a2028754138393 M=20000 complete
+2A b5f5836f9fcfe54df5f0 M=20000 complete
+2A 08406a245330c730799c M=20000 complete
+2A 8c9688e4b8594286efa1 M=20000 complete
+2A 8ca8bcacfcc4d83b7340 M=20000 complete
+2A 52034f1d9e6c5763d304 M=20000 complete
+2A 699e82b60c28305befee M=20000 complete
+2A eb086064d164ac868a03 M=20000 complete
+2A a266e9580ab2f2b026b0 M=20000 complete
+2A 30a7c281e0b56fe79130 M=20000 complete
+2A e9d41b232206f1664c53 M=20000 complete
+2A 41eedb84a6fcf3d4ce90 M=20000 complete
+2A eea876f8c66a2cf49cad M=20000 complete
+2A 7815572d06058b499155 M=20000 complete
+2A 95d4fcae981d01742cca M=20000 complete
+2A 27a920b1ae5d5202c0a5 M=20000 complete
+2A 2622f52f67793b0025e6 M=20000 complete
+2A ddf60b662e2483816a24 M=20000 complete
+2A 89a6068df34569275362 M=20000 complete
+2A 06947f790bd88ac44c3b M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A a0c285f323339bba4445 M=20000 complete
+2A 195c91719ed64cd8912a M=20000 complete
+2A 7f420e2a34fcc1fe861e M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 3a516d9f249e8b31484c M=20000 complete
+2A 2e96b9156cd2ccc5986f M=20000 complete
+2A 8575e9d74ebd28e06f3d M=20000 complete
+2A 29b39ef99777522557bc M=20000 complete
+2A ec5495048528faed4a4d M=20000 complete
+2A ed7d0359e7645ca36d26 M=20000 complete
+2A bae3b6c609340988fe3b M=20000 complete
+2A 9395718ce7b23847c536 M=20000 complete
+2A ff1e9d044559735d56e3 M=20000 complete
+2A 4557bf11611dafd77ef2 M=20000 complete
+2A 66df2d8efe097010d5c7 M=20000 complete
+2A 623d59306f48d2249649 M=20000 complete
+2A 2daac132e1ed7be214bd M=20000 complete
+2A 6a12d5867758771f1bc3 M=20000 complete
+2A 4b4a1a3ae0eabf2f6aa7 M=20000 complete
+2A dc28bef80785ab634b43 M=20000 complete
+2A 598d336a7e9414c1431d M=20000 complete
+2A 7678110a6e7016dc0c9d M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A fdaa7db5f883137be07d M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A c6800eccfc813e2da4c1 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A ff17c8f8148d99a4e343 M=20000 complete
+2A c3cf8cd364ff390c033e M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 03f851c641deae76936e M=20000 complete
+2A e9ce30ab6656c8352286 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A cd737fba3b3feae131d7 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A ed506ccf23592c557242 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 4c304993ca2f3b5a0b38 M=20000 complete
+2A 9a66215508ae38be27a7 M=20000 complete
+2A c9bc7c182068ec508643 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 379c6ea32d5cf0f0d112 M=20000 complete
+2A 94c86292533be49fdc2c M=20000 complete
+2A bdf8270a646ef5049fca M=20000 complete
+2A 25dacd82fd18324c690a M=20000 complete
+2A ece25733455244c8435f M=20000 complete
+2A 4dc89c08bda7ddafba41 M=20000 complete
+2A d76e81824c14f0fdcbd8 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A c62567e4d4a77d470590 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 38d18a55638e3b7849eb M=20000 complete
+2A 5ffa36d6aae87a72c98b M=20000 complete
+2A 1a3dc0d9a79bdf30ac02 M=20000 complete
+2A 710bdc3494c647426dd8 M=20000 complete
+2A 02d39e7c232af665d82c M=20000 complete
+2A d5433cb42a6a8d056198 M=20000 complete
+2A d2dec570f985dd260747 M=20000 complete
+2A ae988f5758ba6c931bad M=20000 complete
+2A 87e4b1722dc3ee025e75 M=20000 complete
+2A 3b00feab336826fe43da M=20000 complete
+2A e126a1a7ba6667746efb M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A e1a513028a7e9e4294ff M=20000 complete
+2A fc2e7334a49eebd19494 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A a42e467fe47822881a46 M=20000 complete
+2A b8cc24b1d19cb073b171 M=20000 complete
+2A ff3c8eb4181e3ba18cdb M=20000 complete
+2A dafa96573346612cae67 M=20000 complete
+2A 3d1d167c2b1c2c980bdd M=20000 complete
+2A be0f0af61f371a71c916 M=20000 complete
+2A 8a10bc1185aed8f6b097 M=20000 complete
+2A f8d0a0f6b75d513f5df6 M=20000 complete
+2A 419f4f92c85be293d22b M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A e01f571865dc327caf22 M=20000 complete
+2A 37b2a6850c743c04495d M=20000 complete
+2A a6dd196546e0e0b540e7 M=20000 complete
+2A d45bf3f390dc11026b6e M=20000 complete
+2A 9a86884e87cdbd299f88 M=20000 complete
+2A 1858c87639fb33476a47 M=20000 complete
+2A 09658e5c3a05522225f7 M=20000 complete
+2A 612bcdc872d502ce2bd0 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 2a905578fef28365c1b5 M=20000 complete
+2A 50a9215f2d4643ae4764 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 24dd0b4254a9aaf26c5a M=20000 complete
+2A 89ca5810e5a80e0d8aa1 M=20000 complete
+2A 93e949bbc00475842876 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A a9dc384b96da43adde6e M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A f9ccb52f7c2c346229d2 M=20000 complete
+2A 9dadb6b12f51579fc361 M=20000 complete
+2A bb67aa73951e24e96b89 M=20000 complete
+2A e335d2e36285f559cc1e M=20000 complete
+2A 06026c20a794949fbfec M=20000 complete
+2A 3e54e63cc239eae70b0e M=20000 complete
+2A 97420a20d18b199b536b M=20000 complete
+2A df5411f737bf21097840 M=20000 complete
+2A 6ed380593d015dc70d18 M=20000 complete
+2A 6ac0f7c511b43fc7481d M=20000 complete
+2A e2821d47b75e242d6d8a M=20000 complete
+2A 4ff0f348e13d4e7c5967 M=20000 complete
+2A 39e435ea91fd4123199e M=20000 complete
+2A 13b3dee37bedf537f620 M=20000 complete
+2A a77f3378f18a6b6cf786 M=20000 complete
+2A 25572d2de906f0c0313c M=20000 complete
+2A 354a5115c080275801bd M=20000 complete
+2A 6494dbce9568c36977c3 M=20000 complete
+2A c3d8cfde6ac8dbc2fb38 M=20000 complete
+2A dafabf625d240c13be9f M=20000 complete
+2A d65fb69ae729060f5eef M=20000 complete
+2A 7c839eddb57aac1a8a72 M=20000 complete
+2A e823a08286a758f78c42 M=20000 complete
+2A 1758a6c60d6ba2f8ba95 M=20000 complete
+2A 5f679359104b92c3f3ed M=20000 complete
+2A 478cffa22cd165fb0ad4 M=20000 complete
+2A eb3855b855a1dc8a64f2 M=20000 complete
+2A 27cc19db6be83f6b1f00 M=20000 complete
+2A ca9d76c9fa0b6f4ad89a M=20000 complete
+2A 7b3e145253b1a14a328d M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A dfc34172a80e8fe171a0 M=20000 complete
+2A 2cfcd2a3080dfa00cbc6 M=20000 complete
+2A 45d4e94184d849256f7e M=20000 complete
+2A 7d449904f93ac0e6e0d4 M=20000 complete
+2A f6167fb168523311bd80 M=20000 complete
+2A 4afffa4537caabbdca58 M=20000 complete
+2A a25a88158b14bc90579d M=20000 complete
+2A a55020c375a0b7ed7189 M=20000 complete
+2A ac1da1d35c052430cef1 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 59ff0a71ce5c63f0d964 M=20000 complete
+2A 9ce0d2d5ee3f32216ccf M=20000 complete
+2A 4614b2b8862332cd2622 M=20000 complete
+2A 1901d8e81e89285c1158 M=20000 complete
+2A fe19da56d6fd3260ab02 M=20000 complete
+2A 41f4b9ab606f431917cf M=20000 complete
+2A 6e8eeaf93702ff37b08c M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 6fe0d1859295d7adafca M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 7b155226520bdf6c02b1 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 688c4f57e877f5b08899 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A e424887e5ed01c89fc2b M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A b9c6e192ee894adb16fb M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A b2daa2f26ebdfdd8fe6e M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A d10e49a822ecace13b5c M=20000 complete
+2A f98c7166557b41586972 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A c17b4e12b43ff5cb6fef M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 94249dd152872459097f M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 2258aed752c72bb30c45 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A df5c7859639112263cd2 M=20000 complete
+2A a2fc4eeb53050c125e29 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 19b671a1dd8fc866821a M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 71b16eead2dfe1d10917 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A ce518900892af7b1698f M=20000 complete
+2A 45476aaf7add02201604 M=20000 complete
+2A a5ac7e3b8aad428a5da2 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A e13d849a51e42c431e95 M=20000 complete
+2A bc3061e8fb52cd9e37c5 M=20000 complete
+2A 887d15bc75d81509c832 M=20000 complete
+2A 0cea1a4fb1d8813c65bd M=20000 complete
+2A 0b07d67437defbc69372 M=20000 complete
+2A 4cd24397909618f0aed5 M=20000 complete
+2A aac629be2b045698eaf9 M=20000 complete
+2A f00391f5750024f40696 M=20000 complete
+2A a5be9a0631e6ead0a73d M=20000 complete
+2A 68fa242857b3a545da91 M=20000 complete
+2A 7c6d8ba639568f4f2d28 M=20000 complete
+2A 56f8ece314448789ce75 M=20000 complete
+2A 8233a47d9b2febbc086f M=20000 complete
+2A 9dde4f4514dbf36ed631 M=20000 complete
+2A 160aa810023d693a15bf M=20000 complete
+2A 6f67fd0629fd147a1242 M=20000 complete
+2A b0767a57f83106771586 M=20000 complete
+2A 8e504739c0be017b903b M=20000 complete
+2A 10da757e4912e1414c6d M=20000 complete
+2A b30ea94812c0df827802 M=20000 complete
+2A c0701d0965d876c72281 M=20000 complete
+2A cf93615be5987b67ea97 M=20000 complete
+2A 9b86ea9f3c41a2bd8198 M=20000 complete
+2A 2c66085644a2cb264e3d M=20000 complete
+2A eba4abaed54ea96f2e35 M=20000 complete
+2A fd805570bebec5983fd6 M=20000 complete
+2A 50b67c368726f9472c14 M=20000 complete
+2A f14306022c323b7407a9 M=20000 complete
+2A f779f592f53908a69dff M=20000 complete
+2A b514bc26d286f5d4762f M=20000 complete
+2A b31d75b2190fa56db3ea M=20000 complete
+2A fb312db11fb9cd9e4c30 M=20000 complete
+2A 34445b08c85ab9904970 M=20000 complete
+2A a56eec653c7dc140c488 M=20000 complete
+2A 65474f9cdfb55f9b0954 M=20000 complete
+2A 8da2b999da80169d1eb3 M=20000 complete
+2A db74ace5b47cfc984bef M=20000 complete
+2A 23a8c1b045327c1f9518 M=20000 complete
+2A 087fa2a8a3008985e607 M=20000 complete
+2A babd4aedb5b028cfec6d M=20000 complete
+2A 91ff8d1bf832981aaf2b M=20000 complete
+2A 58c30c82f9c59a3b820c M=20000 complete
+2A 453b3889ebdeaf8f40e4 M=20000 complete
+2A a22e214f6fc2df939410 M=20000 complete
+2A 54420ee192f8cb6c39bd M=20000 complete
+2A 382dd3c331dff1495622 M=20000 complete
+2A b53bf710d7b8340b7627 M=20000 complete
+2A 8d5e192e3d971bc67dff M=20000 complete
+2A f0232110ddb750aca229 M=20000 complete
+2A 67ad3694b20a0ac37917 M=20000 complete
+2A b11cf2e7a7b5a7fe71d3 M=20000 complete
+2A 682eb2fc7e98389b805b M=20000 complete
+2A b7868c966a387d4d75c7 M=20000 complete
+2A c41a15ebe2ab0969be2c M=20000 complete
+2A 3413f3bea962af05edef M=20000 complete
+2A fec48df7b55de29576fa M=20000 complete
+2A 16e66c3a3850f368ed41 M=20000 complete
+2A da2b99556a13ea4702e2 M=20000 complete
+2A 88e644cc7281b85133be M=20000 complete
+2A 2d3be89ff9d4541465fd M=20000 complete
+2A ff11dbd724939b5b44bd M=20000 complete
+2A 7fb62e45d0a73bbc50a5 M=20000 complete
+2A 6b2edb453623724495a3 M=20000 complete
+2A 661ae67f8fd1f0f9e0fe M=20000 complete
+2A 6136112b1394d00ef2c5 M=20000 complete
+2A bec870f4b28a6adb9e9f M=20000 complete
+2A 2f505d991b6109141598 M=20000 complete
+2A 5094fd6f1288f3270123 M=20000 complete
+2A 2ee5bd7d75ab21ddc327 M=20000 complete
+2A 83fd659785395a706738 M=20000 complete
+2A d80bb0bc43caf271e065 M=20000 complete
+2A 7aaf539e3e66658383ae M=20000 complete
+2A a7707eacfc037ecda6e2 M=20000 complete
+2A 54853b07f4475e895f80 M=20000 complete
+2A 47cb4ff81a27e76266d5 M=20000 complete
+2A 9237d67bf1e7ec25bd22 M=20000 complete
+2A 4061dbb94cf4d3234121 M=20000 complete
+2A 0e5f4147383991d5cf41 M=20000 complete
+2A 62fd5dacbfda79dd782a M=20000 complete
+2A d182dba1bc0792a32c15 M=20000 complete
+2A 8fdbf5d934ad7e80e992 M=20000 complete
+2A 804b47cef112ee87c2bd M=20000 complete
+2A 4f55d138ffa4e59173f3 M=20000 complete
+2A 2974ad2dca878081c02c M=20000 complete
+2A 0e095b4ee28df822ec16 M=20000 complete
+2A 16e67189e04fd1fb6e48 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A c9219c84f65fb4bceb1e M=20000 complete
+2A 626eb75e054b225a3a60 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 6c04d80c0a187e5ee7bb M=20000 complete
+2A 94364a01f017876530c2 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 7b99154150f457f1efd7 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 86d6165a8d895c7c41ea M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 77c645dfe919309f5dac M=20000 complete
+2A 8180636465f6c874c0ee M=20000 complete
+2A 02fce3182fde0c0b8b8e M=20000 complete
+2A 6997e64309068a5ac546 M=20000 complete
+2A ec4256038beecc12e501 M=20000 complete
+2A 78c76e1ca8af3a8e2bc4 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 28a471760d25dd44bd8b M=20000 complete
+2A 652db8b90ef416d770d0 M=20000 complete
+2A 91e321b30b5034fd5160 M=20000 complete
+2A 327dc588c05a86bcad74 M=20000 complete
+2A 9e1acfcded052d0dcb20 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 822da730dc55c955cdd7 M=20000 complete
+2A 1eb905586e7da8c0394b M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 55f3ffa6d87e43bb4705 M=20000 complete
+2A 027bbed7c50a82b5d371 M=20000 complete
+2A 58388ee5ffba4dca09d7 M=20000 complete
+2A 2cb19bc139d4e3dfd49d M=20000 complete
+2A d883b67ecafe42c6c8b8 M=20000 complete
+2A 10fef241e226e6f5fefb M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A f529ecbc494535ac27b5 M=20000 complete
+2A 7aff5228c9ab775bdae0 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A dcd241db910457da5366 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 8dfcc421c2bdf9831db7 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 0ceba048f3c548feaf2a M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 168ce294540a2b95a346 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 2f7f27a2902359436548 M=20000 complete
+2A 013cea9208c30de349d9 M=20000 complete
+2A 703753a528ca90d12030 M=20000 complete
+2A f0dcfd928e200fff1891 M=20000 complete
+2A 698da8215fedfd07dd4d M=20000 complete
+2A 7df038fbdeacf885c83e M=20000 complete
+2A fac42eab89cf40947273 M=20000 complete
+2A 0530646a3b8ae54d7863 M=20000 complete
+2A cdd39f976c6f76ee13a8 M=20000 complete
+2A a22f46330d0bb19dc41b M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 64a4c1c2544ec31dc811 M=20000 complete
+2A d03901056ada7a4403a4 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 5091d3285a536c5218bf M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A f66b9eea5de0a170fdde M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A d47a233218f48e0a8484 M=20000 complete
+2A 9517aec4030ccdae4300 M=20000 complete
+2A c336b9763e1fb01b60c2 M=20000 complete
+2A 3784276950f880ffe524 M=20000 complete
+2A 295931dc254185879174 M=20000 complete
+2A 852af0d3952bf6fb5d60 M=20000 complete
+2A 21b7552e12d9c82be651 M=20000 complete
+2A 447992e76f84724c1a72 M=20000 complete
+2A a6f9b49ee56c6a29bc57 M=20000 complete
+2A e5cd74e442ae9b83de9d M=20000 complete
+2A 871955239b55910a4f54 M=20000 complete
+2A eacf1601af7d79984d79 M=20000 complete
+2A b8065e9a15eee63497a4 M=20000 complete
+2A 76ff90f00875ba624016 M=20000 complete
+2A cb76c559336f0c83b34a M=20000 complete
+2A a6de5b62ce8e6021db90 M=20000 complete
+2A cec94ba6437bfb66034f M=20000 complete
+2A f845d2df2530b4705a1b M=20000 complete
+2A 8ff46812d374f2193401 M=20000 complete
+2A 8f944efa947b9c2851b5 M=20000 complete
+2A b0b730d74673593ffa7f M=20000 complete
+2A cdc24fd61223f1252fb4 M=20000 complete
+2A 6ff992d91b3fc2bed14f M=20000 complete
+2A 2c88153924aca7a4285c M=20000 complete
+2A 4224e46e6f83bef05780 M=20000 complete
+2A 76b3d781d1d42d22e25a M=20000 complete
+2A f3e775646a1444ce835a M=20000 complete
+2A 85d732769e4e631ebbc9 M=20000 complete
+2A aed73d4b403c7bd17a54 M=20000 complete
+2A f8fce8f8994aaa6fd97e M=20000 complete
+2A 8d3ec6160c6121279bcf M=20000 complete
+2A 11e3081773c2a8ed7dc1 M=20000 complete
+2A 8308d9256bf3d4291383 M=20000 complete
+2A 12a21840086b430b1e21 M=20000 complete
+2A 8187ef872a41a49fa9b7 M=20000 complete
+2A 23fc6d12e18837489d10 M=20000 complete
+2A 34f642da69a8df5002fe M=20000 complete
+2A ae8b09cee9049b893ab7 M=20000 complete
+2A eddc0f3da5df8e7f54d3 M=20000 complete
+2A f89573a66e04e98f1919 M=20000 complete
+2A 45990f854362a82bc262 M=20000 complete
+2A 631561c0f1f2ad2e57da M=20000 complete
+2A fba2e5e3682f8fc7de68 M=20000 complete
+2A bb0e3ebe729fee3f0536 M=20000 complete
+2A 1e676afc8628347c4929 M=20000 complete
+2A 916e143737b08112578c M=20000 complete
+2A 5d448d0d09b3580982c5 M=20000 complete
+2A 1822556e91cd335b7770 M=20000 complete
+2A 4fe8bc6db5e27f94b9fc M=20000 complete
+2A 0bf904c844e52f81601b M=20000 complete
+2A a1850c286ce2cbb8eaf2 M=20000 complete
+2A 7436e7252d58b77e326b M=20000 complete
+2A 4ce8f33184f7c0e83c6f M=20000 complete
+2A c45033dd8b8ebe4c85fa M=20000 complete
+2A 9f84a1b870b1ba712a01 M=20000 complete
+2A a40f138389f8e6b59d51 M=20000 complete
+2A a66c2a4c5477c8c0f34a M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A e1f101cd139ab89e692a M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 4c2f50a7ca9c4e9a68cf M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 8ff9208f590f8830e1ba M=20000 complete
+2A 65c51e4eabe9168599dd M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 353acec6376c52ee506a M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 9d2d095cef2118075b86 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 7549b0d4c805c77c1c33 M=20000 complete
+2A d60db13e288024df798f M=20000 complete
+2A a7ba1d30033dcd1d3a70 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 3e0c77f14692d19c9388 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 9c2aab5359f22e144f32 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 4a3f828df54deaa85695 M=20000 complete
+2A 3baf3a97f68c3ca5e465 M=20000 complete
+2A 0a4538220cadfe998981 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A bf611d7bded120c5a159 M=20000 complete
+2A d7d0ef92dc9412cb9c9a M=20000 complete
+2A 5cd94df64a2205e44d5a M=20000 complete
+2A d051dbaf5678b7e69c98 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 4fa928ebda7788a9c2ea M=20000 complete
+2A db2420f3d6fa6aaa4e1c M=20000 complete
+2A 37bc54e31d8cbdc93add M=20000 complete
+2A f4a348f8fddafb3564e2 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A ab4b89be599bcc2ca79c M=20000 complete
+2A 63a0981feb06fdb002ed M=20000 complete
+2A d5d8c5459defc6135a96 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 4b8c77c4a996108718bf M=20000 complete
+2A 9b071a45ed036a3b0733 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A c8448252a25d800d10d8 M=20000 complete
+2A a4b3578382dac4d767b2 M=20000 complete
+2A 975683f17d610a1e2ebe M=20000 complete
+2A 4c19dd167fce284842d1 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A a2042bb663a4d9144f65 M=20000 complete
+2A 58e4745f27a0165b49bb M=20000 complete
+2A d9aa81cf7bbb62027cfb M=20000 complete
+2A cbc65fafb12128ca7f5f M=20000 complete
+2A bcef3a6bf49719ffb988 M=20000 complete
+2A 47f5fe46f73dae9d6140 M=20000 complete
+2A bc184f0d3a13a5f1172b M=20000 complete
+2A 500c161ae6f4604ebbd0 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 1cfea97023ba5443f38f M=20000 complete
+2A 880c8bf47138eaa5c31d M=20000 complete
+2A a68442127cfc6d08c5e3 M=20000 complete
+2A b8a6f895a27b84fbf3f9 M=20000 complete
+2A 44543111946c891d4f4d M=20000 complete
+2A 2f2b00a647b955b9e935 M=20000 complete
+2A 57e4e7b68da8bd44c809 M=20000 complete
+2A faeb6acca94ab96d04eb M=20000 complete
+2A 8acfa10606a046ad5ca9 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 2881041482e7ba4a17ba M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 34b702b7b656416cbeeb M=20000 complete
+2A 353d2495de7865379bad M=20000 complete
+2A 5ffac2fa6d8fecd86191 M=20000 complete
+2A 526c751e95e9271f12b6 M=20000 complete
+2A 23c36e78e89cf7c468ae M=20000 complete
+2A 60f7f8fd7df45b26bfa6 M=20000 complete
+2A 5d702d326900783880d6 M=20000 complete
+2A 991503ef39adea1cdc1c M=20000 complete
+2A 74df102fdb7127c4896c M=20000 complete
+2A e990a9f09290b490b057 M=20000 complete
+2A a6dcccfad93b1f33ecdd M=20000 complete
+2A 361a65b577e139c2f988 M=20000 complete
+2A c640952eb846b794b271 M=20000 complete
+2A 15374a6f48046213b428 M=20000 complete
+2A 3e0592c5a1de50de8c72 M=20000 complete
+2A b67a9a3194a31953af60 M=20000 complete
+2A faaa908930411c4202b3 M=20000 complete
+2A 0600c2ff56a4340921e9 M=20000 complete
+2A b6cda712b3931193a288 M=20000 complete
+2A a5f4f43d2a8f4f2deedd M=20000 complete
+2A 3118356ccb817f04a72e M=20000 complete
+2A 2c139ff5851a293c2508 M=20000 complete
+2A 53074acd9e01a97b9967 M=20000 complete
+2A 7d850d9b1d1a40636c49 M=20000 complete
+2A 7c8b7f68361912d2ebde M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A cfcd5090289f0ccf18dc M=20000 complete
+2A ec1e1f2cae720aa4d582 M=20000 complete
+2A 829c7bec3504a7083aae M=20000 complete
+2A 8e7d82cc4b9db3bf1d46 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 5409142466c261935561 M=20000 complete
+2A a792a3839321d7f483a7 M=20000 complete
+2A 3974ce445fe74734c174 M=20000 complete
+2A 43d82f9f39b91849a39d M=20000 complete
+2A ecc7218cdbf2c1857fc2 M=20000 complete
+2A 669a4906b580bbc9df2c M=20000 complete
+2A 7c4cef0ce173ee053e11 M=20000 complete
+2A a84d8ccfce666446f8e5 M=20000 complete
+2A 74140c51b4d00cc78a49 M=20000 complete
+2A b950481c9408bdb53e26 M=20000 complete
+2A 7710b8eabc5acbfbf4bf M=20000 complete
+2A 5d53be60800cada1e449 M=20000 complete
+2A 52c14ee6ce4d44a9ef6b M=20000 complete
+2A b0e80338ce9a2b0d7e3f M=20000 complete
+2A 40d544c3fcefbd3fce0b M=20000 complete
+2A be259fbdcab717e05589 M=20000 complete
+2A 87f02d37f0d356de3903 M=20000 complete
+2A 750f9aa2499e477eaa1a M=20000 complete
+2A af249b064d7b653e63c0 M=20000 complete
+2A b3b6e731fff6cd3e13fe M=20000 complete
+2A 403e99cbf1256160a169 M=20000 complete
+2A 79809825fc94d1235b00 M=20000 complete
+2A d1cbd19374bff4eef2b0 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 29fac821f9d7062c1092 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 240cc55b3906ff9163df M=20000 complete
+2A b87bafbc15641c04cf11 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A b4dadeeb1ad4c340d2a6 M=20000 complete
+2A b81d8bfb831b4f2255c0 M=20000 complete
+2A 3069cb9cb8e96495e24a M=20000 complete
+2A 840d6ea3dbe9db7dfb60 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 8da7a3b9ce0210bb8ae3 M=20000 complete
+2A a7ed04a2cf3602c687ba M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 173570e3f292d0e0b066 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 098cc731a1f2fd0c73be M=20000 complete
+2A 69658203a0bf1d7ca2f7 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A b8d86172980ac626ba89 M=20000 complete
+2A fea68d5cf4e9d291281f M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A e80f5a56a2a7fafa8952 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 78a68336c5b2d34f0397 M=20000 complete
+2A cec1f3b0bf9c5693e434 M=20000 complete
+2A 6f239f5b9ee443ed25c2 M=20000 complete
+2A cfa5973b8296699c6eba M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A a7d3c378f4d719bb7a58 M=20000 complete
+2A 45d65c68bbd16474aa6e M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 87738f5f302642627507 M=20000 complete
+2A 8483c94d34dfa33eb4be M=20000 complete
+2A 62601ed8de8853ea3037 M=20000 complete
+2A 6fb487612249835b4208 M=20000 complete
+2A dce249fec1256ae9661d M=20000 complete
+2A ee117b2482d3e9c3985b M=20000 complete
+2A 2a5b06562c02d33220d1 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A df59263c6381feef6c41 M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 0b83a8c1e071fc41bbfc M=20000 complete
+2A e06a01405984f48eb758 M=20000 complete
+2A e56f5c4c5a531a144d0c M=20000 complete
+2A 00e1350cd082b3356315 M=20000 complete
+2A aa9f8d6ada1e9efdd581 M=20000 complete
+2A a16aa12e0fd41625a2d5 M=20000 complete
+2A e0c42e8190c6e25e2afb M=20000 complete
+2A 06aa86c581a9035d8555 M=20000 complete
+2A a25256312943af373465 M=20000 complete
+2A a189a6182a3374caead8 M=20000 complete
+2A fadca3245c9393a3c9f7 M=20000 complete
+2A 3237a58e3fca269df362 M=20000 complete
+2A 0826be80b5c54aa7ca1d M=20000 complete
+2A 825c37473d8dd8706463 M=20000 complete
+2A fbaaa461736ed40d55dc M=20000 complete
+2A d84e22e298dab435abad M=20000 complete
+2A 7d0d5d8ab9521130190a M=20000 complete
+2A f784299d157aa8c7113f M=20000 complete
+site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+2A 7cfff1ae2fecbb0018d5 M=20000 complete
+2A 47058688aa31f0376339 M=20000 complete
+2A cdca1c384e42e28a174d M=20000 complete
+2A 48fdee181adc83b36f89 M=20000 complete
+2A 999a6dc7ba032a0650d3 M=20000 complete
+2A d3fc7027d04572e689b3 M=20000 complete
+2A 9f00b3f15a171de5dbfd M=20000 complete
+2A 5f214cc95e2f0307c668 M=20000 complete
+2A d75d3b2ac87c54011744 M=20000 complete
+2A 232f4c7639fd83cac8ee M=20000 complete
+2A aa322a41c62529a73374 M=20000 complete
+2A 6851f408faffd954c207 M=20000 complete
+2A 43b5ca5f367cb87754a5 M=20000 complete
+2A ed5ecd16f805dce74d1b M=20000 complete
+2A f50fca79d0293c4e2902 M=20000 complete
+2A 84605f8a5ea5c2a2c26b M=20000 complete
+2A a9d38a59ff03e20bc50f M=20000 complete
+2A 677845d563016d8cfa63 M=20000 complete
+2A 3e382f1bf47bac813caf M=20000 complete
+2A 798e647c923902393c85 M=20000 complete
+2A c84f5242dc71ddf5095c M=20000 complete
+2A 572ab903529e2c32f114 M=20000 complete
+2A 3057f9861d3657791861 M=20000 complete
+2A 73185708d8afd11c5bfd M=20000 complete
+2A e104ee6142886610450d M=20000 complete
+2A 12202fe522cd90b7998e M=20000 complete
+2A 910d66f12b4142084a4f M=20000 complete
+2A 973167b2c164c901f534 M=20000 complete
+2A 54c2ca7ff24a142f5f9d M=20000 complete
+2A 409392608710197d090e M=20000 complete
+2A 74d27f90dd820bf85fd2 M=20000 complete
+2A f62758998992effe150b M=20000 complete
+2A 6e04c2050e8b6bf6b2fa M=20000 complete
+2A 68822e563c2fad7e3b7d M=20000 complete
+2A 7a486d720cbfed761fb5 M=20000 complete
+2A d26d62cdc200633e0b00 M=20000 complete
+2A 09510993fd4e97f4f3ff M=20000 complete
+2A 2f5cd71ce8dce15b6b0e M=20000 complete
+2A 11f96a5ed38f8866d8c7 M=20000 complete
+2A 858b0540bb638aee3d7d M=20000 complete
+2A 5ba221e45791a37ccc8f M=20000 complete
+2A 9968820cf8ed021bf624 M=20000 complete
+2A 6e940efda164b061f2c3 M=20000 complete
+2A b0eabce46ec153ebfd29 M=20000 complete
+2A cf72bcc5bb702a5bf1aa M=20000 complete
+2A a9a62e3064086cc9528a M=20000 complete
+2A f12b53fa2e0eda4a6170 M=20000 complete
+2A 8f641cbaea239af2f8a0 M=20000 complete
+2A 442a6260df1491e11caa M=20000 complete
+2A a976691445407039f1e0 M=20000 complete
+2A 65bf33684f32c82d3046 M=20000 complete
+2A 4044178e65e84142203f M=20000 complete
+2A 5363495fbc61f5e72a27 M=20000 complete
+2A 180ee2405821898eb5ea M=20000 complete
+2A 8eb40d4d895b4781b53a M=20000 complete
+Simulation worker-seconds on new batches: {'2A': 499386.18972829264}

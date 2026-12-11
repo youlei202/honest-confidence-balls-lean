@@ -1,0 +1,20 @@
+18 grid points; 8 workers; strengthening/work/item2_sim/results/fast
+1A 82c003b4ca7b690c08ec M=60 complete
+1A 00aac4db242e03b4d1e7 M=60 complete
+1A aca0c6bbfa8db74ec451 M=60 complete
+1A 11c547d7166e9b09df11 M=60 complete
+1A ec9912a8ff4f99ac452c M=60 complete
+1A 23921bfef8ad03442698 M=60 complete
+1A aa65b961fd8cfbd1af10 M=60 complete
+1A db37409e919cef0bf84b M=60 complete
+2A 871df68d983cd9785586 M=12 complete
+2A c2608062f9d085b5c601 M=12 complete
+2A d8ad0dd60f1630846523 M=12 complete
+2A fa633bc5de73af297193 M=12 complete
+2A b1a6160de68182057629 M=12 complete
+2A adef62f058050e08d5e1 M=12 complete
+2A cde21c91093bc367feab M=12 complete
+2A cba98310e9a5553957f2 M=12 complete
+2A d9cd190a658f47f728fc M=12 complete
+2A b0da7be1e4af511508ab M=12 complete
+Simulation worker-seconds on new batches: {'1A': 0.17390077002346516, '2A': 4.808078291360289}

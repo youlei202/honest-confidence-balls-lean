@@ -1,0 +1,64 @@
+test_contact_finds_each_reliable_study (test_balls.Balls) ... site-packages/cvxpy/problems/problem.py:1539: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  warnings.warn(
+ok
+test_gaussian_dimensions_and_fallback (test_balls.Balls) ... ok
+test_grid_and_seeds (test_balls.Balls) ... ok
+test_intervals_and_unresolved_extreme_tails (test_balls.Balls) ... ok
+test_main_sample_reference_includes_added_noise (test_balls.Balls) ... ok
+test_many_guaranteed_fallback (test_balls.Balls) ... ok
+test_many_sufficient_gram_matches_raw_rule (test_balls.Balls) ... ok
+test_mixture_benchmark_recovers_numerical_failures (test_balls.Balls) ... ok
+test_raw_determinism_flat_and_translation (test_balls.Balls) ... ok
+test_revealed_replay_uses_the_same_unbiased_columns (test_balls.Balls) ... ok
+test_single_primal_shortcut_audit (test_balls.Balls) ... ok
+test_small_coverage_smoke (test_balls.Balls) ... ok
+test_strict_gaussian_summaries (test_balls.Balls) ... ok
+test_fallbacks_and_equalities (test_item2.FiniteRules) ... ok
+test_reference_joint_widths (test_item2.FiniteRules) ... two 0.05 0 hybrid observed 3.195727 reference 3.202 band [3.177966,3.214452]
+two 0.05 0 exact_pivot_hull observed 2.959323 reference 2.964 band [2.941586,2.975242]
+two 0.05 2.73 hybrid observed 5.142534 reference 5.156 band [5.108453,5.178680]
+two 0.05 2.73 exact_pivot_hull observed 5.363911 reference 5.381 band [5.337115,5.390028]
+two 0.01 3.35 hybrid observed 1.974788 reference 1.975 band [1.974788,4.126482]
+two 0.01 3.35 screened_union observed 1.974788 reference 1.975 band [1.974788,7.841115]
+two standalone microseconds/draw {'screened_union': 1.174, 'exact_pivot_hull': 11.766, 'hybrid': 12.434}
+ok
+test_single_quadrature (test_item2.FiniteRules) ... one 0 gated_stein            coverage 0.987220/0.987097 small 0.963045/0.962754
+one 0 gated_stein_certified  coverage 0.990130/0.990053 small 0.963445/0.963160
+one 0 gated_fallback         coverage 0.989700/0.989656 small 0.963445/0.963160
+one 0 stein_sphere           coverage 0.999790/0.999815 small 0.000000/0.000000
+one 0 test_then_pool         coverage 0.938865/0.938952 small 0.949975/0.950000
+one 0 bias_tolerance         coverage 0.990685/0.990524 small 1.000000/1.000000
+one 0 robust_map_50          coverage 0.951505/0.951434 small 0.998265/0.998203
+one 0 robust_map_80          coverage 0.950620/0.950653 small 0.998520/0.998621
+one 3 gated_stein            coverage 0.977080/0.977438 small 0.870790/0.871447
+one 3 gated_stein_certified  coverage 0.980570/0.980894 small 0.871805/0.872452
+one 3 gated_fallback         coverage 0.980200/0.980526 small 0.871805/0.872452
+one 3 stein_sphere           coverage 0.999525/0.999573 small 0.000000/0.000000
+one 3 test_then_pool         coverage 0.844160/0.842483 small 0.840415/0.841464
+one 3 bias_tolerance         coverage 0.952730/0.952755 small 1.000000/1.000000
+one 3 robust_map_50          coverage 0.858120/0.856607 small 0.991525/0.991523
+one 3 robust_map_80          coverage 0.851365/0.849804 small 0.991910/0.991802
+one 6.36 gated_stein            coverage 0.953795/0.952607 small 0.309470/0.310497
+one 6.36 gated_stein_certified  coverage 0.953925/0.952898 small 0.310945/0.312097
+one 6.36 gated_fallback         coverage 0.955270/0.954279 small 0.310945/0.312097
+one 6.36 stein_sphere           coverage 0.997090/0.997162 small 0.000000/0.000000
+one 6.36 test_then_pool         coverage 0.758980/0.758986 small 0.267800/0.267739
+one 6.36 bias_tolerance         coverage 0.505380/0.505991 small 1.000000/1.000000
+one 6.36 robust_map_50          coverage 0.676950/0.676434 small 0.945260/0.945811
+one 6.36 robust_map_80          coverage 0.592570/0.592160 small 0.914530/0.914213
+one 9 gated_stein            coverage 0.980525/0.980798 small 0.020975/0.021282
+one 9 gated_stein_certified  coverage 0.980085/0.980364 small 0.021215/0.021507
+one 9 gated_fallback         coverage 0.987270/0.987448 small 0.021215/0.021507
+one 9 stein_sphere           coverage 0.991345/0.991484 small 0.000000/0.000000
+one 9 test_then_pool         coverage 0.934930/0.934800 small 0.015725/0.015799
+one 9 bias_tolerance         coverage 0.063105/0.062651 small 1.000000/1.000000
+one 9 robust_map_50          coverage 0.913670/0.913708 small 0.975195/0.974642
+one 9 robust_map_80          coverage 0.875590/0.876268 small 0.938160/0.938272
+one microseconds/draw {'gated_stein': 0.09, 'stein_sphere': 0.072, 'gated_stein_certified': 0.076, 'gated_fallback': 0.116, 'test_then_pool': 0.071, 'bias_tolerance': 0.054, 'robust_map_50': 10.296, 'robust_map_80': 10.202}
+ok
+test_streams_and_routing (test_item2.FiniteRules) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 28.567s
+
+OK
