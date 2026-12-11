@@ -1,0 +1,4 @@
+# python check_boundary_ratios.py  (numpy 2.2.6, scipy 1.15.3)
+L=    100  unsmoothed 0.320903  smoothed 0.801511  gaussian smoothed 0.490074
+L=   1000  unsmoothed 0.332086  smoothed 0.830092  gaussian smoothed 0.499001
+L=  10000  unsmoothed 0.336907  smoothed 0.837105  gaussian smoothed 0.499900

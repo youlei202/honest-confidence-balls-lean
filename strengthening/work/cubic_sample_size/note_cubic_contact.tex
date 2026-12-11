@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}[prop]{Corollary}
+\newtheorem{lemma}[prop]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[prop]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{A cubic sample size for the strong Gaussian comparison\\ with exponential moments}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Purpose.}
+The strong comparison lemma (called Lemma~S30 below) compares a smoothed sample mean with a Gaussian observation
+with multiplicative error $e^{o(1)}$ on the region relevant to confidence balls at error $e^{-L}$. In the
+exponential class it is proved under $L^9=o(n)$. We show that the same statistic satisfies the same conclusion under
+$L^3=o(n)$ when the covariance is supplied, and under $L^7=o(n)$ with the covariance pilot of the original proof.
+Only the bound on the Fourier integral changes. The polynomial class and any retuning of the covariance pilot are
+not treated here. Section~\ref{sec:limit} shows that $L^3$ is the limit of this comparison for the smoothed mean.
+
+\section{Setting}
+Let $W_1,W_2,\ldots\in\R^p$ be i.i.d.\ with mean $\mu$ and covariance $\Omega\succ0$, and $Z_\ell=\Omega^{-1/2}(W_\ell-\mu)$.
+Assume $L\to\infty$, $p\le DL$ for a fixed $D$, and the directional exponential bound
+\begin{equation}\label{eq:exp}
+ \sup_{\norm u=1}\E\exp(|u^\top Z_\ell|/K)\le2 .
+\end{equation}
+With supplied covariance the statistic is the smoothed sample mean of all $N=n$ rows,
+\[
+ M_n=\bar W_n+n^{-1/2}\Omega^{1/2}\sqrt v\,G,\qquad G\sim N(0,I_p)\ \text{independent},\qquad v=(L/N)^{1/2}.
+\]
+On the standardized scale this is $S=N^{-1/2}\sum_{\ell\le N}Z_\ell+\sqrt v\,G$. With an estimated covariance the rows
+are whitened by a pilot $\widehat\Omega$ from separate rows, $N$ rows remain, and conditionally on a good pilot the
+whitened centered rows $Z_\ell=\widehat\Omega^{-1/2}(W_\ell-\mu)$ have covariance $I+E$ with
+$\norm E_{\rm op}\le\eta$, $\eta=o(1/L)$, and satisfy \eqref{eq:exp} with $2K$ in place of $K$ once $\eta\le3/4$.
+With supplied covariance $\eta=0$.
+
+Lemma~S30 asserts that, on a pilot event of probability at least $1-O(e^{-5L})$, for every measurable $E$,
+\begin{equation}\label{eq:S30}
+ \Prob_\mu(M_n\in E\mid\text{pilots})\le e^{o(1)}\Prob\{N(\mu,\widehat\Omega/n)\in E\}+O(e^{-5L}),
+\end{equation}
+uniformly over the class, with $\widehat\Omega=\Omega$ for supplied covariance. Its original proof bounds the
+Fourier integral of the tilted smoothed sum on $\norm t\le r\sqrt N$ with $r=(L/N)^{1/8}$ by
+$(2\pi)^{p/2}\exp[O(p(\eta+\sqrt{L/N}+r))]$ and needs $Lr\to0$, which is $L^9=o(N)$.
+
+Throughout, $\varphi_p(z)=(2\pi)^{-p/2}e^{-\norm z^2/2}$, and $C_1,C_2,\ldots$ depend only on $K$.
+
+\section{The density bound}
+\begin{prop}\label{pr:density}
+Let $Z_1,\ldots,Z_N$ be i.i.d.\ and centered, and assume \eqref{eq:exp}, $p\le DL$,
+$\norm{{\rm Cov}(Z_\ell)-I}_{\rm op}\le\eta$ with $L\eta\to0$ ($\eta$ a deterministic envelope for the class), and
+$L^3=o(N)$. Let
+$v=(L/N)^{1/2}$. For every fixed $A>0$, the density $f_S$ of $S$ satisfies
+\[
+ f_S(z)\le\varphi_p(z)\,e^{\epsilon_N}\qquad(\norm z\le A\sqrt L),
+\]
+where $\epsilon_N\to0$ depends only on $K,D,A$ and the sequences $(L,N,\eta)$, not on the row law.
+\end{prop}
+
+\begin{proof}
+\emph{Step 0: tilted moments.} Write $\Lambda(a)=\log\E e^{a^\top Z}$. For $\norm a\le a_0:=1/(2K)$ the tilted law
+$dP_a=e^{a^\top Z-\Lambda(a)}dP$ is defined. From \eqref{eq:exp}, $\E|u^\top Z|^k\le2\,k!\,K^k$ for unit $u$, and
+$\E e^{2a^\top Z}\le2$. Since $\E e^{a^\top Z}\ge e^{\E a^\top Z}=1$, Cauchy--Schwarz gives
+$\E_a|u^\top Z|^3\le(\E|u^\top Z|^6)^{1/2}(\E e^{2a^\top Z})^{1/2}\le C_0K^3$ for unit $u$, and likewise for lower
+powers. Put $m_a=\E_aZ=\nabla\Lambda(a)$ and $Y_a=Z-m_a$ under $P_a$. Then $\norm{m_a}\le C_1$ and
+\begin{equation}\label{eq:C3}
+ \E_a|u^\top Y_a|^3\le C_3\norm u^3\qquad(\norm a\le a_0,\ u\in\R^p).
+\end{equation}
+We may take $C_3\ge1$. The third derivative of $\Lambda$ is the third central moment under the tilt:
+$\nabla^3\Lambda(b)[a,u,w]=\E_b[(a^\top Y_b)(u^\top Y_b)(w^\top Y_b)]$. Hölder's inequality and \eqref{eq:C3} give
+\begin{equation}\label{eq:third}
+ |\nabla^3\Lambda(b)[a,u,u]|\le(\E_b|a^\top Y_b|^3)^{1/3}(\E_b|u^\top Y_b|^3)^{2/3}\le C_3\norm a\,\norm u^2 .
+\end{equation}
+
+\emph{Step 1: the normalizer.} Since $\Lambda(0)=0$, $\nabla\Lambda(0)=0$ and $\nabla^2\Lambda(0)={\rm Cov}(Z)$, Taylor's
+formula along the segment and \eqref{eq:third} give, for $\norm a\le a_0$,
+\[
+ \Lambda(a)\le\tfrac12(1+\eta)\norm a^2+\tfrac16C_3\norm a^3 .
+\]
+For $h\in\R^p$ with $\norm h\le A\sqrt L$ put $a=h/\sqrt N$; eventually $\norm a\le A\sqrt{L/N}\le a_0$. Then
+\begin{equation}\label{eq:mgf}
+ \log\E e^{h^\top S}=N\Lambda(h/\sqrt N)+\tfrac v2\norm h^2
+ \le\tfrac12\norm h^2+\tfrac12A^2L(\eta+v)+\tfrac16C_3A^3\frac{L^{3/2}}{\sqrt N}.
+\end{equation}
+The last two terms tend to zero: $L\eta\to0$, $Lv=L^{3/2}/N^{1/2}\to0$ and $L^{3/2}/N^{1/2}\to0$.
+
+\emph{Step 2: the tilted covariance.} Let $\Sigma_a={\rm Cov}_a(Z)=\nabla^2\Lambda(a)$. By the integral form of
+Taylor's formula and \eqref{eq:third}, for unit $u$,
+$|u^\top(\Sigma_a-{\rm Cov}(Z))u|\le C_3\norm a$. Hence $\norm{\Sigma_a-I}_{\rm op}\le\delta$ with
+$\delta:=\eta+C_3A\sqrt{L/N}$. Note $p\delta\le DL\delta\to0$; eventually $\delta\le1/8$.
+
+\emph{Step 3: tilting and Fourier inversion.} Fix $z$ with $\norm z\le A\sqrt L$ and tilt by $h=z$: let $Q$ have density
+$e^{h^\top S}/\E e^{h^\top S}$ with respect to the joint law of $(Z_1,\ldots,Z_N,G)$. The factor is a product, so
+under $Q$ the rows are i.i.d.\ with law $P_a$, $a=h/\sqrt N$, and $G\sim N(\sqrt v\,h,I_p)$ independently. The law of
+$S$ is a convolution with $N(0,vI_p)$, so $S$ has a continuous bounded density under $P$ and under $Q$, and
+\[
+ f_S(z)=\E e^{h^\top S}\;e^{-h^\top z}\,f_S^{Q}(z)=\E e^{h^\top S}\;e^{-\norm z^2}\,f_S^{Q}(z).
+\]
+The characteristic function of $S$ under $Q$ has modulus $|\psi_a(t/\sqrt N)|^N e^{-v\norm t^2/2}$, with
+$\psi_a$ the characteristic function of $P_a$. It is integrable, so by Fourier inversion
+\begin{equation}\label{eq:inv}
+ f_S^{Q}(z)\le(2\pi)^{-p}\int_{\R^p}|\psi_a(t/\sqrt N)|^N e^{-v\norm t^2/2}\,dt .
+\end{equation}
+No density or non-lattice condition on the rows is used.
+
+\emph{Step 4: a bound on $|\psi_a|$.} For $s\in\R^p$,
+$|\psi_a(s)|=|\E_ae^{is^\top Y_a}|$. The inequality $|e^{iy}-1-iy+y^2/2|\le|y|^3/6$ and \eqref{eq:C3} give
+$|\psi_a(s)|\le|1-\tfrac12s^\top\Sigma_as|+\tfrac16C_3\norm s^3$. Let $r_0=1/C_3\le1$. For $\norm s\le r_0$ we
+have $\tfrac12s^\top\Sigma_as\le\tfrac9{16}<1$, so
+\[
+ |\psi_a(s)|\le1-u(s),\qquad u(s)=\tfrac12s^\top\Sigma_as-\tfrac16C_3\norm s^3\ge
+ \bigl(\tfrac7{16}-\tfrac16\bigr)\norm s^2\ge\tfrac14\norm s^2 .
+\]
+Since $\log(1-u)\le-u$,
+\begin{equation}\label{eq:psi}
+ |\psi_a(s)|^N\le\exp\Bigl\{-\tfrac N2(1-\delta)\norm s^2+\tfrac N6C_3\norm s^3\Bigr\}
+ \quad\text{and}\quad |\psi_a(s)|^N\le\exp\{-\tfrac N4\norm s^2\}\qquad(\norm s\le r_0).
+\end{equation}
+
+\emph{Step 5: three segments.} Fix $M$ with $M^2\ge8(D\log2+1)$. Split \eqref{eq:inv} into
+$I_1:\norm t\le M\sqrt L$, $I_2:M\sqrt L<\norm t\le r_0\sqrt N$ and $I_3:\norm t>r_0\sqrt N$; eventually
+$M\sqrt L<r_0\sqrt N$.
+
+\emph{Inner.} On $I_1$, $s=t/\sqrt N$ has $\norm s\le M\sqrt{L/N}\le r_0$ eventually, and the first bound in
+\eqref{eq:psi} gives $|\psi_a(t/\sqrt N)|^N\le\exp\{-\tfrac12(1-\delta)\norm t^2+\epsilon_1\}$ with
+$\epsilon_1=\tfrac16C_3M^3L^{3/2}/\sqrt N\to0$. Integrating over all of $\R^p$,
+\[
+ \int_{I_1}\le e^{\epsilon_1}(2\pi)^{p/2}(1-\delta)^{-p/2}\le(2\pi)^{p/2}\exp\{\epsilon_1+p\delta\}
+ =(2\pi)^{p/2}e^{o(1)},
+\]
+using $-\log(1-\delta)\le2\delta$ for $\delta\le1/2$.
+
+\emph{Middle.} On $I_2$ the second bound in \eqref{eq:psi} gives the integrand at most $e^{-\norm t^2/4}$. With
+$\xi\sim N(0,I_p)$ and $\E e^{\norm\xi^2/4}=2^{p/2}$,
+\[
+ \int_{I_2}\le\int_{\norm t>M\sqrt L}e^{-\norm t^2/4}dt=(4\pi)^{p/2}\Prob(\norm\xi^2>M^2L/2)
+ \le(2\pi)^{p/2}2^{p}e^{-M^2L/8}\le(2\pi)^{p/2}e^{-L}.
+\]
+
+\emph{Outer.} On $I_3$ use $|\psi_a|\le1$ and the smoothing factor:
+\[
+ \int_{I_3}\le e^{-vr_0^2N/4}\int e^{-v\norm t^2/4}dt=(2\pi)^{p/2}\exp\Bigl\{\tfrac p2\log\tfrac2v-\tfrac{r_0^2}{4}\sqrt{LN}\Bigr\}.
+\]
+With $p\le DL$ and $v=(L/N)^{1/2}$ the exponent is at most
+$L\{\tfrac D2\log(2\sqrt{N/L})-\tfrac{r_0^2}{4}\sqrt{N/L}\}\le-L$ eventually, since $N/L\to\infty$. This part
+needs only $L=o(N)$.
+
+\emph{Step 6: conclusion.} By \eqref{eq:inv} and Step~5,
+$f_S^Q(z)\le(2\pi)^{-p/2}(e^{o(1)}+2e^{-L})$. With \eqref{eq:mgf} at $h=z$ and Step~3,
+\[
+ f_S(z)\le\exp\Bigl\{-\tfrac12\norm z^2+\tfrac12A^2L(\eta+v)+\tfrac16C_3A^3\tfrac{L^{3/2}}{\sqrt N}\Bigr\}
+ (2\pi)^{-p/2}(e^{o(1)}+2e^{-L})=\varphi_p(z)e^{o(1)} .
+\]
+Every $o(1)$ above depends only on $K,D,A,M$ and $(L,N,\eta)$.
+\end{proof}
+
+\begin{remark}
+The only change from the original argument is the split of the low-frequency region. The original bounds the
+whole region $\norm t\le r\sqrt N$ with relative error $O(\eta+\sqrt{L/N}+r)$ in the quadratic form, which costs
+$O(pr)$ and forces $Lr\to0$. Here the exact Gaussian main term is kept only for $\norm t\le M\sqrt L$, where the cubic
+remainder is $O(L^{3/2}/\sqrt N)$ uniformly; beyond it a constant-factor Gaussian decay suffices, because the
+standard Gaussian mass beyond $M\sqrt L$ is $e^{-\Omega(L)}$ even after the factor $2^p$. The statistic, its smoothing
+variance and the pilot are unchanged.
+\end{remark}
+
+\section{Consequences for the lemma and the corollary}
+\begin{cor}\label{cor:S30}
+In the exponential class, the conclusion \eqref{eq:S30} of Lemma~S30 holds for the same statistic
+\begin{enumerate}
+\item[(a)] with supplied covariance, under $L^3=o(n)$;
+\item[(b)] with the covariance pilot of the original proof (group size $m_0=\lceil L^5\rceil$, $k_0=\lceil C(p+L)\rceil$
+groups), under $L^7=o(n)$.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+\emph{Tail.} For fixed large $A$, $\Prob(\norm S>A\sqrt L)\le e^{-5L}$. Take a $1/2$-net $\mathcal N$ of the unit
+sphere with $|\mathcal N|\le5^p$, so $\norm S\le2\max_{u\in\mathcal N}u^\top S$. For unit $u$ and
+$\theta=A\sqrt L/2$, \eqref{eq:mgf} with $h=\theta u$ gives
+$\log\E e^{\theta u^\top S}\le\theta^2/2+o(1)$, so
+$\Prob(u^\top S>A\sqrt L/2)\le e^{-A^2L/8+o(1)}$. The union bound gives $e^{-5L}$ once
+$A^2/8>5+D\log5$.
+
+\emph{Integration.} For measurable $E$ in standardized coordinates,
+$\Prob(S\in E)\le\int_{E\cap\{\norm z\le A\sqrt L\}}f_S+e^{-5L}\le e^{o(1)}\Prob(\xi\in E)+e^{-5L}$ by
+Proposition~\ref{pr:density}, with $\xi\sim N(0,I_p)$.
+
+\emph{(a)} With supplied covariance there are no pilots, $N=n$ and $\eta=0$. The affine map
+$w\mapsto n^{1/2}\Omega^{-1/2}(w-\mu)$ carries $M_n$ to $S$ and $N(\mu,\Omega/n)$ to $N(0,I_p)$, which gives
+\eqref{eq:S30}.
+
+\emph{(b)} The pilot of the original proof has relative operator error $O(m_0^{-1/4})=O(L^{-5/4})=o(1/L)$ except on
+probability $e^{-5L}$, so $\eta=o(1/L)$, and \eqref{eq:exp} holds for the whitened rows with $2K$. It uses
+$2k_0m_0=\Theta(L^6)$ rows, so $n-N=\Theta(L^6)$ and $N/L^3\to\infty$. The comparison above holds with the reference
+$N(\mu,\widehat\Omega/N)$. Replacing $N$ by $n$ in the Gaussian reference changes its log density by
+$O((p+L)(n-N)/n)=O(L^7/n)=o(1)$ on the Mahalanobis ball of radius $O(\sqrt L)$, and the Gaussian mass outside that
+ball is at most $e^{-5L}$. This is the same accounting as in the original proof, where the condition
+$L(n-N)/n=o(1)$ is what costs $L^7$.
+\end{proof}
+
+\begin{remark}\label{rem:seven}
+For this pilot and this reference the seventh power cannot be lowered to the cubic one. Take scalar $N(0,1)$
+rows and $n\sim L^7$, so $n-N\sim cL^6$ for a constant $c>0$. On good pilots $\widehat\Omega=1+o(1/L)$, and in
+$\sqrt n$ coordinates the statistic and the reference have variances $(n/N)(1+v\widehat\Omega)=1+c/L+o(1/L)$ and
+$1+o(1/L)$. Their log density ratio is $c/2+o(1)$ uniformly on $[\sqrt L,\sqrt L+1]$, an interval of reference
+probability $e^{-L/2+o(L)}$, so \eqref{eq:S30} fails. A different covariance pilot or a reference at sample size
+$N$ could avoid this; neither is treated here.
+\end{remark}
+
+\begin{cor}\label{cor:S31}
+Corollary~S31 (the revealed value at bounded contact perturbations, and the two moving-window limits of the worked
+design) holds for original observations under $L^3=o(n)$ with supplied covariance and under $L^7=o(n)$ with the
+estimated covariance, in the exponential class.
+\end{cor}
+
+\begin{proof}
+Its proof uses Lemma~S30 only through \eqref{eq:S30} (factor $e^{o(1)}$, additive $O(e^{-5L})$, exceptional pilot
+probability $O(e^{-5L})$) and the pilot accuracy $o(1/L)$ in operator norm. Both are provided by
+Corollary~\ref{cor:S30}; nothing in that proof refers to the sample-size condition otherwise. The proof of
+Corollary~S31 also keeps its structural inputs unchanged: the pilot is averaged over the known covariance
+symmetries, so it stays in the structured design family, and the Gaussian contact results are used with their
+stated uniformity over nearby designs. The shift from $L$ to $L'=L+\log4$ preserves either sample-size condition.
+\end{proof}
+
+\section{The limit of this comparison}\label{sec:limit}
+Throughout this section the covariance is supplied, $\mu=0$, $\Omega=I$, $L\to\infty$ and $L=o(n)$, and
+$E_n=\{w:\sqrt n\,w_1\in[\sqrt L,\sqrt L+1]\}$. Its reference probability satisfies
+$\Prob\{N(0,I/n)\in E_n\}\ge e^{-(\sqrt L+1)^2/2}$ for large $L$, which dominates $e^{-5L}$. Hence if the first-coordinate marginal
+of the standardized $M_n$ has a log density ratio at least $\kappa>0$ to the reference on $E_n$, along a subsequence, then
+\eqref{eq:S30} fails along that subsequence.
+
+\begin{prop}\label{pr:limit}
+Suppose $L^3/n\ge c>0$ along a subsequence.
+\begin{enumerate}
+\item[(a)] (Smoothing.) With standard Gaussian rows and the prescribed $v=(L/n)^{1/2}$, the log density ratio of
+the first standardized coordinate of $S$ to $\varphi_1$ is at least $\sqrt c/2-o(1)$ on $[\sqrt L,\sqrt L+1]$.
+\item[(b)] (Skewness.) Let the first coordinate of $Z$ be $X-1$ with $X\sim{\rm Exp}(1)$ and the others independent
+standard Gaussian; this row law satisfies \eqref{eq:exp} for $K$ large enough (in one dimension
+$\E e^{|X-1|/2}<1.6$), and (b) concerns classes that contain it. For any smoothing variance $v\to0$, the log density ratio of the first standardized coordinate
+of $S$ to $\varphi_1$ is at least $\sqrt c/3-o(1)$ on $[\sqrt L,\sqrt L+1]$.
+\end{enumerate}
+In both cases \eqref{eq:S30} fails along the subsequence for the smoothed mean.
+\end{prop}
+
+\begin{proof}
+(a) The coordinate is $N(0,1+v)$, and for $y\ge\sqrt L$
+\[
+ \log\frac{\varphi_{1+v}(y)}{\varphi_1(y)}=-\tfrac12\log(1+v)+\frac{vy^2}{2(1+v)}
+ \ge-\tfrac12\log(1+v)+\frac{Lv}{2(1+v)},
+\]
+with $Lv=L^{3/2}/n^{1/2}\ge\sqrt c$ and $v\to0$.
+
+(b) Write $S_0=n^{-1/2}\sum_\ell(X_\ell-1)$, $f_0$ its density and $t=y/\sqrt n$. Since $\sum X_\ell$ is
+${\rm Gamma}(n,1)$, Stirling's formula $\log\Gamma(n)=(n-\frac12)\log n-n+\frac12\log2\pi+r_n$, $r_n=O(1/n)$, gives
+for $y>-\sqrt n$
+\[
+ R_n(y):=\log\frac{f_0(y)}{\varphi_1(y)}=nH(t)-\log(1+t)-r_n,\qquad
+ H(t)=\log(1+t)-t+\tfrac{t^2}2=\int_0^t\frac{s^2}{1+s}\,ds .
+\]
+For $t\ge0$, $H(t)\ge t^3/(3(1+t))$. On $J=[\sqrt L-1,\sqrt L+2]$ this gives, using only $L=o(n)$,
+\[
+ R_n(y)\ge\frac{(\sqrt L-1)^3}{3\sqrt n\,\{1+(\sqrt L+2)/\sqrt n\}}-\log\bigl(1+(\sqrt L+2)/\sqrt n\bigr)-|r_n|
+ \ge\frac{\sqrt c}3-o(1).
+\]
+Let $U=\sqrt v\,G_1$. For $y\in[\sqrt L,\sqrt L+1]$ and $|U|\le1$ we have $y-U\in J$, so
+\[
+ \frac{f_S(y)}{\varphi_1(y)}\ge e^{\sqrt c/3-o(1)}\,
+ \E\bigl[e^{yU-U^2/2}\mathbf 1\{|U|\le1\}\bigr]
+ =e^{\sqrt c/3-o(1)}\,\E\bigl[\cosh(yU)e^{-U^2/2}\mathbf 1\{|U|\le1\}\bigr]\ge e^{\sqrt c/3-o(1)},
+\]
+since $\cosh\ge1$, $U$ is symmetric and $\E[e^{-U^2/2}\mathbf 1\{|U|\le1\}]\to1$ as $v\to0$. In both parts
+$E_n$ is a cylinder over the first coordinate, which is independent of the others, so only its marginal matters.
+\end{proof}
+
+\begin{remark}
+(i) Part (a) shows that with the prescribed smoothing variance the cubic condition is forced already by Gaussian
+rows; part (b) shows that a smaller smoothing variance would not help, because skewness alone forces it. At the
+boundary $n=L^3$, $y=\sqrt L$, the two effects add: for the centered exponential row with $v=(L/n)^{1/2}$ the
+log density ratio tends to $\frac13+\frac12=\frac56$ (unsmoothed: $\frac13$; Gaussian smoothed: $\frac12$). For the lower
+bound, keep in the proof of (b) the factor $\E[\cosh(yU)e^{-U^2/2}\mathbf 1\{|U|\le1\}]$ instead of bounding it by
+$1$: here $yU\sim N(0,y^2v)$ with $y^2v\to1$, so it tends to $\E\cosh N(0,1)=e^{1/2}$, while the bound on $R_n$ tends to
+$\frac13$. For the upper bound, $H(t)\le t^3/3$ gives $R_n(y)\le\frac13+o(1)$, and log-concavity of $f_0$ gives
+$f_0(y-U)\le f_0(y)e^{Ud_y}$ with $d_y=-(\log f_0)'(y)=(y+n^{-1/2})/(1+y/\sqrt n)$, so
+$f_S(y)\le f_0(y)e^{vd_y^2/2}$ and $vd_y^2\to1$. A direct
+numerical convolution of the Gamma density with the Gaussian noise gives $0.8015$ at $L=100$ and $0.8301$ at $L=1000$ (unsmoothed $0.3209$, $0.3321$).
+
+(ii) These statements concern the smoothed mean, the uncorrected Gaussian reference and the error terms of
+\eqref{eq:S30}. Lemma~S30 is existential in the statistic, so they do not rule out a different statistic, and they
+give no lower bound for the statistical conclusion of Corollary~S31.
+
+(iii) The cubic scale agrees with the high-dimensional saddlepoint literature: Katsevich (arXiv:2510.21545) notes
+that multiplicative convergence to the uncorrected Gaussian density generically requires $d^3/n\to0$ in its
+setting, where a Fourier-decay condition on the tilted characteristic function is also assumed. The proof above
+needs no such condition.
+\end{remark}
+
+\section{Not treated}
+The polynomial class ($L^{10+11/\nu}$ in the original), a retuned covariance pilot that might lower $L^7$, and any
+change to the statistic.
+
+\end{document}
