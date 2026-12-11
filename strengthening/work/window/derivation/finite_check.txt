@@ -1,0 +1,9 @@
+L 80 |logsf+L| 2.737077807318745e-14
+label 1 max stationarity/cost residual 9.547918011776346e-15 min sampled log density margin 0.27092427996606566
+label 2 max stationarity/cost residual 2.4424906541753444e-15 min sampled log density margin 0.27148125867113754
+L 1280 |logsf+L| 6.329774067778201e-13
+label 1 max stationarity/cost residual 2.220446049250313e-15 min sampled log density margin 0.0797845084609022
+label 2 max stationarity/cost residual 4.884981308350689e-15 min sampled log density margin 0.079303672741401
+L 327680 |logsf+L| 1.3303345019608073e-10
+label 1 max stationarity/cost residual 8.881784197001252e-16 min sampled log density margin 0.020282438705496966
+label 2 max stationarity/cost residual 6.217248937900877e-15 min sampled log density margin 0.020918916092030948

@@ -1,0 +1,24 @@
+strengthening/work/window/checks/check_window_constants.py:63: RuntimeWarning: invalid value encountered in log
+  H = np.array([[x[0], x[1]], [x[1], x[2]]]); return (np.trace(Cin@H) - 2 - np.log(np.linalg.det(H)/np.linalg.det(Cn)))/2
+label 1: B*=9.9184266183309 sqrt=3.149353365 H*=(2.70772341744, -0.9619299408, 3.75936446613) b0=6.519815019582 t=1.002105657955
+   r/k=1.001881145533 lambda=0.023182849 LF variance lambda/(1-k lambda)=0.023270142286  detU=0.062712794 detV=0.062948934 eig(A)>0: True
+   d0=0.01130069342 d1=0.01056397504 a=0.283535136 b'=0.2639973284  C*=0.273602155112102897  z_c=1.29608021639304293
+   rho'(B*)=dN/dB/(1+w), w=1/t: 0.1040585909  beta=1/(2 rho')=4.8049853
+label 2: B*=8.4719894031577 sqrt=2.910668206 H*=(3.21112381482, -0.9619299408, 3.17001765944) b0=7.632954169266 t=1.002105657955
+   r/k=1.001881145533 lambda=0.031774709 LF variance lambda/(1-k lambda)=0.031894353258  detU=0.052391954 detV=0.052589231 eig(A)>0: True
+   d0=0.01032902468 d1=0.009655651634 a=0.283535136 b'=0.2639973284  C*=0.273602155112102897  z_c=1.29608021639304293
+   rho'(B*)=dN/dB/(1+w), w=1/t: 0.1218246918  beta=1/(2 rho')=4.1042583
+equal constants across labels: 2.9616e-23
+
+(C) exact density versus the claimed leading form  L^{3/2} * v^{3/2}/(2 (2pi)^{3/2} |H|^{3/2} sqrt(1-theta^4)) * exp(-L N):
+   label 1 nominal: log(exact/claimed): L=1e+03: -0.000928381; L=1e+04: -9.2793e-5; L=1e+05: -9.27885e-6; L=1e+06: -9.27881e-7
+   label 1 competing: log(exact/claimed): L=1e+03: -0.000930018; L=1e+04: -9.29567e-5; L=1e+05: -9.29522e-6; L=1e+06: -9.29518e-7
+   label 2 nominal: log(exact/claimed): L=1e+03: -0.000928381; L=1e+04: -9.2793e-5; L=1e+05: -9.27885e-6; L=1e+06: -9.27881e-7
+   label 2 competing: log(exact/claimed): L=1e+03: -0.000930018; L=1e+04: -9.29567e-5; L=1e+05: -9.29522e-6; L=1e+06: -9.29518e-7
+
+(D) local test integrals by direct numerical integration (label 1):
+   nominal rejection mass: numeric 0.273602155112; closed form a e^-c = 0.273602155112; C* = 0.273602155112
+   competing acceptance mass at g=0.0: numeric 0.273602155112
+   competing acceptance mass at g=0.2: numeric 0.273602155112
+   competing acceptance mass at g=0.5: numeric 0.273602155112
+   competing acceptance mass at g=1.0: numeric 0.273602155112
